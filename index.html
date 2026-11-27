@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- versione 2026-11-27-larga -->
+<!-- versione 2026-11-27-novita-stat -->
 <title>Gang Unit · NOW V4</title>
 <meta name="description" content="Regolamento e manuale operativo della Gang Unit del Los Santos Police Department · NOW V4 Roleplay.">
 <meta property="og:title" content="Gang Unit · NOW V4 — Area Agenti">
@@ -989,6 +989,87 @@ body.comando #v-comando .blocco{display:none}
   .art p,.art ul,.art ol{max-width:110ch}
 }
 </style>
+<style id="gx-novita-stat">
+/* ── pulsante tema: solo icona, il nome compare al passaggio del mouse ── */
+.gx-tema{width:44px;padding:0;justify-content:center;transition:width .2s,padding .2s}
+.gx-tema span{display:none}
+@media (hover:hover){.gx-tema:hover,.gx-tema:focus-visible{width:auto;padding:0 14px}.gx-tema:hover span,.gx-tema:focus-visible span{display:inline}}
+
+/* ── Novità in Home ── */
+.novita{margin-top:20px;padding:20px 24px 22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--oro) 35%,var(--linea));background:linear-gradient(100deg,color-mix(in srgb,var(--oro) 8%,transparent),var(--pannello) 60%)}
+.nv-testa{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.nv-testa small{display:block;font:800 12px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--oro)}
+.nv-testa h2{margin:4px 0 0;font:900 26px/1.1 var(--f-titolo);text-transform:uppercase}
+.nv-conta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--oro) 45%,transparent);color:var(--oro-chiaro);font:800 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.nv-conta.ok{border-color:color-mix(in srgb,var(--verde) 45%,transparent);color:var(--verde)}
+.nv-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.nv-voce{position:relative;padding:16px 18px;border-radius:14px;border:1px solid var(--linea);background:var(--pannello2)}
+.nv-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:700 12px var(--f-mono);letter-spacing:.06em;color:var(--tenue);text-transform:uppercase}
+.nv-tag{padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--blu) 16%,transparent);color:#9fc0ff}
+.nv-tag.reg{background:color-mix(in srgb,var(--oro) 16%,transparent);color:var(--oro-chiaro)}
+.nv-nuovo{padding:2px 8px;border-radius:6px;background:var(--rosso);color:#fff}
+.nv-voce b{display:block;margin:8px 0 4px;font-size:16.5px;line-height:1.3}
+.nv-voce p{margin:0;color:var(--tenue);font-size:14.5px;line-height:1.5}
+.nv-art{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nv-art a{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:9px;border:1px solid color-mix(in srgb,var(--oro) 45%,transparent);color:var(--oro-chiaro);text-decoration:none;font:700 13px var(--f-testo)}
+.nv-art a:hover{background:color-mix(in srgb,var(--oro) 12%,transparent)}
+.nv-art a.fatto{border-color:var(--linea);color:var(--tenue)}
+.nv-art a.fatto:before{content:"✓";color:var(--verde)}
+.nv-altre{margin-top:12px;background:none;border:0;color:#9fc0ff;font:700 14px var(--f-testo);cursor:pointer;padding:0}
+.art-agg{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--oro) 18%,transparent);border:1px solid color-mix(in srgb,var(--oro) 50%,transparent);color:var(--oro-chiaro);font:800 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+
+/* ── Area Comando: statistiche ── */
+.st-filtri{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;color:var(--tenue);font-size:14px}
+.st-filtri button{padding:7px 12px;border-radius:10px;border:1px solid var(--linea);background:var(--pannello);color:var(--testo);font:700 13px var(--f-testo);cursor:pointer}
+.st-filtri button[aria-pressed="true"]{border-color:var(--blu);background:color-mix(in srgb,var(--blu) 14%,transparent);color:#fff}
+.st-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:12px}
+.st-tile{padding:16px 18px;border-radius:16px;border:1px solid var(--linea);background:var(--pannello)}
+.st-tile small{display:block;font:800 11.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}
+.st-tile b{display:block;margin:8px 0 2px;font:900 36px/1 var(--f-titolo);font-variant-numeric:tabular-nums;color:var(--testo)}
+.st-tile span{color:var(--tenue);font-size:13.5px}
+.st-blocchi{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+.st-blocco{padding:18px 20px;border-radius:16px;border:1px solid var(--linea);background:var(--pannello)}
+.st-blocco h3{margin:0 0 4px;font:900 20px/1.1 var(--f-titolo);text-transform:uppercase}
+.st-blocco > p{margin:0 0 14px;color:var(--tenue);font-size:13.5px}
+.st-barre{display:grid;gap:8px}
+.st-riga{display:grid;grid-template-columns:minmax(150px,55%) minmax(60px,1fr) 34px;align-items:center;gap:10px;font-size:14px;padding:3px 0;border-radius:8px}
+.st-riga:hover{background:color-mix(in srgb,var(--testo) 5%,transparent)}
+.st-riga > span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-pista{height:12px;border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--testo) 6%,transparent)}
+.st-pista i{display:block;height:100%;min-width:2px;border-radius:0 4px 4px 0;background:var(--c,var(--blu))}
+.st-riga > b{text-align:right;font-variant-numeric:tabular-nums}
+.st-vuoto{color:var(--tenue);font-size:14px;padding:10px 0}
+.st-tip{position:fixed;z-index:400;pointer-events:none;padding:8px 11px;border-radius:10px;border:1px solid var(--linea2);background:var(--pannello2);color:var(--testo);font-size:13px;line-height:1.4;box-shadow:0 14px 30px -10px rgba(0,0,0,.8);opacity:0;transition:opacity .12s;max-width:260px}
+.st-tip.on{opacity:1}
+.st-tip b{display:block}
+
+/* ── Area Comando: calendario ── */
+.cal-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cal-barra h3{margin:0;font:900 26px/1 var(--f-titolo);text-transform:uppercase}
+.cal-nav{display:flex;gap:6px}
+.cal-leg{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;color:var(--tenue);font-size:13.5px}
+.cal-leg span{display:inline-flex;align-items:center;gap:6px}
+.cal-pt{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.cal-griglia{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-gs{padding:4px 8px;font:800 11.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
+.cal-g{min-height:108px;padding:8px;border-radius:12px;border:1px solid var(--linea);background:var(--pannello);text-align:left;color:var(--testo);cursor:pointer;display:flex;flex-direction:column;gap:4px;font:inherit}
+.cal-g:hover{border-color:var(--linea2)}
+.cal-g.fuori{opacity:.38}
+.cal-g.oggi{border-color:var(--blu);box-shadow:inset 0 0 0 1px var(--blu)}
+.cal-g[aria-pressed="true"]{background:var(--pannello2);border-color:var(--oro)}
+.cal-g > b{font:800 14px var(--f-mono)}
+.cal-ev{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.25;color:var(--testo);overflow:hidden}
+.cal-ev span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-piu{font-size:12px;color:var(--tenue)}
+.cal-dett{margin-top:14px;padding:18px 20px;border-radius:16px;border:1px solid var(--linea);background:var(--pannello)}
+.cal-dett h4{margin:0 0 10px;font:900 18px var(--f-titolo);text-transform:uppercase}
+.cal-dett ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cal-dett li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--pannello2)}
+.cal-dett li .cal-pt{margin-top:6px}
+.cal-dett li small{display:block;color:var(--tenue)}
+.cal-nota{margin-top:10px;color:var(--tenue);font-size:13.5px}
+@media (max-width:760px){.cal-g{min-height:58px;padding:6px}.cal-ev span{display:none}.cal-griglia{gap:4px}}
+</style>
 <style>.ap-piede{margin-left:auto;margin-right:18px;padding:7px 12px;border-radius:9px;border:1px solid rgba(61,123,255,.35);background:rgba(61,123,255,.08);color:#9fc0ff;font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}.ap-piede:hover{border-color:#3d7bff;color:#fff}@media (max-width:640px){.ap-piede{margin:8px 0 0}}</style>
 <!-- ═════ EXTRA: intro, temi, tessera, gradi, cursore (blocco separato, non tocca il resto) ═════ -->
 <script>window.GU_RIS=null;try{var gr=JSON.parse(localStorage.getItem('gu-ris')||'null');if(gr&&gr.d)window.GU_RIS=gr.d;}catch(e){}</script>
@@ -1378,6 +1459,7 @@ html.gx-raid #principale{animation:gx-trema .12s 10}
   </div>
 
   <div class="bando-evid" id="bando-evid" hidden></div>
+  <section class="novita" id="novita" aria-label="Novità" hidden></section>
   <div class="sez-testa"><small>Accesso rapido</small><h2>Tutto quello che serve in servizio</h2></div>
   <div class="categorie"><a class="cat" href="#regolamento" style="--c:#3b82f6"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5V4.5M8 7h8M8 11h6"/></svg></span><span class="cat-t"><b>Regolamento</b><span>7 capitoli e appendice, con ricerca e progressi di lettura</span></span></a><a class="cat" href="#art-2-1" style="--c:#f5b942"><span class="ico"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span class="cat-t"><b>Gerarchia</b><span>11 gradi, 4 fasce, chi comanda e chi risponde</span></span></a><a class="cat" href="#strumenti-radio" style="--c:#7cb0ff"><span class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="8" width="12" height="14" rx="2"/><path d="M9 8V2M10 13h4M10 17h4"/></svg></span><span class="cat-t"><b>Codici radio</b><span>Cerca un codice e allenati con le carte</span></span></a><a class="cat" href="#strumenti-prontuario" style="--c:#ff4d5e"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5H5v17h14V5h-2"/><path d="m8.5 13 2.2 2.2L15.5 10.5"/></svg></span><span class="cat-t"><b>Prontuario</b><span>Checklist passo per passo per ogni intervento</span></span></a><a class="cat" href="#strumenti-moduli" style="--c:#2fd38a"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14 2H6v20h12V6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></svg></span><span class="cat-t"><b>Moduli e rapporti</b><span>Compili i campi, il sito prepara il testo per Discord</span></span></a><a class="cat" href="#strumenti-carriera" style="--c:#a78bfa"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h4v-6H4zM10 20h4V9h-4zM16 20h4V4h-4z"/></svg></span><span class="cat-t"><b>Carriera</b><span>Dalla Recluta al Comandante: tempi e requisiti</span></span></a><a class="cat" href="#bandi" style="--c:#ffc94a"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"/></svg></span><span class="cat-t"><b>Bandi</b><span>Posti aperti e candidature che arrivano su Discord</span></span></a><a class="cat" href="#esami" style="--c:#ff9f43"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c3 2.5 9 2.5 12 0v-5.5M22 8v6"/></svg></span><span class="cat-t"><b>Esami</b><span>Esame d'accademia con attestato</span></span></a><a class="cat" href="#strumenti-faq" style="--c:#22d3ee"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 4M12 17.5v.01"/></svg></span><span class="cat-t"><b>Domande frequenti</b><span>Le risposte rapide ai dubbi più comuni</span></span></a></div>
   <div class="sez-testa"><small>Il regolamento</small><h2>Capitoli</h2></div>
@@ -1946,8 +2028,8 @@ Ha diritto a cure mediche e a un pasto. Ha compreso i suoi diritti?</pre></div>
 
 <section class="vista" id="v-comando" data-vista="comando" aria-label="Area Comando" hidden>
   <div class="wrap">
-    <div class="pagina-testa"><div><small>Solo Alto Comando</small><h1>Area <span>Comando</span></h1><p>Candidature, esiti degli esami, bandi e appuntamenti dei cittadini. Quando accetti o rifiuti una candidatura, il bot manda subito il messaggio in DM al candidato.</p></div></div>
-    <div class="cmd-barra"><div class="moduli-sel" id="cmd-schede"><button type="button" data-cs="candidature" aria-pressed="true">📨 Candidature</button><button type="button" data-cs="esiti" aria-pressed="false">🎓 Esiti esami</button><button type="button" data-cs="bandi" aria-pressed="false">📢 Bandi</button><button type="button" data-cs="appuntamenti" aria-pressed="false">📅 Appuntamenti</button></div><button class="btn piccolo" type="button" id="cmd-agg">↻ Aggiorna</button></div>
+    <div class="pagina-testa"><div><small>Solo Alto Comando</small><h1>Area <span>Comando</span></h1><p>Candidature, esiti degli esami, bandi, appuntamenti dei cittadini, statistiche e calendario. Quando accetti o rifiuti una candidatura, il bot manda subito il messaggio in DM al candidato.</p></div></div>
+    <div class="cmd-barra"><div class="moduli-sel" id="cmd-schede"><button type="button" data-cs="candidature" aria-pressed="true">📨 Candidature</button><button type="button" data-cs="esiti" aria-pressed="false">🎓 Esiti esami</button><button type="button" data-cs="bandi" aria-pressed="false">📢 Bandi</button><button type="button" data-cs="appuntamenti" aria-pressed="false">📅 Appuntamenti</button><button type="button" data-cs="statistiche" aria-pressed="false">📊 Statistiche</button><button type="button" data-cs="calendario" aria-pressed="false">🗓️ Calendario</button></div><button class="btn piccolo" type="button" id="cmd-agg">↻ Aggiorna</button></div>
     <div class="radio-ctl" id="cmd-filtri"><button class="filtro2" type="button" data-fc="in_attesa" aria-pressed="true">In attesa <b>0</b></button><button class="filtro2" type="button" data-fc="accettata" aria-pressed="false">Accettate <b>0</b></button><button class="filtro2" type="button" data-fc="rifiutata" aria-pressed="false">Rifiutate <b>0</b></button><button class="filtro2" type="button" data-fc="tutte" aria-pressed="false">Tutte <b>0</b></button></div>
     <div class="cmd-lista" id="cmd-lista"></div>
   </div>
@@ -2156,6 +2238,20 @@ Ha diritto a cure mediche e a un pasto. Ha compreso i suoi diritti?</pre></div>
 const GU = {
   db: { url: 'https://gjkdwvcadabadpnctgou.supabase.co', chiave: 'sb_publishable__xzZMegP9zCOiPBFQmUUwA_iNrQjaSs' },
   sito: 'https://nowcity-gangunit.github.io/',
+  // ── NOVITÀ ── (compaiono in Home, la più recente per prima)
+  // Per aggiungerne una: copia un blocco e cambia id (unico), data (AAAA-MM-GG), titolo e testo.
+  // tipo: 'regolamento' oppure 'sito' · art: gli articoli da rileggere (id degli articoli, es. 'art-4-7')
+  novita: [
+    { id: 'n-2026-11-27-appuntamenti', data: '2026-11-27', tipo: 'sito', titolo: 'Appuntamenti in centrale',
+      testo: 'I cittadini possono prenotare un appuntamento con la Gang Unit dal sito. L\'Alto Comando fissa giorno, ora e agente dall\'Area Comando e il bot avvisa il cittadino in DM.',
+      link: ['#appuntamenti', 'Apri gli appuntamenti'] },
+    { id: 'n-2026-11-18-codici', data: '2026-11-18', tipo: 'regolamento', titolo: 'Nuovi codici: G-3, Car code e Status code',
+      testo: 'Lo scontro tra gang ora è G-3 (non più 10-71); se sparano sugli agenti è 10-10. Nuovi Car code da 0 a 4 e Status code 1-3. Il canale resta libero durante 10-100, 10-10 e Codice 0.',
+      art: ['art-3-1', 'art-4-7', 'art-5-1', 'art-5-2', 'art-5-3'] },
+    { id: 'n-2026-11-18-riservati', data: '2026-11-18', tipo: 'regolamento', titolo: 'Codici e moduli solo per i membri',
+      testo: 'Le tabelle dei codici e i moduli dei rapporti si vedono dopo l\'accesso con Discord, solo con il ruolo Gang Unit.',
+      art: ['art-5-2', 'art-7-1', 'art-7-2', 'art-7-3', 'art-7-4'] },
+  ],
   // ── ALTO COMANDO ── (id = ID utente Discord: tasto destro sul profilo → Copia ID utente)
   comando: [
     { grado: 'Comandante', sigla: 'CMD', stelle: 3, nome: 'Ryder', utente: 'ryder1356', id: '156804728926240769',
@@ -2289,6 +2385,10 @@ const GU = {
       await caricaAppCmd(box);
     } else if (schedaC === 'bandi') {
       await caricaBandiCmd(box);
+    } else if (schedaC === 'statistiche') {
+      await caricaStatCmd(box);
+    } else if (schedaC === 'calendario') {
+      await caricaCalCmd(box);
     } else {
       const { data, error } = await sb.from('esiti').select('*').order('creato', { ascending: false }).limit(200);
       if (error) { box.innerHTML = `<div class="cmd-vuoto">Errore: ${esc(error.message)}</div>`; return; }
@@ -2598,6 +2698,50 @@ const GU = {
     box.innerHTML = `<div><small><i></i>Bando ${st === 'aperto' ? 'aperto' : 'in arrivo'} · ${esc(b.numero)}</small><b>${esc(b.titolo)}</b><span>${esc(b.posti)} posti · candidature sul sito, arrivano su Discord</span></div><div class="be-cd"><small>${st === 'aperto' ? 'Chiude tra' : 'Apre tra'}</small><b data-cd="${esc(cd)}">${manca(+new Date(cd) - Date.now())}</b></div><a class="btn p" href="#bando-${esc(b.id)}">Leggi e candidati →</a>`;
   }
   homeBando();
+
+  /* ═════════════ NOVITÀ IN HOME + ARTICOLI DA RILEGGERE ═════════════ */
+  const NOV = [...(GU.novita || [])].sort((a, b) => String(b.data).localeCompare(String(a.data)));
+  const oggiISO = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+  const giornoIt = (s, opz = { day: 'numeric', month: 'long' }) => { const d = new Date(s + 'T12:00'); return isNaN(d) ? s : d.toLocaleDateString('it-IT', opz); };
+  let riletti = LS.get('gu-riletti', {});                               // { 'art-4-7': 'AAAA-MM-GG' dell'ultima rilettura }
+  const vistaPrima = LS.get('gu-novita-vista', '');                     // data della novità più recente già vista
+  let novTutte = false;
+  const ultimaModifica = id => NOV.filter(n => (n.art || []).includes(id)).reduce((m, n) => n.data > m ? n.data : m, '');
+  const daRileggere = id => { const u = ultimaModifica(id); return !!u && !(riletti[id] >= u); };
+  const etichettaArt = id => { const el = document.getElementById(id); const ref = el?.querySelector('.ref')?.textContent.trim().replace(/^ART\./i, 'Art.') || id; return [ref, el?.dataset.t || '']; };
+  function segnaRiletto(id) { if (!ultimaModifica(id)) return; riletti[id] = oggiISO(); LS.set('gu-riletti', riletti); renderNovita(); }
+  function renderNovita() {
+    const box = $('#novita'); if (!box) return;
+    if (!NOV.length) { box.hidden = true; return; }
+    const arts = [...new Set(NOV.flatMap(n => n.art || []))].filter(id => document.getElementById(id));
+    const manca = arts.filter(daRileggere).length;
+    const lista = novTutte ? NOV : NOV.slice(0, 3);
+    box.hidden = false;
+    box.innerHTML = `<div class="nv-testa"><div><small>Novità</small><h2>Cosa è cambiato</h2></div>${arts.length ? `<span class="nv-conta${manca ? '' : ' ok'}">${manca ? `📖 ${manca} ${manca === 1 ? 'articolo da rileggere' : 'articoli da rileggere'}` : '✓ Sei aggiornato'}</span>` : ''}</div>
+      <div class="nv-lista">${lista.map(n => `<article class="nv-voce">
+        <div class="nv-meta"><span>${esc(giornoIt(n.data))}</span><span class="nv-tag${n.tipo === 'regolamento' ? ' reg' : ''}">${n.tipo === 'regolamento' ? 'Regolamento' : 'Sito'}</span>${vistaPrima && n.data > vistaPrima ? '<span class="nv-nuovo">Nuovo</span>' : ''}</div>
+        <b>${esc(n.titolo)}</b><p>${esc(n.testo)}</p>
+        ${(n.art || []).length ? `<div class="nv-art">${n.art.filter(id => document.getElementById(id)).map(id => { const [ref, t] = etichettaArt(id); return `<a href="#${esc(id)}" data-rilegge="${esc(id)}" class="${daRileggere(id) ? '' : 'fatto'}" title="${esc(t)}">${esc(ref)}</a>`; }).join('')}</div>` : ''}
+        ${n.link ? `<div class="nv-art"><a href="${esc(n.link[0])}">${esc(n.link[1])} →</a></div>` : ''}
+      </article>`).join('')}</div>
+      ${NOV.length > 3 ? `<button class="nv-altre" type="button" data-nv-tutte>${novTutte ? 'Mostra meno' : `Mostra tutte le novità (${NOV.length})`}</button>` : ''}`;
+    // etichetta «Aggiornato» sugli articoli del regolamento ancora da rileggere
+    for (const id of arts) {
+      const h = document.getElementById(id).querySelector('h3'); if (!h) continue;
+      let t = h.querySelector('.art-agg');
+      if (daRileggere(id)) { if (!t) { t = document.createElement('span'); t.className = 'art-agg'; h.appendChild(t); } t.textContent = 'Aggiornato ' + giornoIt(ultimaModifica(id), { day: '2-digit', month: '2-digit' }); t.title = 'Modificato dopo la tua ultima lettura: rileggilo e premi «Segna come letto»'; }
+      else if (t) t.remove();
+    }
+  }
+  $('#novita')?.addEventListener('click', e => {
+    if (e.target.closest('[data-nv-tutte]')) { novTutte = !novTutte; return renderNovita(); }
+    const a = e.target.closest('[data-rilegge]'); if (a) segnaRiletto(a.dataset.rilegge);
+  });
+  // «Segna come letto» su un articolo aggiornato = riletto
+  document.addEventListener('click', e => { const b = e.target.closest('.leggi button'); if (!b) return; const art = b.closest('.art'); if (art && art.classList.contains('letto')) segnaRiletto(art.id); });
+  renderNovita();
+  if (NOV.length) LS.set('gu-novita-vista', NOV[0].data);
+
   function homeCapitoli() {
     const letti = new Set(LS.get('gu-letti', []));
     $$('.cap-a[data-cap]').forEach(a => { const arts = $$('#' + a.dataset.cap + ' .art'), n = arts.filter(x => letti.has(x.id)).length;
@@ -2867,6 +3011,132 @@ const GU = {
     box.innerHTML = `<div class="bx-testa"><p>${n ? `<b>${n}</b> ${n === 1 ? 'richiesta da confermare' : 'richieste da confermare'}` : 'Nessuna richiesta in attesa'} · alla conferma il cittadino riceve un DM con giorno, ora e agente.</p></div>`
       + (righe.length ? righe.map(cardAppCmd).join('') : '<div class="cmd-vuoto">Ancora nessuna richiesta di appuntamento.</div>');
   }
+  // ── Area Comando: scheda «Statistiche» ──
+  let statPeriodo = 'tutto';
+  const PERIODI = [['7', 'Ultimi 7 giorni'], ['30', 'Ultimi 30 giorni'], ['tutto', 'Da sempre']];
+  const mediana = a => { if (!a.length) return null; const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  const durata = ms => { if (ms == null || isNaN(ms)) return '—'; const min = ms / 60000; if (min < 60) return `${Math.max(1, Math.round(min))} min`; const h = min / 60; if (h < 48) return `${Math.round(h)} h`; return `${Math.round(h / 24)} giorni`; };
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  function barre(righe, max) {
+    if (!righe.length || !max) return '<div class="st-vuoto">Nessun dato nel periodo scelto.</div>';
+    return `<div class="st-barre">${righe.map(r => `<div class="st-riga" data-tip="${esc(r.tip)}"><span>${esc(r.et)}</span><div class="st-pista"><i style="width:${(r.n / max * 100).toFixed(1)}%;${r.c ? `--c:${r.c}` : ''}"></i></div><b>${r.n}</b></div>`).join('')}</div>`;
+  }
+  async function caricaStatCmd(box) {
+    const [c, e, a] = await Promise.all([
+      sb.from('candidature').select('stato,creata,deciso_il').limit(5000),
+      sb.from('esiti').select('superato,punti,totale,creato').limit(5000),
+      sb.from('appuntamenti').select('tipo,stato,creato,aggiornato').limit(5000),
+    ]);
+    if (c.error) { box.innerHTML = `<div class="cmd-vuoto">Errore: ${esc(c.error.message)}</div>`; return; }
+    const da = statPeriodo === 'tutto' ? 0 : Date.now() - (+statPeriodo) * 864e5;
+    const nel = (lista, campo) => (lista || []).filter(r => Date.parse(r[campo]) >= da);
+    const cand = nel(c.data, 'creata'), es = nel(e.data, 'creato'), app = nel(a.data, 'creato');
+    const acc = cand.filter(x => x.stato === 'accettata').length, rif = cand.filter(x => x.stato === 'rifiutata').length, att = cand.length - acc - rif;
+    const sup = es.filter(x => x.superato).length;
+    const mediaPunti = es.length ? es.reduce((s, x) => s + (x.totale ? x.punti / x.totale : 0), 0) / es.length * 100 : null;
+    const tCand = mediana(cand.filter(x => x.deciso_il).map(x => Date.parse(x.deciso_il) - Date.parse(x.creata)).filter(x => x >= 0));
+    const tApp = mediana(app.filter(x => x.stato !== 'in_attesa' && x.aggiornato).map(x => Date.parse(x.aggiornato) - Date.parse(x.creato)).filter(x => x >= 0));
+    const inAttesa = [...cand.filter(x => x.stato === 'in_attesa').map(x => x.creata), ...app.filter(x => x.stato === 'in_attesa').map(x => x.creato)].map(Date.parse).filter(x => !isNaN(x));
+    const piuVecchia = inAttesa.length ? Date.now() - Math.min(...inAttesa) : null;
+    const perTipo = AP_TIPI.map(t => ({ t, n: app.filter(x => x.tipo === t[0]).length })).filter(x => x.n).sort((x, y) => y.n - x.n);
+    const appOk = app.filter(x => x.stato === 'confermato' || x.stato === 'completato').length;
+    const ST = { ok: 'var(--verde)', ko: 'var(--rosso)', att: 'var(--giallo)' };
+    box.innerHTML = `
+      <div class="st-filtri"><span>Periodo:</span>${PERIODI.map(([k, t]) => `<button type="button" data-st-per="${k}" aria-pressed="${k === statPeriodo}">${t}</button>`).join('')}</div>
+      <div class="st-tiles">
+        <div class="st-tile"><small>Candidature ricevute</small><b>${cand.length}</b><span>${acc} accettate · ${pct(acc, acc + rif)}% delle valutate</span></div>
+        <div class="st-tile"><small>Esami superati</small><b>${es.length ? pct(sup, es.length) + '%' : '—'}</b><span>${sup} su ${es.length} sostenuti</span></div>
+        <div class="st-tile"><small>Appuntamenti richiesti</small><b>${app.length}</b><span>${appOk} confermati o completati</span></div>
+        <div class="st-tile"><small>Risposta alle candidature</small><b>${durata(tCand)}</b><span>tempo mediano fino alla decisione</span></div>
+        <div class="st-tile"><small>Risposta agli appuntamenti</small><b>${durata(tApp)}</b><span>tempo mediano fino alla gestione</span></div>
+      </div>
+      <div class="st-blocchi">
+        <section class="st-blocco"><h3>Candidature</h3><p>Esito delle candidature arrivate dal sito.</p>${barre([
+          { et: '✅ Accettate', n: acc, c: ST.ok, tip: `Accettate|${acc} · ${pct(acc, cand.length)}% del totale` },
+          { et: '❌ Rifiutate', n: rif, c: ST.ko, tip: `Rifiutate|${rif} · ${pct(rif, cand.length)}% del totale` },
+          { et: '🕒 In attesa', n: att, c: ST.att, tip: `In attesa|${att} da valutare` }].filter(r => cand.length), Math.max(acc, rif, att))}</section>
+        <section class="st-blocco"><h3>Esami d'accademia</h3><p>${es.length ? `Punteggio medio <b>${Math.round(mediaPunti)}%</b> delle risposte giuste.` : 'Esiti registrati dagli agenti che hanno fatto l\'esame sul sito.'}</p>${barre([
+          { et: '✅ Superati', n: sup, c: ST.ok, tip: `Superati|${sup} · ${pct(sup, es.length)}%` },
+          { et: '❌ Non superati', n: es.length - sup, c: ST.ko, tip: `Non superati|${es.length - sup} · ${pct(es.length - sup, es.length)}%` }].filter(r => es.length), Math.max(sup, es.length - sup))}</section>
+        <section class="st-blocco"><h3>Appuntamenti per tipo</h3><p>Cosa chiedono i cittadini quando prenotano.</p>${a.error ? '<div class="st-vuoto">Tabella appuntamenti non disponibile.</div>' : barre(perTipo.map(x => ({ et: `${x.t[1]} ${x.t[2]}`, n: x.n, tip: `${x.t[2]}|${x.n} ${x.n === 1 ? 'richiesta' : 'richieste'} · ${pct(x.n, app.length)}% del totale` })), perTipo[0]?.n || 0)}</section>
+        <section class="st-blocco"><h3>Tempi di risposta</h3><p>Tempo mediano tra la richiesta e la risposta dell'Alto Comando.</p>
+          <div class="st-tiles" style="margin:0">
+            <div class="st-tile"><small>Candidature</small><b>${durata(tCand)}</b><span>${cand.filter(x => x.deciso_il).length} valutate</span></div>
+            <div class="st-tile"><small>Appuntamenti</small><b>${durata(tApp)}</b><span>${app.filter(x => x.stato !== 'in_attesa').length} gestiti</span></div>
+            <div class="st-tile"><small>In attesa da più tempo</small><b>${piuVecchia == null ? '—' : durata(piuVecchia)}</b><span>${inAttesa.length} ${inAttesa.length === 1 ? 'richiesta aperta' : 'richieste aperte'}</span></div>
+          </div></section>
+      </div>`;
+  }
+  // tooltip delle barre
+  const stTip = document.createElement('div'); stTip.className = 'st-tip'; stTip.setAttribute('role', 'tooltip'); document.body.appendChild(stTip);
+  boxCmd.addEventListener('mousemove', e => {
+    const r = e.target.closest('[data-tip]'); if (!r) { stTip.classList.remove('on'); return; }
+    const [t, d] = r.dataset.tip.split('|'); stTip.innerHTML = `<b>${esc(t)}</b>${esc(d || '')}`;
+    stTip.style.left = Math.min(e.clientX + 14, innerWidth - stTip.offsetWidth - 10) + 'px'; stTip.style.top = (e.clientY + 16) + 'px'; stTip.classList.add('on');
+  });
+  boxCmd.addEventListener('mouseleave', () => stTip.classList.remove('on'));
+
+  // ── Area Comando: scheda «Calendario» ──
+  const CAL_C = { app: '#3d7bff', bando: '#c99316', esame: '#9a6ff0' };   // palette verificata (contrasto e daltonismo) sul fondo scuro
+  let calMese = new Date(new Date().getFullYear(), new Date().getMonth(), 1), calSel = null, calEv = null, calSenzaData = 0;
+  const isoG = d => { const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+  async function datiCalendario() {
+    const [a, b, e] = await Promise.all([
+      sb.from('appuntamenti').select('codice,tipo,stato,giorno,ora,agente,discord_nome,dati').limit(2000),
+      sb.from('bandi').select('*'),
+      sb.from('esiti').select('nome,matricola,superato,punti,totale,creato').limit(5000),
+    ]);
+    const ev = {}, add = (g, x) => { if (g) (ev[g] = ev[g] || []).push(x); };
+    for (const r of a.data || []) {
+      if (!r.giorno || !['confermato', 'completato'].includes(r.stato)) continue;
+      const t = apTipo(r.tipo), chi = r.dati?.['Nome e cognome del personaggio'] || r.discord_nome || '';
+      add(r.giorno, { k: 'app', ord: r.ora || '99', breve: `${r.ora || ''} ${t[2]}`, testo: `${t[1]} ${r.ora || ''} · ${t[2]}`, info: `Con ${r.agente || '—'}${chi ? ` · cittadino ${chi}` : ''} · ${r.codice}${r.stato === 'completato' ? ' · ✔️ completato' : ''}` });
+    }
+    calSenzaData = (a.data || []).filter(r => r.stato === 'in_attesa').length;
+    for (const r of b.data || []) {
+      if (!r.attivo) continue; const d = r.dati || {};
+      for (const [campo, verbo] of [['apertura', 'Apre'], ['chiusura', 'Chiude']]) {
+        const x = new Date(d[campo]); if (isNaN(x)) continue;
+        add(isoG(x), { k: 'bando', ord: oraIt(x), breve: `${verbo} bando`, testo: `📢 ${verbo} il bando «${d.titolo || r.id}»`, info: `${oraIt(x)}${d.numero ? ' · ' + d.numero : ''}${d.posti ? ` · ${d.posti} posti` : ''}` });
+      }
+    }
+    const esPerG = {};
+    for (const r of e.data || []) { const x = new Date(r.creato); if (isNaN(x)) continue; (esPerG[isoG(x)] = esPerG[isoG(x)] || []).push(r); }
+    for (const [g, l] of Object.entries(esPerG)) {
+      const s = l.filter(r => r.superato).length;
+      add(g, { k: 'esame', ord: '98', breve: `${l.length} ${l.length === 1 ? 'esame' : 'esami'}`, testo: `🎓 ${l.length} ${l.length === 1 ? 'esame sostenuto' : 'esami sostenuti'} · ${s} superati`, info: l.map(r => `${r.nome || '—'} ${r.punti}/${r.totale} ${r.superato ? '✅' : '❌'}`).join(' · ') });
+    }
+    for (const l of Object.values(ev)) l.sort((x, y) => String(x.ord).localeCompare(String(y.ord)));
+    return ev;
+  }
+  function disegnaCalendario(box) {
+    const ev = calEv || {}, oggi = isoG(new Date());
+    const primo = new Date(calMese), inizio = new Date(primo); inizio.setDate(1 - ((primo.getDay() + 6) % 7));   // da lunedì
+    const giorni = []; for (let i = 0; i < 42; i++) { const d = new Date(inizio); d.setDate(inizio.getDate() + i); giorni.push(d); }
+    while (giorni.length > 35 && giorni[giorni.length - 7].getMonth() !== primo.getMonth()) giorni.splice(-7);
+    const titolo = primo.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+    const prossimi = Object.keys(ev).filter(g => g >= oggi).sort().slice(0, 6);
+    const lista = g => `<ul>${ev[g].map(x => `<li><i class="cal-pt" style="--c:${CAL_C[x.k]}"></i><div>${esc(x.testo)}<small>${esc(x.info)}</small></div></li>`).join('')}</ul>`;
+    box.innerHTML = `
+      <div class="cal-barra"><h3>${esc(titolo)}</h3><div class="cal-nav"><button class="btn piccolo" type="button" data-cal-mese="-1" aria-label="Mese precedente">←</button><button class="btn piccolo" type="button" data-cal-mese="0">Oggi</button><button class="btn piccolo" type="button" data-cal-mese="1" aria-label="Mese successivo">→</button></div></div>
+      <div class="cal-leg"><span><i class="cal-pt" style="--c:${CAL_C.app}"></i>📅 Appuntamenti confermati</span><span><i class="cal-pt" style="--c:${CAL_C.bando}"></i>📢 Apertura e chiusura bandi</span><span><i class="cal-pt" style="--c:${CAL_C.esame}"></i>🎓 Esami sostenuti</span></div>
+      <div class="cal-griglia" role="grid">${['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'].map(g => `<div class="cal-gs">${g}</div>`).join('')}
+        ${giorni.map(d => { const g = isoG(d), l = ev[g] || []; return `<button type="button" class="cal-g${d.getMonth() !== primo.getMonth() ? ' fuori' : ''}${g === oggi ? ' oggi' : ''}" data-cal-g="${g}" aria-pressed="${g === calSel}" aria-label="${esc(d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }))}: ${l.length} eventi"><b>${d.getDate()}</b>${l.slice(0, 3).map(x => `<span class="cal-ev"><i class="cal-pt" style="--c:${CAL_C[x.k]}"></i><span>${esc(x.breve)}</span></span>`).join('')}${l.length > 3 ? `<span class="cal-piu">+${l.length - 3} altri</span>` : ''}</button>`; }).join('')}
+      </div>
+      <div class="cal-dett">${calSel
+        ? `<h4>${esc(giornoIt(calSel, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</h4>${ev[calSel]?.length ? lista(calSel) : '<p class="st-vuoto">Nessun evento in questo giorno.</p>'}`
+        : `<h4>Prossimi eventi</h4>${prossimi.length ? prossimi.map(g => `<p class="cal-nota" style="margin:12px 0 6px"><b>${esc(giornoIt(g, { weekday: 'long', day: 'numeric', month: 'long' }))}</b></p>${lista(g)}`).join('') : '<p class="st-vuoto">Nessun evento in programma.</p>'}`}
+        ${calSenzaData ? `<p class="cal-nota">🕒 ${calSenzaData} ${calSenzaData === 1 ? 'richiesta di appuntamento aspetta' : 'richieste di appuntamento aspettano'} ancora giorno e ora: <a href="#comando" data-cs="appuntamenti">confermale</a>.</p>` : ''}
+      </div>`;
+  }
+  async function caricaCalCmd(box) { calEv = await datiCalendario(); disegnaCalendario(box); }
+  boxCmd.addEventListener('click', e => {
+    const p = e.target.closest('[data-st-per]'); if (p) { statPeriodo = p.dataset.stPer; return caricaStatCmd(boxCmd); }
+    const m = e.target.closest('[data-cal-mese]');
+    if (m) { const v = +m.dataset.calMese; calMese = v ? new Date(calMese.getFullYear(), calMese.getMonth() + v, 1) : new Date(new Date().getFullYear(), new Date().getMonth(), 1); if (!v) calSel = isoG(new Date()); return disegnaCalendario(boxCmd); }
+    const g = e.target.closest('[data-cal-g]'); if (g) { calSel = calSel === g.dataset.calG ? null : g.dataset.calG; return disegnaCalendario(boxCmd); }
+  });
+
   const apAgg = async (id, campi, msg) => {
     const { error } = await sb.from('appuntamenti').update({ ...campi, gestito_da: utente.nome, aggiornato: new Date().toISOString() }).eq('id', id);
     toast(error ? 'Errore: ' + error.message : msg); caricaComando();
@@ -3352,7 +3622,7 @@ const GU = {
   /* ═════ TEMI ═════ */
   const TEMI = [['blu', 'Tema blu'], ['rossa', 'Notte rossa'], ['operazione', 'Operazione']];
   const btnT = document.createElement('button'); btnT.type = 'button'; btnT.className = 'gx-tema'; btnT.title = 'Cambia tema';
-  const segnaT = () => { const t = H.dataset.tema || 'blu'; btnT.innerHTML = `<i></i><span>${TEMI.find(x => x[0] === t)[1]}</span>`; btnT.setAttribute('aria-label', 'Tema: ' + TEMI.find(x => x[0] === t)[1] + ' (clicca per cambiare)'); };
+  const segnaT = () => { const t = H.dataset.tema || 'blu'; btnT.innerHTML = `<i></i><span>${TEMI.find(x => x[0] === t)[1]}</span>`; btnT.setAttribute('aria-label', 'Tema: ' + TEMI.find(x => x[0] === t)[1] + ' (clicca per cambiare)'); btnT.title = 'Tema: ' + TEMI.find(x => x[0] === t)[1] + ' · clicca per cambiare'; };
   btnT.addEventListener('click', () => {
     const i = TEMI.findIndex(x => x[0] === (H.dataset.tema || 'blu')), t = TEMI[(i + 1) % TEMI.length][0];
     if (t === 'blu') delete H.dataset.tema; else H.dataset.tema = t;
