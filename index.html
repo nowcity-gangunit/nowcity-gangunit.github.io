@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- versione 2026-11-27-novita-stat -->
+<!-- versione 2026-11-28-grafica-gx5-bandi -->
 <title>Gang Unit · NOW V4</title>
 <meta name="description" content="Regolamento e manuale operativo della Gang Unit del Los Santos Police Department · NOW V4 Roleplay.">
 <meta property="og:title" content="Gang Unit · NOW V4 — Area Agenti">
@@ -1387,6 +1387,200 @@ html.gx-raid #principale{animation:gx-trema .12s 10}
 .b-esito.accettata{border-color:var(--verde);background:rgba(53,208,127,.08)}.b-esito.rifiutata{border-color:var(--rosso);background:rgba(255,77,94,.07)}
 .cmd-del{order:9;margin-left:auto;border-color:color-mix(in srgb,var(--rosso) 50%,transparent)!important;color:#ff9aa5!important}
 </style>
+<style id="gx-bandi-kygo">
+/* ── Bandi: copertina, «controlla l'esito», scheda con foto ── */
+.bandi-hero{margin-bottom:18px}
+.bando.con-cover{padding-top:calc(clamp(130px,15vw,210px) - 30px)}
+.bando .b-cover{position:absolute;left:0;right:0;top:0;height:clamp(130px,15vw,210px);background:var(--b-img,none) 0% 72%/240% auto no-repeat;opacity:.9;pointer-events:none;
+  -webkit-mask:linear-gradient(180deg,#000 30%,transparent 98%);mask:linear-gradient(180deg,#000 30%,transparent 98%)}
+.bando .b-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,19,.55),transparent 35%,transparent 65%,rgba(5,9,19,.55))}
+.bando.con-cover>*:not(.b-cover){position:relative}
+.bando[data-stato="chiuso"] .b-cover{filter:grayscale(.8)}
+.b-controlla{margin:0 0 22px}
+.b-mie{padding:16px 20px;display:grid;gap:10px}
+.b-mia{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:12px 14px;border-radius:12px;border:1px solid var(--linea);background:rgba(5,9,19,.45)}
+.b-mia b{font:800 17px var(--f-titolo);text-transform:uppercase;letter-spacing:.02em}
+.b-mia small{display:block;color:var(--tenue);font-size:13px}
+.b-mia p{margin:8px 0 0;font-size:14.5px}
+.b-mia-st{flex:none;padding:5px 11px;border-radius:999px;font:800 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--linea);white-space:nowrap}
+.b-mia.ok .b-mia-st{color:var(--verde);border-color:color-mix(in srgb,var(--verde) 50%,transparent);background:color-mix(in srgb,var(--verde) 10%,transparent)}
+.b-mia.ko .b-mia-st{color:var(--rosso);border-color:color-mix(in srgb,var(--rosso) 50%,transparent);background:color-mix(in srgb,var(--rosso) 10%,transparent)}
+.b-mia.att .b-mia-st{color:var(--giallo);border-color:color-mix(in srgb,var(--giallo) 50%,transparent);background:color-mix(in srgb,var(--giallo) 10%,transparent)}
+.b-mie-login{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.b-mie-login p,.b-mie-vuoto{margin:0;color:var(--tenue)}
+@media (max-width:640px){.b-mia{flex-direction:column}.bando.con-cover{padding-top:110px}.bando .b-cover{height:140px}}
+
+/* ── firma nel piè di pagina ── */
+.kygo{max-width:min(1680px,92vw);margin:26px auto 0;padding-top:22px;border-top:1px dashed var(--linea);display:flex;justify-content:center}
+.kygo-firma{position:relative;display:inline-flex;align-items:center;gap:16px;padding:12px 28px;border-radius:999px;isolation:isolate;background:rgba(5,9,19,.7);overflow:hidden;box-shadow:0 14px 40px -18px #000,0 0 40px -18px var(--blu)}
+.kygo-firma:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--gx-a,0deg),#f2b938,#ff3b4f,#3d7bff,#a78bfa,#f2b938);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gx-bordo 4s linear infinite}
+.kygo-firma:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-20deg);animation:kygo-passa 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes kygo-passa{0%,55%{left:-60%}100%{left:140%}}
+.kygo-tx{display:flex;flex-direction:column;align-items:center;line-height:1}
+.kygo small{font:700 10.5px var(--f-mono);letter-spacing:.3em;text-transform:uppercase;color:var(--tenue);margin-bottom:5px}
+.kygo b{position:relative;font:900 32px/1 var(--f-titolo);font-style:italic;letter-spacing:.24em;padding-left:.24em;
+  background:linear-gradient(90deg,#3d7bff,#a78bfa,#ffe08a,#ff4d5e,#3d7bff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:kygo-scorri 6s linear infinite;filter:drop-shadow(0 0 14px rgba(242,185,56,.35))}
+@keyframes kygo-scorri{to{background-position:300% 0}}
+.kygo b:before,.kygo b:after{content:attr(data-t);position:absolute;inset:0;padding-left:.24em;-webkit-background-clip:initial;background:none;opacity:0;pointer-events:none}
+.kygo b:before{color:#ff3b4f;animation:kygo-gl 5s steps(1) infinite}
+.kygo b:after{color:#3d7bff;animation:kygo-gl 5s .06s steps(1) infinite reverse}
+@keyframes kygo-gl{0%,92%,100%{opacity:0;transform:none;clip-path:none}93%{opacity:.75;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}95%{opacity:.75;transform:translate(3px,-1px);clip-path:inset(60% 0 8% 0)}97%{opacity:0}}
+.kygo-firma:hover b:before,.kygo-firma:hover b:after{animation-duration:.6s}
+.kygo-cod{font:800 15px var(--f-mono);color:var(--oro);text-shadow:0 0 12px var(--oro)}
+.kygo-st{animation:kygo-st 3s ease-in-out infinite}
+@keyframes kygo-st{50%{transform:rotate(180deg) scale(1.3);opacity:.6}}
+@media (max-width:640px){.kygo b{font-size:26px}.kygo-firma{padding:11px 20px;gap:12px}}
+</style><script>if(!/[?&]classico/.test(location.search))document.documentElement.classList.add('gx5')</script>
+<style id="gx5">
+/* ═══ GX5 · «Centrale notturna»: sfondo vivo, riquadri di vetro, luci e animazioni.
+   Solo grafica: testi, loghi e immagini restano quelli di prima. Si spegne con ?classico ═══ */
+html.gx5{
+  --gx5-p1:color-mix(in srgb,var(--pannello) 58%,transparent);
+  --gx5-p2:color-mix(in srgb,var(--pannello2) 66%,transparent);
+  --gx5-glow:color-mix(in srgb,var(--blu) 55%,transparent);
+}
+html.gx5 body:before{opacity:.5}
+html.gx5 ::selection{background:color-mix(in srgb,var(--oro) 42%,transparent);color:#fff}
+html.gx5{scrollbar-color:color-mix(in srgb,var(--blu) 60%,var(--pannello)) var(--notte)}
+html.gx5 ::-webkit-scrollbar{width:11px;height:11px}
+html.gx5 ::-webkit-scrollbar-track{background:var(--notte)}
+html.gx5 ::-webkit-scrollbar-thumb{border-radius:10px;border:3px solid var(--notte);background:linear-gradient(180deg,var(--blu),var(--oro))}
+
+/* ── sfondo vivo ── */
+#gx5-sf{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
+#gx5-sf .au{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+#gx5-sf .au.a{width:64vmax;height:64vmax;left:-20vmax;top:-30vmax;background:var(--blu);opacity:.3;animation:gx5-a 28s ease-in-out infinite alternate}
+#gx5-sf .au.b{width:58vmax;height:58vmax;right:-26vmax;bottom:-32vmax;background:var(--rosso);opacity:.17;animation:gx5-b 33s ease-in-out infinite alternate}
+#gx5-sf .au.c{width:40vmax;height:40vmax;left:38vw;top:34vh;background:var(--oro);opacity:.055;animation:gx5-c 39s ease-in-out infinite alternate}
+@keyframes gx5-a{to{transform:translate(24vw,20vh) scale(1.15)}}
+@keyframes gx5-b{to{transform:translate(-20vw,-16vh) scale(1.2)}}
+@keyframes gx5-c{to{transform:translate(-28vw,-22vh) scale(.82)}}
+/* ── distintivo olografico gigante ── */
+#gx5-sf .emb{position:absolute;left:50%;top:47%;width:min(98vh,82vw,1000px);aspect-ratio:1;transform:translate(-50%,-50%) perspective(1400px) rotateX(var(--ex,0deg)) rotateY(var(--ey,0deg)) translate3d(var(--etx,0px),var(--ety,0px),0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+#gx5-sf .emb>*{position:absolute}
+#gx5-sf .emb .raggi{inset:-34%;opacity:.6;mix-blend-mode:screen;animation:gx5-gira 140s linear infinite;
+  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--oro) 26%,transparent) 0deg 2.5deg,transparent 2.5deg 11deg,color-mix(in srgb,var(--blu) 30%,transparent) 11deg 13deg,transparent 13deg 24deg);
+  -webkit-mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.55) 26%,transparent 60%);mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.55) 26%,transparent 60%)}
+#gx5-sf .emb .raggi.b{animation-direction:reverse;animation-duration:200s;opacity:.35;transform:rotate(7deg)}
+#gx5-sf .emb .alone{inset:10%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--oro) 34%,transparent),color-mix(in srgb,var(--blu) 22%,transparent) 42%,transparent 68%);filter:blur(34px);animation:gx5-respira 7s ease-in-out infinite}
+@keyframes gx5-respira{50%{transform:scale(1.12);opacity:.65}}
+@keyframes gx5-gira{to{transform:rotate(360deg)}}
+#gx5-sf .emb svg{inset:0;width:100%;height:100%;overflow:visible}
+#gx5-sf .emb .g1{transform-origin:500px 500px;animation:gx5-gira 70s linear infinite}
+#gx5-sf .emb .g2{transform-origin:500px 500px;animation:gx5-gira 46s linear infinite reverse}
+#gx5-sf .emb .g3{transform-origin:500px 500px;animation:gx5-gira 110s linear infinite}
+#gx5-sf .emb .g4{transform-origin:500px 500px;animation:gx5-gira 22s linear infinite reverse}
+#gx5-sf .emb .tac{fill:none;stroke:var(--oro);stroke-opacity:.5;stroke-width:16;stroke-dasharray:1.6 12.6}
+#gx5-sf .emb .tac2{fill:none;stroke:var(--oro);stroke-opacity:.75;stroke-width:26;stroke-dasharray:3 140.4}
+#gx5-sf .emb .cer{fill:none;stroke:var(--oro);stroke-opacity:.35;stroke-width:1.4}
+#gx5-sf .emb .tra{fill:none;stroke:var(--blu);stroke-opacity:.7;stroke-width:2.5;stroke-dasharray:70 22 8 22}
+#gx5-sf .emb .arc{fill:none;stroke:var(--oro);stroke-opacity:.85;stroke-width:5;stroke-linecap:round;stroke-dasharray:240 325.5;filter:drop-shadow(0 0 8px var(--oro))}
+#gx5-sf .emb .arcb{fill:none;stroke:var(--blu);stroke-opacity:.8;stroke-width:3;stroke-linecap:round;stroke-dasharray:90 220;filter:drop-shadow(0 0 6px var(--blu))}
+#gx5-sf .emb text{font:800 17px var(--f-mono);letter-spacing:9px;fill:var(--oro);fill-opacity:.7;text-transform:uppercase}
+#gx5-sf .emb .mira{stroke:var(--blu);stroke-opacity:.45;stroke-width:1.2}
+#gx5-sf .emb .radar{inset:13%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 290deg,color-mix(in srgb,var(--blu) 10%,transparent) 320deg,color-mix(in srgb,var(--blu) 55%,transparent) 359deg,transparent 360deg);
+  -webkit-mask:radial-gradient(circle,transparent 46%,#000 47%,#000 70%,transparent 71%);mask:radial-gradient(circle,transparent 46%,#000 47%,#000 70%,transparent 71%);animation:gx5-gira 5.5s linear infinite;mix-blend-mode:screen}
+#gx5-sf .emb .onda{inset:22%;border-radius:50%;border:2px solid var(--oro);opacity:0;animation:gx5-onda 6s cubic-bezier(.1,.6,.3,1) infinite;box-shadow:0 0 24px var(--oro),inset 0 0 24px var(--oro)}
+#gx5-sf .emb .onda.b{border-color:var(--blu);box-shadow:0 0 24px var(--blu),inset 0 0 24px var(--blu);animation-delay:3s}
+@keyframes gx5-onda{0%{transform:scale(.55);opacity:0}8%{opacity:.7}100%{transform:scale(1.7);opacity:0}}
+#gx5-sf .emb .dist{inset:21%;-webkit-mask:radial-gradient(circle,#000 50%,transparent 71%);mask:radial-gradient(circle,#000 50%,transparent 71%);mix-blend-mode:screen}
+#gx5-sf .emb.glitch .dist{animation:gx5-glitch .45s steps(1)}
+#gx5-sf .emb .dist img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none}
+#gx5-sf .emb .dist .base{opacity:.34;filter:saturate(1.2) contrast(1.08)}
+#gx5-sf .emb .dist .scan{opacity:1;filter:brightness(1.6) saturate(1.4);-webkit-mask:linear-gradient(180deg,transparent 0,transparent 42%,#000 49%,#000 51%,transparent 58%,transparent 100%) 0 0/100% 320% no-repeat;mask:linear-gradient(180deg,transparent 0,transparent 42%,#000 49%,#000 51%,transparent 58%,transparent 100%) 0 0/100% 320% no-repeat;animation:gx5-scan 5.5s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes gx5-scan{0%{-webkit-mask-position:0 100%;mask-position:0 100%}100%{-webkit-mask-position:0 0;mask-position:0 0}}
+#gx5-sf .emb .dist .cr,#gx5-sf .emb .dist .cb{opacity:0;mix-blend-mode:screen}
+#gx5-sf .emb .dist .cr{filter:sepia(1) saturate(8) hue-rotate(-40deg) brightness(.9);transform:translateX(-7px)}
+#gx5-sf .emb .dist .cb{filter:sepia(1) saturate(8) hue-rotate(170deg) brightness(.9);transform:translateX(7px)}
+#gx5-sf .emb .dist .righe{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px);mix-blend-mode:multiply}
+@keyframes gx5-glitch{0%{transform:translate(9px,-3px) skewX(-6deg);filter:hue-rotate(40deg)}25%{transform:translate(-12px,2px);filter:none}50%{transform:translate(4px,0) skewX(4deg)}75%,100%{transform:none}}
+#gx5-sf .emb.glitch .dist .cr,#gx5-sf .emb.glitch .dist .cb{opacity:.55}
+@media (max-width:760px){#gx5-sf .emb{width:118vw;top:40%;opacity:.5}#gx5-sf .emb text{display:none}}#gx5-sf canvas{position:absolute;inset:0;width:100%;height:100%}
+#gx5-sf .lamp{position:absolute;top:-34vh;width:56vw;height:56vh;border-radius:50%;filter:blur(90px);opacity:0}
+#gx5-sf .lamp.r{left:-18vw;background:#ff1e3c;animation:gx5-lamp 11s infinite}
+#gx5-sf .lamp.b{right:-18vw;background:#1e5cff;animation:gx5-lamp 11s 5.5s infinite}
+@keyframes gx5-lamp{0%,76%,100%{opacity:0}79%{opacity:.2}81%{opacity:.03}83%{opacity:.22}87%{opacity:0}}
+#gx5-sf .vign{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 38%,transparent 45%,rgba(0,0,0,.6))}
+#gx5-sf .grana{position:absolute;inset:-60px;opacity:.06;mix-blend-mode:overlay;animation:gx5-grana .9s steps(3) infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes gx5-grana{33%{transform:translate(-22px,14px)}66%{transform:translate(18px,-26px)}}
+
+/* ── riquadri di vetro (li riconosce gx5.js) ── */
+html.gx5 .gx5-v{--pannello:var(--gx5-p1);--pannello2:var(--gx5-p2);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.015),0 26px 60px -34px #000;
+  transition:border-color .25s,box-shadow .3s,transform .25s}
+html.gx5 .gx5-v.gx5-n{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+html.gx5 .gx5-l{background-image:radial-gradient(560px circle at var(--mx,-999px) var(--my,-999px),color-mix(in srgb,var(--oro) 11%,transparent),color-mix(in srgb,var(--blu) 5%,transparent) 30%,transparent 48%),linear-gradient(90deg,transparent 4%,color-mix(in srgb,var(--blu) 75%,transparent) 30%,color-mix(in srgb,var(--oro) 80%,transparent) 70%,transparent 96%);background-size:auto,100% 1px;background-repeat:no-repeat;background-position:0 0,0 0}
+html.gx5 .gx5-v:not(.gx5-n):hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--oro) 42%,var(--linea));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px color-mix(in srgb,var(--oro) 12%,transparent),0 30px 70px -32px #000,0 0 56px -18px var(--gx5-glow)}
+/* agganciato: angoli da mirino quando passi sopra */
+html.gx5 .gx5-h.gx5-rel{position:relative}
+html.gx5 .gx5-h:after{content:"";position:absolute;inset:7px;pointer-events:none;opacity:.32;z-index:3;transition:opacity .2s,inset .3s cubic-bezier(.2,.9,.3,1.3);
+  --c:color-mix(in srgb,var(--oro) 90%,#fff);
+  background:
+    linear-gradient(var(--c),var(--c)) top left/16px 2px no-repeat,linear-gradient(var(--c),var(--c)) top left/2px 16px no-repeat,
+    linear-gradient(var(--c),var(--c)) top right/16px 2px no-repeat,linear-gradient(var(--c),var(--c)) top right/2px 16px no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom left/16px 2px no-repeat,linear-gradient(var(--c),var(--c)) bottom left/2px 16px no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom right/16px 2px no-repeat,linear-gradient(var(--c),var(--c)) bottom right/2px 16px no-repeat}
+html.gx5 .gx5-h:hover:after{opacity:1;inset:10px;filter:drop-shadow(0 0 6px var(--oro))}
+
+/* entrata quando scorri */
+html.gx5 .gx5-r{opacity:0;transform:translateY(26px) scale(.985);filter:blur(4px)}
+html.gx5 .gx5-r.gx5-in{opacity:1;transform:none;filter:none;transition:opacity .7s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*70ms),transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*70ms),filter .7s calc(var(--d,0)*70ms)}
+
+/* ── barra in alto ── */
+html.gx5 .barra{background-color:color-mix(in srgb,var(--notte) 68%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom-color:transparent;box-shadow:0 12px 40px -22px #000;
+  background-image:linear-gradient(90deg,transparent,var(--blu),var(--oro),var(--rosso),transparent,transparent)!important;background-size:220% 1px!important;background-repeat:no-repeat!important;background-position:0 100%!important;animation:gx5-riga 9s linear infinite}
+@keyframes gx5-riga{to{background-position:-220% 100%}}
+html.gx5 .marchio img{transition:filter .3s,transform .3s}
+html.gx5 .marchio:hover img{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--oro) 70%,transparent));transform:scale(1.06) rotate(-3deg)}
+html.gx5 .nav a{transition:color .2s,background .2s,box-shadow .25s}
+html.gx5 .nav a:after{background:linear-gradient(90deg,var(--blu),var(--oro));box-shadow:0 0 10px var(--oro)}
+html.gx5 .nav a[aria-current="page"],html.gx5 .nav a.attivo{background:linear-gradient(180deg,color-mix(in srgb,var(--blu) 22%,transparent),color-mix(in srgb,var(--blu) 6%,transparent))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blu) 45%,transparent),0 0 24px -8px var(--blu);color:#fff}
+html.gx5 .cerca input{transition:border-color .2s,box-shadow .25s,background-color .2s}
+html.gx5 .cerca input:focus{border-color:var(--blu);box-shadow:0 0 0 4px color-mix(in srgb,var(--blu) 18%,transparent),0 0 30px -8px var(--blu)}
+
+/* ── pulsanti ── */
+html.gx5 .btn{transition:transform .15s,border-color .2s,box-shadow .25s,background-position .7s}
+html.gx5 .btn:hover{box-shadow:0 12px 30px -14px color-mix(in srgb,var(--oro) 70%,transparent),0 0 0 1px color-mix(in srgb,var(--oro) 30%,transparent)}
+html.gx5 .btn:active{transform:translateY(0) scale(.97)}
+html.gx5 .btn.p{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 47%,transparent 62%) -160% 0/55% 100% no-repeat,linear-gradient(180deg,#ffe48c,#f2b938 48%,#c98714)!important;
+  box-shadow:0 12px 32px -12px color-mix(in srgb,var(--oro) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(0,0,0,.18);animation:gx5-brilla 5.5s ease-in-out infinite}
+html.gx5 .btn.p:hover{box-shadow:0 16px 40px -12px color-mix(in srgb,var(--oro) 95%,transparent),0 0 0 3px color-mix(in srgb,var(--oro) 22%,transparent),inset 0 1px 0 rgba(255,255,255,.7)}
+@keyframes gx5-brilla{0%,62%{background-position:-160% 0,0 0}86%,100%{background-position:260% 0,0 0}}
+
+/* ── copertina ── */
+html.gx5 .copertina .banner{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s;transform-style:preserve-3d;
+  box-shadow:0 40px 90px -40px #000,0 0 0 1px color-mix(in srgb,var(--oro) 22%,transparent),0 0 70px -26px var(--blu);animation:gx5-sirena 6s ease-in-out infinite}
+@keyframes gx5-sirena{0%,100%{box-shadow:0 40px 90px -40px #000,0 0 0 1px color-mix(in srgb,var(--oro) 22%,transparent),-30px 0 80px -36px #1e5cff,30px 0 80px -40px transparent}50%{box-shadow:0 40px 90px -40px #000,0 0 0 1px color-mix(in srgb,var(--oro) 22%,transparent),-30px 0 80px -40px transparent,30px 0 80px -36px #ff1e3c}}
+.gx5-luce{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(104deg,transparent 38%,rgba(255,255,255,.14) 47%,rgba(255,240,200,.05) 52%,transparent 60%) no-repeat;background-size:260% 100%;background-position:160% 0;mix-blend-mode:screen;animation:gx5-passa 8s ease-in-out 1.2s infinite}
+@keyframes gx5-passa{0%,55%{background-position:160% 0}90%,100%{background-position:-60% 0}}
+.gx5-luce:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+html.gx5 .titolo-doc h1{background-image:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%),linear-gradient(180deg,#fff6d2 0%,var(--oro) 48%,#a8700f 100%);background-size:280% 100%,100% 100%;background-repeat:no-repeat;animation:gx5-titolo 7s ease-in-out infinite}
+html.gx5 .cap-testa .num{background-image:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,var(--oro-chiaro),#9a6410);background-size:280% 100%,100% 100%;background-repeat:no-repeat;animation:gx5-titolo 8s ease-in-out infinite}
+@keyframes gx5-titolo{0%,58%{background-position:160% 0,0 0}92%,100%{background-position:-70% 0,0 0}}
+html.gx5 .chip{box-shadow:0 0 18px -6px currentColor;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.gx5 .chip i{box-shadow:0 0 8px currentColor;animation:gx5-punto 2.4s ease-in-out infinite}
+@keyframes gx5-punto{50%{opacity:.35}}
+html.gx5 .capo .n,html.gx5 .art h3 .ref{text-shadow:0 0 18px color-mix(in srgb,var(--oro) 55%,transparent)}
+html.gx5 .art h3 .ref{box-shadow:0 0 16px -6px var(--oro)}
+html.gx5 .indice a.attivo{box-shadow:inset 3px 0 0 var(--blu),0 0 22px -10px var(--blu);background:linear-gradient(90deg,color-mix(in srgb,var(--blu) 24%,transparent),transparent)!important}
+html.gx5 tbody tr{transition:background-color .15s}
+html.gx5 tbody tr:hover td{background-color:color-mix(in srgb,var(--blu) 8%,transparent)}
+html.gx5 .gx-tema,html.gx5 #su,html.gx5 .su{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 30px -12px #000,0 0 0 1px color-mix(in srgb,var(--blu) 25%,transparent),0 0 24px -10px var(--blu)}
+html.gx5 footer{position:relative;border-top-color:transparent}
+html.gx5 footer:before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--blu),var(--oro),var(--rosso),transparent);box-shadow:0 0 18px var(--blu)}
+
+@media (max-width:760px){
+  html.gx5 .gx5-v{-webkit-backdrop-filter:none;backdrop-filter:none;--gx5-p1:color-mix(in srgb,var(--pannello) 95%,transparent);--gx5-p2:color-mix(in srgb,var(--pannello2) 95%,transparent)}
+  html.gx5 .gx5-h:after{display:none}
+}
+@media (prefers-reduced-motion:reduce){html.gx5 .gx5-r{opacity:1;transform:none;filter:none}html.gx5 .copertina .banner{transform:none}}
+@media print{#gx5-sf{display:none}html.gx5 .gx5-r{opacity:1!important;transform:none!important;filter:none!important}}
+</style>
 </head>
 <body id="top">
 
@@ -1974,7 +2168,7 @@ Ha diritto a cure mediche e a un pasto. Ha compreso i suoi diritti?</pre></div>
 
 <section class="vista" id="v-bandi" data-vista="bandi" aria-label="Bandi" hidden>
   <div class="wrap">
-    <div class="pagina-testa"><div><small>Reclutamento</small><h1>Bandi e <span>candidature</span></h1><p>I bandi della Gang Unit si pubblicano qui. La candidatura si compila sul sito e arriva direttamente all'Alto Comando su Discord.</p></div></div>
+    <div class="ap-hero bandi-hero"><small>Reclutamento</small><h1>Bandi e <span>candidature</span></h1><p>I bandi della Gang Unit si pubblicano qui. La candidatura si compila sul sito e arriva direttamente all'Alto Comando su Discord; l'esito compare qui, nella pagina Bandi.</p></div>
     <ol class="percorso">
       <li><b>1</b><span>Leggi il bando</span><small>Requisiti e scadenze</small></li>
       <li><b>2</b><span>Studia il regolamento</span><small>Prova l'esame d'accademia</small></li>
@@ -1982,6 +2176,10 @@ Ha diritto a cure mediche e a un pasto. Ha compreso i suoi diritti?</pre></div>
       <li><b>4</b><span>Colloquio</span><small>Con un Tenente II o superiore</small></li>
       <li><b>5</b><span>Recluta</span><small>Poi l'esame per Agente I</small></li>
     </ol>
+    <details class="ap-controlla riquadro b-controlla" id="b-controlla">
+      <summary>📨 Hai già inviato una candidatura? Controlla l'esito</summary>
+      <div class="b-mie" id="b-mie"></div>
+    </details>
     <div class="bandi-lista" id="bandi-lista"></div>
   </div>
 </section>
@@ -2042,6 +2240,7 @@ Ha diritto a cure mediche e a un pasto. Ha compreso i suoi diritti?</pre></div>
     <div><b>Gang Unit · NOW V4</b>Los Santos Police Department · Regolamento interno GU-NOW-001</div>
     <a href="#appuntamenti" class="ap-piede">📅 Appuntamenti in centrale</a><span>Rev. 1.0 · 12/11/2026</span>
   </div>
+  <div class="kygo"><div class="kygo-firma" title="Developed and ideated by KYGO"><span class="kygo-cod" aria-hidden="true">&lt;/&gt;</span><span class="kygo-tx"><small>Developed and ideated by</small><b data-t="KYGO">KYGO</b></span><span class="kygo-cod kygo-st" aria-hidden="true">✦</span></div></div>
 </footer>
 <a class="su" href="#home" aria-label="Torna in alto">↑</a>
 
@@ -2523,7 +2722,7 @@ const GU = {
     const nb = $('#nav-bandi'); nb.hidden = !aperti; nb.textContent = aperti;
     $('#bandi-lista').innerHTML = lista.length ? lista.map(b => {
       const st = statoB(b), cd = st === 'aperto' ? b.chiusura : st === 'arrivo' ? b.apertura : null, inv = inviate[b.id];
-      return `<article class="bando" id="bando-${esc(b.id)}" data-stato="${st}">
+      return `<article class="bando con-cover" id="bando-${esc(b.id)}" data-stato="${st}"${b.immagine ? ` style="--b-img:url('${esc(b.immagine)}')"` : ''}><div class="b-cover" aria-hidden="true"></div>
         <div class="b-testa"><span class="b-stato"><i></i>${NOMI_S[st]}</span><span class="b-num">${esc(b.numero)}</span>${inv ? `<span class="b-inv ${esc(inv)}">${inv === 'accettata' ? '✅ Candidatura accettata' : inv === 'rifiutata' ? '❌ Candidatura non accettata' : '🕒 Candidatura inviata · in valutazione'}</span>` : ''}</div>${inv && inv !== 'in_attesa' && mieNote[b.id] ? `<div class="b-esito ${esc(inv)}">💬 <b>Messaggio dell'Alto Comando:</b> ${esc(mieNote[b.id])}</div>` : ''}
         <h2>${esc(b.titolo)}</h2><p class="b-sotto">${esc(b.sotto)}</p>
         <div class="b-dati"><div><small>Posti</small><b>${esc(b.posti)}</b></div><div><small>Aperto a</small><b>${esc(b.apertoA)}</b></div><div><small>Apertura</small><b>${dataB(b.apertura)}</b></div><div><small>Chiusura</small><b>${dataB(b.chiusura)}</b></div>${cd ? `<div class="b-cd"><small>${st === 'aperto' ? 'Chiude tra' : 'Apre tra'}</small><b data-cd="${esc(cd)}">${manca(+new Date(cd) - Date.now())}</b></div>` : ''}</div>
@@ -2860,6 +3059,20 @@ const GU = {
   });
   caricaBandi();
   const _ab2 = applicaAccesso; applicaAccesso = function () { _ab2(); caricaBandi(); };
+  // «Hai già inviato una candidatura? Controlla l'esito»: le candidature dell'utente collegato con Discord
+  const ESITI_C = { in_attesa: ['🕒 In valutazione', 'att'], accettata: ['✅ Accettata', 'ok'], rifiutata: ['❌ Non accettata', 'ko'] };
+  async function mieCandidatureLista() {
+    const box = $('#b-mie'); if (!box || !$('#b-controlla')?.open) return;
+    if (!sb) { box.innerHTML = '<p class="b-mie-vuoto">Il controllo dell\'esito non è disponibile in questo momento.</p>'; return; }
+    if (!utente) { box.innerHTML = '<div class="b-mie-login"><p>Accedi con Discord: vedi lo stato di tutte le candidature che hai inviato e il messaggio dell\'Alto Comando.</p><button type="button" class="btn p" data-b-accedi>Accedi con Discord</button></div>'; return; }
+    box.innerHTML = '<p class="b-mie-vuoto">Carico le tue candidature…</p>';
+    const { data, error } = await sb.from('candidature').select('id,bando_id,bando_titolo,creata,stato,nota,deciso_il').eq('discord_id', utente.id).order('creata', { ascending: false }).limit(20);
+    if (error) { box.innerHTML = `<p class="b-mie-vuoto">Errore: ${esc(error.message)}</p>`; return; }
+    box.innerHTML = (data || []).length ? data.map(c => { const s = ESITI_C[c.stato] || [c.stato, '']; return `<div class="b-mia ${s[1]}"><div><b>${esc(c.bando_titolo || c.bando_id)}</b><small>Inviata il ${dataB(c.creata)}${c.deciso_il ? ` · valutata il ${dataB(c.deciso_il)}` : ''}</small>${c.nota && c.stato !== 'in_attesa' ? `<p>💬 <b>Messaggio dell'Alto Comando:</b> ${esc(c.nota)}</p>` : ''}</div><span class="b-mia-st">${s[0]}</span></div>`; }).join('') : '<p class="b-mie-vuoto">Non hai ancora inviato candidature con questo account Discord.</p>';
+  }
+  $('#b-controlla')?.addEventListener('toggle', mieCandidatureLista);
+  $('#b-mie')?.addEventListener('click', e => { if (e.target.closest('[data-b-accedi]')) accedi(); });
+  const _ab4 = applicaAccesso; applicaAccesso = function () { _ab4(); mieCandidatureLista(); };
 
 
   /* ═════════════ APPUNTAMENTI IN CENTRALE ═════════════ */
@@ -2981,7 +3194,7 @@ const GU = {
     box.innerHTML = error ? `<p class="cand-err">Controllo non riuscito: ${esc(error.message)}</p>` : r ? apSchedaRisposta(r) : '<p class="cand-err">Nessuna richiesta con questo codice. Controlla di averlo scritto bene (es. AP-7K2QX).</p>';
   });
   apRenderTipi();
-  { const bg = $('.hero-bg')?.getAttribute('src'); if (bg) $('.ap-hero').style.setProperty('--ap-img', `url("${bg}")`); }
+  { const bg = document.querySelector('.hero-bg')?.getAttribute('src'); if (bg) { document.querySelectorAll('.ap-hero').forEach(h => h.style.setProperty('--ap-img', `url("${bg}")`)); document.getElementById('bandi-lista')?.style.setProperty('--b-img', `url("${bg}")`); } }
 
   // ── Area Comando: scheda «Appuntamenti» ──
   function cardAppCmd(r) {
@@ -3912,6 +4125,232 @@ const GU = {
   const controllaT = () => { const t = sessione()?.access_token || null; if (t !== ultimoToken) { ultimoToken = t; aggiornaTessera(); } };
   controllaT(); setInterval(controllaT, 2000);
   document.addEventListener('click', e => { if (e.target.closest('.bl-btn,[data-ricontrolla]')) setTimeout(aggiornaTessera, 1500); });
+})();
+</script>
+<script id="gx5-js">
+// GX5 · sfondo vivo, riquadri di vetro, entrate animate, luce che segue il mouse. Solo grafica.
+(function () {
+  var H = document.documentElement;
+  if (!H.classList.contains('gx5')) return;
+  var ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch = matchMedia('(pointer: coarse)').matches;
+
+  // ── sfondo ──
+  var sf = document.createElement('div');
+  sf.id = 'gx5-sf'; sf.setAttribute('aria-hidden', 'true');
+  sf.innerHTML = '<div class="au a"></div><div class="au b"></div><div class="au c"></div><div class="emb"><div class="raggi"></div><div class="raggi b"></div><div class="alone"></div><div class="radar"></div><div class="onda"></div><div class="onda b"></div><div class="dist"><img class="base" alt=""><img class="cr" alt=""><img class="cb" alt=""><img class="scan" alt=""><div class="righe"></div></div><svg viewBox="0 0 1000 1000"><defs><path id="gx5-tp" d="M500,500 m-405,0 a405,405 0 1,1 810,0 a405,405 0 1,1 -810,0"/></defs><g class="mira"><line x1="0" y1="500" x2="300" y2="500"/><line x1="700" y1="500" x2="1000" y2="500"/><line x1="500" y1="-40" x2="500" y2="120"/><line x1="500" y1="880" x2="500" y2="1040"/></g><g class="g1"><circle class="cer" cx="500" cy="500" r="488"/><circle class="tac" cx="500" cy="500" r="470"/><circle class="tac2" cx="500" cy="500" r="466"/></g><g class="g2"><circle class="tra" cx="500" cy="500" r="440"/></g><g class="g3"><text><textPath href="#gx5-tp">LOS SANTOS POLICE DEPARTMENT ◆ GANG UNIT ◆ NOW V4 ◆ RISERVATO ◆ SOLO PERSONALE AUTORIZZATO ◆</textPath></text></g><g class="g4"><circle class="arc" cx="500" cy="500" r="360"/><circle class="arcb" cx="500" cy="500" r="340"/></g><circle class="cer" cx="500" cy="500" r="380"/></svg></div><canvas></canvas><div class="lamp r"></div><div class="lamp b"></div><div class="vign"></div><div class="grana"></div>';
+  document.body.insertBefore(sf, document.body.firstChild);
+  // il distintivo della Gang Unit (lo stesso logo del sito, non modificato) diventa un ologramma
+  var emb = sf.querySelector('.emb'), logo = document.querySelector('.marchio img');
+  if (logo && logo.src) sf.querySelectorAll('.dist img').forEach(function (im) { im.src = logo.src; });
+  else emb.querySelector('.dist').remove();
+  if (!ridotto) (function glitch() { setTimeout(function () { emb.classList.add('glitch'); setTimeout(function () { emb.classList.remove('glitch'); glitch(); }, 450); }, 6000 + Math.random() * 7000); })();
+  // colori del tema attivo
+  var col = {};
+  function leggiColori() {
+    var cs = getComputedStyle(H), p = document.createElement('i');
+    document.body.appendChild(p);
+    ['blu', 'oro', 'rosso', 'pannello', 'pannello2'].forEach(function (k) { p.style.color = cs.getPropertyValue('--' + k).trim() || '#000'; col[k] = getComputedStyle(p).color; });
+    p.remove();
+  }
+  leggiColori();
+  var rgba = function (c, a) { return c.replace('rgb(', 'rgba(').replace(')', ',' + a + ')'); };
+
+  // ── particelle: polvere di luce che sale, collegamenti da radar, impulsi ──
+  var cv = sf.querySelector('canvas'), ctx = cv.getContext('2d'), W = 0, Hh = 0, dpr = 1, parts = [], ping = [], mx = 0, my = 0, tx = 0, ty = 0;
+  function dim() {
+    dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; Hh = innerHeight;
+    cv.width = W * dpr; cv.height = Hh * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(touch ? 40 : 95, W * Hh / 21000));
+    while (parts.length < n) parts.push(nuova(true));
+    parts.length = n;
+    citta();
+  }
+  // skyline di Los Santos disegnato una volta (si rifà solo se cambia la finestra)
+  var sky = document.createElement('canvas'), antenne = [], finestre = [], fari = [];
+  function citta() {
+    var hMax = Math.min(Hh * .34, 330), sc = sky.getContext('2d');
+    sky.width = W * dpr; sky.height = (hMax + 20) * dpr; sc.setTransform(dpr, 0, 0, dpr, 0, 0);
+    antenne = []; finestre = []; fari = [];
+    var seme = 7, rnd = function () { seme = (seme * 16807) % 2147483647; return (seme - 1) / 2147483646; };
+    var base = hMax + 20;
+    for (var strato = 0; strato < 2; strato++) {
+      var x = -20, lontano = strato === 0;
+      while (x < W + 20) {
+        var w = (lontano ? 26 : 34) + rnd() * (lontano ? 60 : 90), alto = rnd() < .12;
+        var h = (lontano ? .35 : .18) * hMax + rnd() * (lontano ? .5 : .45) * hMax * (alto ? 1.45 : 1);
+        h = Math.min(h, hMax); var top = base - h;
+        var g = sc.createLinearGradient(0, top, 0, base);
+        g.addColorStop(0, lontano ? 'rgba(18,30,62,.85)' : 'rgba(7,12,26,.97)'); g.addColorStop(1, lontano ? 'rgba(8,14,32,.9)' : 'rgba(3,6,14,1)');
+        sc.fillStyle = g; sc.fillRect(x, top, w, h);
+        sc.fillStyle = lontano ? 'rgba(120,160,255,.12)' : rgba(col.blu, .35); sc.fillRect(x, top, w, 1);   // bordo illuminato
+        if (!lontano) for (var wy = top + 8; wy < base - 6; wy += 9) for (var wx = x + 5; wx < x + w - 6; wx += 8) {
+          var r2 = rnd(); if (r2 < .17) { sc.fillStyle = r2 < .05 ? 'rgba(255,214,120,.75)' : r2 < .11 ? 'rgba(160,195,255,.55)' : 'rgba(255,190,90,.35)'; sc.fillRect(wx, wy, 3, 4); if (r2 < .012) finestre.push([wx, wy - base]); }
+        }
+        if (!lontano && h > hMax * .62) { sc.fillStyle = 'rgba(3,6,14,1)'; sc.fillRect(x + w / 2 - 1, top - 22, 2, 22); antenne.push([x + w / 2, top - 22 - base, rnd() * 3]); }
+        if (!lontano && fari.length < 3 && h > hMax * .5 && x > W * (.12 + fari.length * .3)) fari.push([x + w / 2, top - base, rnd() * 6]);
+        x += w + (lontano ? 2 : rnd() * 6);
+      }
+    }
+    sky.alto = base;
+  }
+  function nuova(ovunque) {
+    var r = Math.random();
+    return { x: Math.random() * W, y: ovunque ? Math.random() * Hh : Hh + 10, z: .25 + Math.random() * .75, r: .5 + Math.random() * 1.5, v: .12 + Math.random() * .3, f: Math.random() * 6.28, c: r < .55 ? 'blu' : r < .85 ? 'oro' : 'rosso' };
+  }
+  var ultimo = 0, prossimoPing = 2500;
+  function disegna(t) {
+    var dt = Math.min(50, t - ultimo || 16); ultimo = t;
+    tx += (mx - tx) * .05; ty += (my - ty) * .05;
+    ctx.clearRect(0, 0, W, Hh);
+    ctx.globalCompositeOperation = 'lighter';
+    // fari dei palazzi che spazzano il cielo
+    for (var fi = 0; fi < fari.length; fi++) {
+      var fx = fari[fi][0], fy = Hh + fari[fi][1], ang = -Math.PI / 2 + Math.sin(t * .00035 + fari[fi][2]) * .55, L = Hh * 1.3, sp = .055;
+      var gr = ctx.createLinearGradient(fx, fy, fx + Math.cos(ang) * L, fy + Math.sin(ang) * L);
+      gr.addColorStop(0, 'rgba(190,215,255,.16)'); gr.addColorStop(.5, 'rgba(150,185,255,.05)'); gr.addColorStop(1, 'rgba(150,185,255,0)');
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(fx, fy);
+      ctx.lineTo(fx + Math.cos(ang - sp) * L, fy + Math.sin(ang - sp) * L); ctx.lineTo(fx + Math.cos(ang + sp) * L, fy + Math.sin(ang + sp) * L); ctx.closePath(); ctx.fill();
+    }
+    // luce che segue il mouse: si vede attraverso i riquadri di vetro
+    if (!touch && mx !== 0) {
+      var lx = (tx + .5) * W, ly = (ty + .5) * Hh, lg = ctx.createRadialGradient(lx, ly, 0, lx, ly, 420);
+      lg.addColorStop(0, rgba(col.blu, .26)); lg.addColorStop(.35, rgba(col.blu, .09)); lg.addColorStop(1, rgba(col.blu, 0));
+      ctx.fillStyle = lg; ctx.fillRect(lx - 420, ly - 420, 840, 840);
+      var lo = ctx.createRadialGradient(lx, ly, 0, lx, ly, 160); lo.addColorStop(0, rgba(col.oro, .1)); lo.addColorStop(1, rgba(col.oro, 0));
+      ctx.fillStyle = lo; ctx.fillRect(lx - 160, ly - 160, 320, 320);
+    }
+    var P = [];
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!ridotto) { p.y -= p.v * p.z * dt * .06; p.x += Math.sin(t * .0004 + p.f) * .12 * p.z; }
+      if (p.y < -12) parts[i] = p = nuova(false);
+      var x = p.x - tx * 26 * p.z, y = p.y - ty * 18 * p.z, tw = .55 + .45 * Math.sin(t * .002 + p.f * 3);
+      P.push([x, y, p]);
+      ctx.fillStyle = rgba(col[p.c], .07 * p.z); ctx.beginPath(); ctx.arc(x, y, p.r * 5 * p.z + 2, 0, 6.283); ctx.fill();
+      ctx.fillStyle = rgba(col[p.c], (.35 + .5 * tw) * p.z); ctx.beginPath(); ctx.arc(x, y, p.r * p.z + .3, 0, 6.283); ctx.fill();
+    }
+    ctx.lineWidth = .7;
+    for (var a = 0; a < P.length; a++) for (var b = a + 1; b < P.length; b++) {
+      var dx = P[a][0] - P[b][0], dy = P[a][1] - P[b][1], d = dx * dx + dy * dy;
+      if (d < 15000) { ctx.strokeStyle = rgba(col.blu, (1 - d / 15000) * .16 * Math.min(P[a][2].z, P[b][2].z)); ctx.beginPath(); ctx.moveTo(P[a][0], P[a][1]); ctx.lineTo(P[b][0], P[b][1]); ctx.stroke(); }
+    }
+    // impulso radar da un punto a caso
+    if (!ridotto && t > prossimoPing && P.length) { var s = P[Math.floor(Math.random() * P.length)]; ping.push({ x: s[0], y: s[1], t0: t, c: Math.random() < .7 ? 'oro' : 'rosso' }); prossimoPing = t + 3500 + Math.random() * 4500; }
+    ping = ping.filter(function (g) {
+      var k = (t - g.t0) / 2400; if (k > 1) return false;
+      ctx.strokeStyle = rgba(col[g.c], (1 - k) * .45); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(g.x, g.y, 4 + k * 130, 0, 6.283); ctx.stroke();
+      ctx.beginPath(); ctx.arc(g.x, g.y, 4 + k * 70, 0, 6.283); ctx.stroke();
+      return true;
+    });
+    ctx.globalCompositeOperation = 'source-over';
+    // skyline davanti a tutto, con finestre che si accendono e luci rosse sulle antenne
+    if (sky.alto) {
+      var oy = Hh - sky.alto;
+      ctx.drawImage(sky, 0, oy, W, sky.alto);
+      for (var fw = 0; fw < finestre.length; fw++) { var on = Math.sin(t * .0007 + fw * 1.7) > .2; ctx.fillStyle = on ? 'rgba(255,220,140,.9)' : 'rgba(10,16,32,1)'; ctx.fillRect(finestre[fw][0], Hh + finestre[fw][1], 3, 4); }
+      ctx.globalCompositeOperation = 'lighter';
+      for (var an = 0; an < antenne.length; an++) {
+        var ax = antenne[an][0], ay = Hh + antenne[an][1], acc = (Math.sin(t * .003 + antenne[an][2]) + 1) / 2;
+        var ag = ctx.createRadialGradient(ax, ay, 0, ax, ay, 14); ag.addColorStop(0, 'rgba(255,40,60,' + (.85 * acc) + ')'); ag.addColorStop(1, 'rgba(255,40,60,0)');
+        ctx.fillStyle = ag; ctx.fillRect(ax - 14, ay - 14, 28, 28);
+      }
+      // foschia sopra la città
+      var fog = ctx.createLinearGradient(0, oy - 40, 0, Hh); fog.addColorStop(0, rgba(col.blu, 0)); fog.addColorStop(.6, rgba(col.blu, .06)); fog.addColorStop(1, rgba(col.blu, .14));
+      ctx.fillStyle = fog; ctx.fillRect(0, oy - 40, W, sky.alto + 40);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+  }
+  var fermo = false, ultimoFrame = 0;
+  function ciclo(t) {
+    if (fermo) return;
+    requestAnimationFrame(ciclo);
+    if (t - ultimoFrame < 30) return;   // circa 30 fotogrammi al secondo: basta e non scalda il telefono
+    ultimoFrame = t; disegna(t);
+  }
+  dim();
+  addEventListener('resize', function () { dim(); if (ridotto) disegna(0); });
+  if (ridotto) disegna(0);
+  else {
+    requestAnimationFrame(ciclo);
+    document.addEventListener('visibilitychange', function () { fermo = document.hidden; if (!fermo) requestAnimationFrame(ciclo); });
+  }
+
+  // ── riquadri di vetro: riconosce da solo i pannelli del sito (anche quelli che compaiono dopo) ──
+  var P2 = [];
+  function coloriPannello() { leggiColori(); P2 = [col.pannello, col.pannello2]; }
+  coloriPannello();
+  var vediamo = 'IntersectionObserver' in window && !ridotto ? new IntersectionObserver(function (vis) {
+    var k = 0;
+    vis.forEach(function (v) {
+      if (!v.isIntersecting) return;
+      var el = v.target; vediamo.unobserve(el);
+      el.style.setProperty('--d', Math.min(k++, 6));
+      el.classList.add('gx5-in');
+      setTimeout(function () { el.classList.remove('gx5-r', 'gx5-in'); el.style.removeProperty('--d'); }, 1400);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' }) : null;
+  var SALTA = 'input,select,textarea,button,th,td,kbd,option,label,summary,img,svg,canvas,.btn,.barra,.barra *,#gx-intro,#gx-intro *,#gx5-sf,#gx5-sf *';
+  function classifica() {
+    var tutti = document.body.querySelectorAll('div,section,article,aside,a,details,form,li,dl,ol,ul,fieldset,blockquote,nav,header');
+    for (var i = 0; i < tutti.length; i++) {
+      var el = tutti[i];
+      if (el.dataset.gx5 || el.matches(SALTA)) continue;
+      var cs = getComputedStyle(el);
+      var pieno = P2.indexOf(cs.backgroundColor) >= 0, sfumato = cs.backgroundImage !== 'none' && (cs.backgroundImage.indexOf(col.pannello) >= 0 || cs.backgroundImage.indexOf(col.pannello2) >= 0);
+      if (!pieno && !sfumato) continue;
+      if (cs.position === 'fixed' || cs.position === 'absolute' || cs.position === 'sticky' && !el.classList.contains('indice')) { el.dataset.gx5 = '0'; continue; }
+      var r = el.getBoundingClientRect();
+      if (!r.width) continue;   // ancora nascosto: lo riprovo quando compare
+      if (r.width < 150 || r.height < 54) { el.dataset.gx5 = '0'; continue; }
+      el.dataset.gx5 = '1';
+      el.classList.add('gx5-v');
+      var dentro = el.parentElement && el.parentElement.closest('.gx5-v');
+      if (dentro) el.classList.add('gx5-n');
+      if (cs.backgroundImage === 'none') el.classList.add('gx5-l');
+      if (!dentro && !touch && getComputedStyle(el, '::after').content === 'none') {
+        var ok = cs.position !== 'static';
+        if (!ok) { ok = true; var figli = el.querySelectorAll('*'); for (var j = 0; j < figli.length && j < 400; j++) if (getComputedStyle(figli[j]).position === 'absolute') { ok = false; break; } }
+        if (ok) { el.classList.add('gx5-h'); if (cs.position === 'static') el.classList.add('gx5-rel'); }
+      }
+      if (vediamo && !dentro && r.top > innerHeight * .92) { el.classList.add('gx5-r'); vediamo.observe(el); }
+    }
+  }
+  var attesa = null;
+  function presto() { if (attesa) return; attesa = setTimeout(function () { attesa = null; classifica(); }, 180); }
+  classifica();
+  addEventListener('load', presto);
+  addEventListener('hashchange', function () { setTimeout(classifica, 60); setTimeout(classifica, 650); });
+  new MutationObserver(function (m) {
+    for (var i = 0; i < m.length; i++) {
+      if (m[i].type === 'attributes') { if (m[i].target === H) { coloriPannello(); } presto(); return; }
+      for (var k = 0; k < m[i].addedNodes.length; k++) if (m[i].addedNodes[k].nodeType === 1 && !m[i].addedNodes[k].closest('#gx5-sf')) { presto(); return; }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-tema', 'open'] });
+
+  // ── luce che segue il mouse dentro i riquadri + parallasse dello sfondo ──
+  if (!touch) {
+    var ev = null, raf = 0;
+    addEventListener('pointermove', function (e) {
+      ev = e; mx = e.clientX / W - .5; my = e.clientY / Hh - .5;
+      if (!ridotto) { emb.style.setProperty('--ey', (mx * 12).toFixed(2) + 'deg'); emb.style.setProperty('--ex', (-my * 9).toFixed(2) + 'deg'); emb.style.setProperty('--etx', (-mx * 40).toFixed(1) + 'px'); emb.style.setProperty('--ety', (-my * 30).toFixed(1) + 'px'); }
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        var el = ev.target && ev.target.closest && ev.target.closest('.gx5-l');
+        if (el) { var r = el.getBoundingClientRect(); el.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); el.style.setProperty('--my', (ev.clientY - r.top) + 'px'); }
+      });
+    }, { passive: true });
+  }
+
+  // ── copertina: riflesso che passa e leggera inclinazione 3D ──
+  document.querySelectorAll('.copertina .banner').forEach(function (b) {
+    var l = document.createElement('div'); l.className = 'gx5-luce'; l.setAttribute('aria-hidden', 'true'); b.appendChild(l);
+    if (touch || ridotto) return;
+    b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 5 + 'deg'); b.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 4 + 'deg'); });
+    b.addEventListener('pointerleave', function () { b.style.setProperty('--ry', '0deg'); b.style.setProperty('--rx', '0deg'); });
+  });
 })();
 </script>
 </body>
