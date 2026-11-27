@@ -7,7 +7,7 @@ self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;   // Discord, Supabase ecc. passano dritti
   e.respondWith(fetch(r).then(res => {
-    if (res.ok && (r.mode === 'navigate' || u.pathname.startsWith('/gu-'))) { const copia = res.clone(); caches.open(CACHE).then(c => c.put(r.mode === 'navigate' ? '/' : r, copia)); }
+    if (res.ok && ((r.mode === 'navigate' && (u.pathname === '/' || u.pathname === '/index.html')) || u.pathname.startsWith('/gu-'))) { const copia = res.clone(); caches.open(CACHE).then(c => c.put(r.mode === 'navigate' ? '/' : r, copia)); }
     return res;
   }).catch(() => caches.match(r.mode === 'navigate' ? '/' : r).then(x => x || caches.match('/'))));
 });
