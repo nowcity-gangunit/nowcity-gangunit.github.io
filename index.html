@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- versione 2026-11-27-nav-appuntamenti -->
+<!-- versione 2026-11-27-larga -->
 <title>Gang Unit · NOW V4</title>
 <meta name="description" content="Regolamento e manuale operativo della Gang Unit del Los Santos Police Department · NOW V4 Roleplay.">
 <meta property="og:title" content="Gang Unit · NOW V4 — Area Agenti">
@@ -983,6 +983,8 @@ body.comando #v-comando .blocco{display:none}
 </style>
 <style id="gx-larghezza">
 @media (min-width:1500px){
+  /* home e pagine più larghe sugli schermi grandi (prima 1320px fissi) */
+  .wrap,.copertina,.barra .in,footer .in{max-width:min(1680px,92vw)}
   .corpo{max-width:min(1780px,94vw);grid-template-columns:310px minmax(0,1fr);gap:40px}
   .art p,.art ul,.art ol{max-width:110ch}
 }
