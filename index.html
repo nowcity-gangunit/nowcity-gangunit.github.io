@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- versione 2026-11-28-anteprima-v2 -->
+<!-- versione 2026-11-28-stelle -->
 <title>Gang Unit · NOW V4</title>
 <meta name="description" content="Regolamento e manuale operativo della Gang Unit del Los Santos Police Department · NOW V4 Roleplay.">
 <meta property="og:title" content="Gang Unit · NOW V4 — Area Agenti">
@@ -2485,10 +2485,10 @@ const GU = {
   ],
   // ── ALTO COMANDO ── (id = ID utente Discord: tasto destro sul profilo → Copia ID utente)
   comando: [
-    { grado: 'Comandante', sigla: 'CMD', stelle: 3, nome: 'Ryder', utente: 'ryder1356', id: '156804728926240769',
+    { grado: 'Comandante', sigla: 'CMD', stelle: 4, nome: 'Ryder', utente: 'ryder1356', id: '156804728926240769',
       avatar: 'https://cdn.discordapp.com/avatars/156804728926240769/a_fe59307c67997c511327866dea6896cb.gif?size=256', banner: '',
       descr: 'Guida l\'unità, approva le operazioni maggiori e decide su promozioni ed espulsioni.' },
-    { grado: 'Vice Comandante', sigla: 'VCM', stelle: 2, nome: 'KYGO ✯', utente: 'realkygoo', id: '1069275006376362195',
+    { grado: 'Vice Comandante', sigla: 'VCM', stelle: 3, nome: 'KYGO ✯', utente: 'realkygoo', id: '1069275006376362195',
       avatar: 'https://cdn.discordapp.com/avatars/1069275006376362195/6196d98cc0947a1f953756a43e64842c.png?size=256', banner: 'https://cdn.discordapp.com/banners/1069275006376362195/a0b28efcef0197e7502bb697cba505bf.png?size=600',
       descr: 'Sostituisce il Comandante, coordina gli Ufficiali e la disciplina.' },
   ],
@@ -3842,8 +3842,8 @@ const GU = {
     else if (n === 'tenente i') s = barra(34, 0, 'url(#gxArg)');
     else if (n === 'tenente ii') s = barra(24, 0, 'url(#gxArg)') + barra(44, 1, 'url(#gxArg)');
     else if (n === 'capitano') s = barra(17, 0, 'url(#gxOro)', 11) + barra(34.5, 1, 'url(#gxOro)', 11) + barra(52, 2, 'url(#gxOro)', 11);
-    else if (n === 'vice comandante') s = stella(24, 40, 15, 0) + stella(56, 40, 15, 1);
-    else if (n === 'comandante') s = stella(40, 22, 14, 0) + stella(18, 54, 14, 1) + stella(62, 54, 14, 2);
+    else if (n === 'vice comandante') s = stella(40, 22, 14, 0) + stella(18, 54, 14, 1) + stella(62, 54, 14, 2);
+    else if (n === 'comandante') s = stella(40, 14, 12.5, 0) + stella(15, 40, 12.5, 1) + stella(65, 40, 12.5, 2) + stella(40, 66, 12.5, 3);
     else s = `<circle cx="40" cy="40" r="20" fill="none" stroke="#8d9ab5" stroke-width="4"/>`;
     return `<svg viewBox="0 0 80 80" aria-hidden="true">${DEF}${s}</svg>`;
   }
