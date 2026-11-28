@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- versione 2026-11-28-tessera -->
+<!-- versione 2026-11-28-accademia -->
 <title>Gang Unit · NOW V4</title>
 <meta name="description" content="Regolamento e manuale operativo della Gang Unit del Los Santos Police Department · NOW V4 Roleplay.">
 <meta property="og:title" content="Gang Unit · NOW V4 — Area Agenti">
@@ -1234,6 +1234,168 @@ html.gx-intro-on body{overflow:hidden}
 .gx-grado.mio{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro),0 18px 40px -18px rgba(242,185,56,.6)}
 .gx-grado.mio:after{content:"Il tuo grado";position:absolute;top:10px;right:-30px;transform:rotate(35deg);background:var(--oro);color:#1a1200;font:900 9px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 34px}
 
+/* ── CENTRO ESAMI: quiz finale e verifiche di capitolo ── */
+.es-finale{margin:18px 0 8px}
+.es-f{position:relative;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;padding:28px 30px;border-radius:20px;border:1px solid rgba(242,185,56,.5);background:radial-gradient(80% 120% at 0 0,rgba(242,185,56,.1),transparent 60%),var(--pannello);box-shadow:0 30px 60px -36px rgba(242,185,56,.6);overflow:hidden}
+.es-f:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#f2b938,transparent)}
+.es-f h3{margin:6px 0 8px;font:900 clamp(30px,4vw,46px)/1 var(--f-titolo);text-transform:uppercase}
+.es-f p{margin:0 0 14px;color:var(--tenue);max-width:62ch}
+.es-f-az{display:grid;justify-items:center;gap:14px}
+.es-sez{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:38px 0 14px}
+.es-conta{font:700 12px var(--f-mono);color:var(--tenue);white-space:nowrap}
+.es-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.es-cap{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:16px;border:1px solid var(--linea);background:var(--pannello);transition:transform .2s,border-color .2s,box-shadow .2s}
+.es-cap:hover{transform:translateY(-3px);border-color:var(--blu);box-shadow:0 20px 40px -24px var(--blu)}
+.es-cap.ok{border-color:rgba(53,208,127,.5)}.es-cap.ko{border-color:rgba(255,77,94,.45)}
+.es-cap-t{position:relative;display:grid;grid-template-columns:auto 1fr;gap:12px;padding-right:74px}
+.es-num{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:900 18px var(--f-titolo);color:#dfe7f7;background:linear-gradient(160deg,#1c2c5a,#101a38);border:1px solid rgba(110,150,255,.35)}
+.es-cap.ok .es-num{color:#35d07f;border-color:rgba(53,208,127,.5)}
+.es-cap-t b{display:block;font:900 20px/1.05 var(--f-titolo);text-transform:uppercase}
+.es-cap-t p{margin:4px 0 0;font-size:13px;color:var(--tenue)}
+.es-cap-t em{position:absolute;right:0;top:0;padding:3px 8px;border-radius:999px;font:800 9.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#9fc0ff;border:1px solid rgba(110,150,255,.4);background:rgba(61,123,255,.1);white-space:nowrap}
+.es-cap.ok .es-cap-t em{color:#35d07f;border-color:rgba(53,208,127,.5);background:rgba(53,208,127,.1)}
+.es-cap.ko .es-cap-t em{color:#ff6b7a;border-color:rgba(255,77,94,.5);background:rgba(255,77,94,.1)}
+.es-meta{display:flex;justify-content:space-between;gap:8px;margin-top:auto;font:700 11.5px var(--f-mono);color:var(--tenue)}
+.es-bar{position:relative;height:5px;border-radius:5px;background:var(--linea)}
+.es-bar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:5px;background:linear-gradient(90deg,var(--blu),#35d07f)}
+.es-bar u{position:absolute;left:var(--s);top:-3px;width:2px;height:11px;background:#f2b938;box-shadow:0 0 6px #f2b938}
+.es-cap .btn{width:100%;justify-content:center}
+.es-run{margin-top:18px}
+.es-run[hidden],#es-home[hidden],#candidato[hidden]{display:none!important}
+.es-run-t{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.es-run-t small{display:block;font:700 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--oro)}
+.es-run-t b{font:900 26px var(--f-titolo);text-transform:uppercase}
+.es-stato{display:flex;gap:8px;font:800 13px var(--f-mono)}
+.es-stato span{padding:7px 11px;border-radius:10px;border:1px solid var(--linea);background:rgba(0,0,0,.22)}
+.es-tempo{color:#ffe08a}
+.es-tempo.poco{color:#ff6b7a;border-color:#ff6b7a!important;animation:gx-rec 1s steps(1) infinite}
+.q-opz button.scelta{border-color:var(--blu);background:rgba(61,123,255,.16);box-shadow:inset 0 0 0 1px var(--blu)}
+.es-pal{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.es-pal button{width:34px;height:34px;border-radius:9px;border:1px solid var(--linea);background:transparent;color:var(--tenue);font:700 12px var(--f-mono);cursor:pointer}
+.es-pal button.fatta{background:rgba(61,123,255,.18);color:#dfe7f7;border-color:rgba(61,123,255,.5)}
+.es-pal button.qui{outline:2px solid #f2b938;outline-offset:1px;color:#fff}
+.es-nav{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.es-rev{margin-top:20px;display:grid;gap:10px}
+.es-rev h4{margin:0;font:900 22px var(--f-titolo);text-transform:uppercase}
+.es-rev-r{display:grid;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--linea);background:rgba(0,0,0,.18)}
+.es-rev-r p{margin:0 0 4px;font-weight:700}
+.es-rev-r .no{color:#ff6b7a}.es-rev-r .si{color:#35d07f}
+.es-rev-r a{font-size:13px}
+@media (max-width:700px){.es-f{grid-template-columns:1fr;padding:22px}.es-f-az{justify-items:start;grid-auto-flow:column;align-items:center}.es-f-az .q-cerchio{width:96px;height:96px}}
+/* ── ACCADEMIA ── */
+.ak-top{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin:18px 0 6px}
+.ak-card{position:relative;padding:20px;border-radius:16px;border:1px solid var(--linea);background:var(--pannello)}
+.ak-card>small{font:800 10.5px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tenue)}
+.ak-pross:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,var(--blu),#ff4d5e)}
+.ak-big{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:6px 0 10px;padding-right:96px;font:900 clamp(24px,3vw,36px)/1.05 var(--f-titolo);text-transform:uppercase}
+.ak-tipo{padding:4px 10px;border-radius:999px;font:800 10px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(110,150,255,.5);color:#9fc0ff;background:rgba(61,123,255,.1)}
+.ak-tipo.pratico{color:#ffd76a;border-color:rgba(242,185,56,.5);background:rgba(242,185,56,.08)}
+.ak-tipo.esame{color:#ff8a98;border-color:rgba(255,77,94,.5);background:rgba(255,77,94,.08)}
+.ak-cd{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
+.ak-cd span{font-size:13px;color:var(--tenue)}
+.ak-cd b{font:800 28px var(--f-mono);color:#fff}
+.ak-pross p,.ak-dove p{margin:8px 0 0;font-size:13px;color:var(--tenue)}
+.ak-live{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#35d07f;box-shadow:0 0 8px #35d07f;animation:gx-rec 1.2s steps(1) infinite}
+.ak-dove b{display:block;margin-top:6px;padding-right:90px;font:900 24px/1.1 var(--f-titolo);text-transform:uppercase}
+.ak-ed{position:absolute;right:14px;top:14px;padding:6px 10px;border-radius:9px;border:1px dashed rgba(242,185,56,.55);background:rgba(242,185,56,.08);color:#ffe08a;font:700 12px var(--f-testo);cursor:pointer;white-space:nowrap}
+.ak-ed:hover{background:rgba(242,185,56,.16)}
+.ak-sez-t .ak-ed,.ak-nb-ed .ak-ed{position:static}
+.ak-sez{margin-top:40px}
+.ak-sez-t{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.ak-sez-t small{font:800 10.5px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#ff5b6b}
+.ak-sez-t h2{margin:4px 0 0;font:900 clamp(28px,3.4vw,40px)/1 var(--f-titolo);text-transform:uppercase}
+.ak-vuoto{margin:0;padding:16px 18px;border-radius:14px;border:1px dashed var(--linea2,#26365c);color:var(--tenue);font-size:14px}
+.ak-com{position:relative;margin-bottom:12px;padding:20px 22px;border-radius:16px;border:1px solid var(--linea);border-left:4px solid var(--blu);background:var(--pannello)}
+.ak-com.fissa{border-left-color:#f2b938}
+.ak-com-t{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.ak-com-t b{display:block;font:900 20px var(--f-titolo);text-transform:uppercase}
+.ak-com-t small{font-size:12px;color:var(--tenue)}
+.ak-com-c{font-size:14.5px;line-height:1.55}
+.ak-com-c p{margin:0 0 8px}.ak-com-c ul{margin:0 0 8px;padding-left:20px}
+.ak-com-c.lungo{max-height:190px;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.ak-piu{padding:4px 0;border:0;background:none;color:#9fc0ff;font-weight:700;cursor:pointer}
+.ak-firma{margin:10px 0 0;text-align:right;font-size:13px;font-weight:700;color:var(--tenue)}
+.ak-sett{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.ak-g{display:flex;flex-direction:column;gap:8px;min-height:130px;padding:12px;border-radius:14px;border:1px solid var(--linea);background:var(--pannello)}
+.ak-g b{font:900 15px var(--f-titolo);text-transform:uppercase}
+.ak-g b em{font-style:normal;font-size:12px;color:#9fc0ff}
+.ak-g.vuoto{opacity:.55}.ak-g.vuoto b{color:var(--tenue)}
+.ak-g p{margin:0;font-size:12px;color:var(--tenue)}
+.ak-g.oggi{opacity:1;border-color:var(--blu);box-shadow:0 0 30px -10px var(--blu)}
+.ak-lez{padding:8px 10px;border-radius:10px;border-left:3px solid var(--blu);background:rgba(61,123,255,.1)}
+.ak-lez.pratico{border-left-color:#f2b938;background:rgba(242,185,56,.08)}.ak-lez.esame{border-left-color:#ff4d5e;background:rgba(255,77,94,.08)}
+.ak-lez span{display:block;font:800 13px var(--f-testo)}
+.ak-lez small{font:800 9.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#9fc0ff}
+.ak-lez.pratico small{color:#ffd76a}.ak-lez.esame small{color:#ff8a98}
+.ak-req{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ak-ico{display:block;margin-bottom:10px;font-size:26px}
+.ak-req b,.ak-perc b{display:block;font:900 18px var(--f-titolo);text-transform:uppercase}
+.ak-req p{margin:6px 0 0;font-size:13.5px;color:var(--tenue)}
+.ak-boll{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ak-b{display:flex;gap:12px;padding:18px;border-radius:14px;border:1px solid}
+.ak-b i{flex:none;width:22px;height:22px;border-radius:50%}
+.ak-b b{font:900 18px var(--f-titolo);text-transform:uppercase}
+.ak-b p{margin:6px 0 0;font-size:13.5px;color:var(--tenue)}
+.ak-b.verde{border-color:rgba(53,208,127,.45);background:rgba(53,208,127,.07)}.ak-b.verde i{background:#35d07f;box-shadow:0 0 12px #35d07f}.ak-b.verde b{color:#35d07f}
+.ak-b.giallo{border-color:rgba(242,185,56,.45);background:rgba(242,185,56,.07)}.ak-b.giallo i{background:#f2b938;box-shadow:0 0 12px #f2b938}.ak-b.giallo b{color:#f2b938}
+.ak-b.rosso{border-color:rgba(255,77,94,.45);background:rgba(255,77,94,.07)}.ak-b.rosso i{background:#ff4d5e;box-shadow:0 0 12px #ff4d5e}.ak-b.rosso b{color:#ff6b7a}
+.ak-b-nota{display:flex;align-items:center;gap:16px;margin-top:12px;padding:16px 18px;border-radius:14px;border:1px dashed rgba(53,208,127,.4);background:rgba(53,208,127,.04)}
+.ak-b-nota span{display:flex;gap:6px}.ak-b-nota span i{width:18px;height:18px;border-radius:50%;background:#35d07f;box-shadow:0 0 8px #35d07f}
+.ak-b-nota p{margin:0;font-size:14px}
+.ak-perc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ak-perc .ak-card{display:flex;gap:14px}
+.ak-perc .ak-card.fine{border-color:rgba(242,185,56,.6)}
+.ak-n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:900 17px var(--f-titolo);background:var(--blu);color:#fff}
+.ak-perc .fine .ak-n{background:#f2b938;color:#1a1204}
+.ak-perc ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--tenue)}
+.ak-lib{padding:22px}
+.ak-lib-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.ak-lib-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.ak-lib-t b{font:900 17px var(--f-titolo);text-transform:uppercase}
+.ak-lib-t small{font:700 11px var(--f-mono);color:#9fc0ff}
+.ak-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ak-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;border:1px solid var(--linea2,#26365c);background:rgba(0,0,0,.2);color:var(--testo);font:700 12.5px var(--f-testo);cursor:pointer}
+.ak-chip i{width:12px;height:12px;border-radius:50%;border:2px dashed var(--tenue)}
+.ak-chip.verde i{border:0;background:#35d07f;box-shadow:0 0 8px #35d07f}.ak-chip.giallo i{border:0;background:#f2b938;box-shadow:0 0 8px #f2b938}.ak-chip.rosso i{border:0;background:#ff4d5e;box-shadow:0 0 8px #ff4d5e}
+.ak-data{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--tenue)}
+.ak-data input{padding:7px 10px;border-radius:9px;border:1px solid var(--linea2,#26365c);background:rgba(0,0,0,.25);color:var(--testo);color-scheme:dark}
+.ak-prog{height:6px;margin-top:12px;border-radius:6px;background:var(--linea);overflow:hidden}
+.ak-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blu),#35d07f)}
+.ak-val{display:flex;flex-wrap:wrap;gap:8px}
+.ak-val button{width:38px;height:38px;border-radius:10px;border:1px solid var(--linea2,#26365c);background:rgba(0,0,0,.2);color:var(--testo);font:800 14px var(--f-testo);cursor:pointer}
+.ak-val button.pos{background:rgba(53,208,127,.18);border-color:#35d07f;color:#35d07f}.ak-val button.neg{background:rgba(255,77,94,.16);border-color:#ff4d5e;color:#ff6b7a}
+.ak-esame{display:inline-block;padding:8px 12px;border-radius:10px;border:1px solid var(--linea2,#26365c);font-size:13px;font-weight:700}
+.ak-esame.ok{color:#35d07f;border-color:rgba(53,208,127,.5)}
+.ak-manca{margin:18px 0 14px;padding:12px 16px;border-radius:12px;border:1px solid rgba(61,123,255,.2);background:rgba(61,123,255,.08);font-size:14px}
+.ak-manca.ok{border-color:rgba(53,208,127,.35);background:rgba(53,208,127,.08);color:#35d07f;font-weight:700}
+.ak-lib-piede{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid var(--linea)}
+.ak-lib-piede span{font-size:13px;font-weight:700;color:#ffd76a}.ak-lib-piede span.ok{color:#35d07f}.ak-lib-piede span.mod{color:#ff8a98}
+.ak-nota{margin:10px 0 0;font-size:12px;color:var(--tenue)}
+.ak-nb{margin-top:12px;padding:14px 18px;border-radius:12px;border:1px solid rgba(255,77,94,.4);border-left:4px solid #ff4d5e;background:rgba(255,77,94,.07)}
+.ak-nb small{font:800 10px var(--f-mono);letter-spacing:.16em;color:#ff6b7a}
+.ak-nb p{margin:6px 0 0;font-size:14.5px}
+.ak-nb-ed{display:flex;justify-content:flex-end;margin-top:12px}
+.ak-tab{display:grid;gap:6px}
+.ak-tr{display:grid;grid-template-columns:1.4fr 1.2fr 1fr 1fr 1fr;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--linea);background:var(--pannello);font-size:13px}
+.ak-tr.th{border:0;background:none;font:800 10px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}
+.ak-dots{display:flex;gap:6px}
+.ak-dots button{width:18px;height:18px;border-radius:50%;border:2px dashed var(--tenue);background:transparent;cursor:pointer}
+.ak-dots button.verde{border:0;background:#35d07f}.ak-dots button.giallo{border:0;background:#f2b938}.ak-dots button.rosso{border:0;background:#ff4d5e}
+.ak-modale{z-index:270}
+.ak-ed-box{display:flex;flex-direction:column;width:min(720px,94vw);max-height:88vh;border-radius:18px;border:1px solid var(--linea2,#26365c);background:var(--pannello);box-shadow:0 40px 80px -30px #000;overflow:hidden;animation:gx-entra .35s cubic-bezier(.2,.8,.2,1)}
+.ak-ed-t{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--linea)}
+.ak-ed-t h3{margin:0;font:900 22px var(--f-titolo);text-transform:uppercase}
+.ak-x{width:36px;height:36px;border-radius:10px;border:1px solid var(--linea2,#26365c);background:transparent;color:var(--testo);cursor:pointer}
+.ak-ed-c{display:grid;gap:12px;padding:16px 20px;overflow:auto}
+.ak-ed-p{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--linea)}
+.ak-riga{display:grid;gap:10px;margin:0;padding:12px;border-radius:12px;border:1px solid var(--linea)}
+.ak-riga legend{padding:0 6px;font:800 10px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}
+.ak-riga-c{display:flex;flex-wrap:wrap;gap:10px}
+.ak-riga-c .campo{flex:1 1 160px;margin:0}.ak-riga-c .campo.corto{flex:0 0 90px}.ak-riga-c .campo.largo{flex:1 1 100%}
+.ak-riga-az{display:flex;justify-content:flex-end;gap:6px}
+.ak-check{display:flex;align-items:center;gap:8px;font-size:14px}
+@media (max-width:900px){.ak-top{grid-template-columns:1fr}.ak-sett{grid-template-columns:repeat(2,1fr)}.ak-boll{grid-template-columns:1fr}.ak-tr{grid-template-columns:1fr 1fr}.ak-tr.th{display:none}}
+
 /* ── TESSERA AGENTE ── */
 .gx-modale{position:fixed;inset:0;z-index:260;display:grid;place-items:center;padding:20px;background:rgba(2,4,10,.78);backdrop-filter:blur(7px)}
 .gx-modale[hidden]{display:none}
@@ -1686,6 +1848,7 @@ html.gx5 footer:before{content:"";position:absolute;left:0;right:0;top:-1px;heig
       <a href="#strumenti" data-v="strumenti">Strumenti</a>
       <a href="#bandi" data-v="bandi">Bandi<span class="nav-num" id="nav-bandi" hidden></span></a>
       <a href="#esami" data-v="esami">Esami</a>
+      <a href="#accademia" data-v="accademia">Accademia</a>
       <a href="#appuntamenti" data-v="appuntamenti">Appuntamenti</a>
       <a href="#comando" data-v="comando" id="nav-comando" class="nav-cmd" hidden>🛡️ Comando</a>
     </nav>
@@ -2279,12 +2442,20 @@ Ha diritto a cure mediche e a un pasto. Ha compreso i suoi diritti?</pre></div>
 
 <section class="vista" id="v-esami" data-vista="esami" aria-label="Esami" hidden>
   <div class="wrap">
-    <div class="pagina-testa"><div><small>Accademia Gang Unit</small><h1>Centro <span>esami</span></h1><p>Ogni tentativo pesca domande diverse dal regolamento e mescola le risposte. Superato l'esame d'accademia ricevi l'attestato da scaricare, e l'esito arriva all'Alto Comando.</p></div></div>
+    <div class="ap-hero"><small>Accademia Gang Unit</small><h1>Centro <span>esami</span></h1><p>Ogni verifica pesca le domande a caso e mescola le risposte. Hai un tempo limite, le risposte giuste si vedono solo alla consegna e le uscite dalla pagina vengono registrate, come in un esame vero.</p></div>
     <div class="candidato riquadro" id="candidato"></div>
-    <section class="esame" id="esame" aria-labelledby="esame-t">
-  <div class="cap-testa"><span class="num">★</span><div><small>Verifica finale</small><h2 id="esame-t">Esame d'accademia</h2></div></div>
-  <div class="quiz" id="quiz"></div>
+    <div id="es-home">
+      <section class="es-finale" id="esame" aria-label="Esame d'accademia"><div id="es-finale"></div></section>
+      <div class="es-sez"><div class="sez-testa"><small>Una per capitolo</small><h2>Verifiche di capitolo</h2></div><span class="es-conta" id="es-conta"></span></div>
+      <div class="es-griglia" id="es-capitoli"></div>
+    </div>
+    <div class="quiz es-run" id="quiz" hidden></div>
+  </div>
 </section>
+<section class="vista" id="v-accademia" data-vista="accademia" aria-label="Accademia" hidden>
+  <div class="wrap">
+    <div class="ap-hero"><small>Formazione · Ufficio del Personale</small><h1>Accademia <span>Gang Unit</span></h1><p>Lezioni, requisiti e percorso per passare da Recluta ad Agente I. Sezione riservata agli agenti della Gang Unit.</p></div>
+    <div id="ak-pag"></div>
   </div>
 </section>
 <section class="vista" id="v-appuntamenti" data-vista="appuntamenti" aria-label="Appuntamenti" hidden>
@@ -2584,7 +2755,7 @@ const GU = {
   /* ═════════════ ACCESSO CON DISCORD (database Supabase) ═════════════ */
   const CONFIG_OK = !!(GU.db?.url && GU.db?.chiave && window.supabase);
   const sb = CONFIG_OK ? window.supabase.createClient(GU.db.url, GU.db.chiave, { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true } }) : null;
-  const RISERVATE = ['strumenti', 'esami'];
+  const RISERVATE = ['strumenti', 'esami', 'accademia'];
   const SOLO_COMANDO = ['comando'];
   const RITORNO = /access_token=|error_description=/.test(location.hash);
   let utente = null;   // { id, nome, utente, avatar, livello }
@@ -2615,7 +2786,7 @@ const GU = {
       : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.8 19.8 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4-2 1 1.3 2a19.7 19.7 0 0 0 6-3c.4-5.2-.7-9.6-3.6-13.6zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg><span class="acc-n">Accedi</span>';
     $$('a[data-v]', nav).forEach(a => a.classList.toggle('chiuso', RISERVATE.includes(a.dataset.v) && !ok));
     $('#nav-comando').hidden = !cmd;
-    $$('.cat, .cap-a').forEach(c => { const h = c.getAttribute('href') || ''; c.classList.toggle('chiuso', !ok && /^#(strumenti|esami)/.test(h)); });
+    $$('.cat, .cap-a').forEach(c => { const h = c.getAttribute('href') || ''; c.classList.toggle('chiuso', !ok && /^#(strumenti|esami|accademia)/.test(h)); });
     $$('.blocco').forEach(x => {
       const perCmd = !!x.closest('#v-comando');
       x.querySelector('h2').textContent = perCmd ? 'Area Comando' : 'Area riservata';
@@ -2718,6 +2889,7 @@ const GU = {
     $$('a[data-v]', nav).forEach(a => a.classList.toggle('attivo', a.dataset.v === vista));
     if (r.v === 'strumenti') apriScheda(r.s || scheda);
     if (r.v === 'comando') caricaComando();
+    if (r.v === 'accademia') setTimeout(() => renderAccademia(), 0);
     if (r.el) requestAnimationFrame(() => r.el.scrollIntoView({ block: 'start' }));
     nav.classList.remove('aperto'); $('#nav-btn')?.setAttribute('aria-expanded', 'false');
     $('#menu-btn').hidden = vista !== 'regolamento';
@@ -2908,7 +3080,17 @@ const GU = {
 
   /* ═════════════ ESAMI ═════════════ */
   const BANCA = (window.GU_RIS && GU_RIS.banca) || [];
-  const N_DOM = 10, SOGLIA = 7;
+  const ES_FIN = { n: 25, min: 20, soglia: 0.8 }, ES_CAP = { n: 10, min: 4, soglia: 0.7 };
+  const CAPITOLI = [
+    ['I', 'La Gang Unit', 'Presentazione, missione, valori e codice di condotta'],
+    ['II', 'Struttura gerarchica', 'Gradi, catena di comando, permessi e promozioni'],
+    ['III', 'Ambito operativo', 'Competenze, livelli di minaccia e classi delle gang'],
+    ['IV', 'Procedure operative', 'Forza, fermo, arresto, perquisizioni, inseguimenti e raid'],
+    ['V', 'Comunicazioni', 'Codici radio, status code e regole del canale'],
+    ['VI', 'Disciplina e sanzioni', 'Violazioni, provvedimenti e procedimento'],
+    ['VII', 'Documentazione e rapporti', 'Rapporti d\'arresto e d\'operazione, schede e reclute'],
+  ];
+  const domCap = c => BANCA.filter(q => String(q[2] || '').startsWith(`art-${c}-`));
   const ME = () => LS.get('gu-candidato', { nome: '', matricola: '', discord: '' });
   function renderCandidato() {
     const c = ME();
@@ -2917,42 +3099,262 @@ const GU = {
   }
   renderCandidato();
   $('#candidato').addEventListener('submit', e => { e.preventDefault(); LS.set('gu-candidato', Object.fromEntries(new FormData(e.target))); toast('Dati salvati ✓'); });
-  const quiz = $('#quiz'); let prova = [], qi = 0, punti = 0, risposto = false, inizio = 0;
+  const quiz = $('#quiz'), esHome = $('#es-home');
+  let corso = null;
+  const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const recFin = () => { const b = LS.get('gu-esame', null); return b ? { punti: b.punti, tot: b.tot || 10 } : null; };
   function introEsame() {
-    const best = LS.get('gu-esame', null), tent = LS.get('gu-tentativi', 0);
-    quiz.innerHTML = `<div class="q-intro"><div><small class="q-kick">★ Esame finale</small><h3>Esame d'accademia</h3><p>${N_DOM} domande pescate a caso tra ${BANCA.length}, con le risposte mescolate. Servono almeno <b>${SOGLIA}</b> risposte giuste: chi lo supera ottiene l'attestato e l'esito arriva all'Alto Comando.</p>
-      <div class="q-chip"><span>📝 ${N_DOM} domande</span><span>🎯 soglia ${SOGLIA * 10}%</span><span>🔁 tentativi: ${tent}</span></div></div>
-      <div class="q-cerchio" style="--p:${best ? best.punti * 10 : 0};--c:${best ? (best.punti >= SOGLIA ? 'var(--verde)' : 'var(--rosso)') : 'var(--linea2)'}"><div><b>${best ? best.punti + '/' + N_DOM : '—'}</b><small>${best ? 'record' : 'da fare'}</small></div></div>
-      <button class="btn p" type="button" id="q-via">${best ? 'Rifai l\'esame' : 'Inizia l\'esame'} →</button></div>`;
+    const best = recFin(), tent = LS.get('gu-tentativi', 0), sogliaN = Math.ceil(ES_FIN.n * ES_FIN.soglia);
+    const p = best ? Math.round(best.punti / best.tot * 100) : 0, ok = !!best && best.punti / best.tot >= ES_FIN.soglia;
+    $('#es-finale').innerHTML = `<div class="es-f"><div class="es-f-tx"><small class="q-kick">★ Quiz finale · tutto il regolamento</small><h3>Esame d'accademia</h3><p>${ES_FIN.n} domande pescate da tutti i capitoli del regolamento, con le risposte mescolate. Servono almeno <b>${sogliaN}</b> risposte giuste: chi lo supera ottiene l'attestato e l'esito arriva all'Alto Comando.</p>
+      <div class="q-chip"><span>📝 ${ES_FIN.n} domande</span><span>⏱ ${ES_FIN.min} minuti</span><span>🎯 soglia ${ES_FIN.soglia * 100}%</span><span>🔁 tentativi: ${tent}</span></div></div>
+      <div class="es-f-az"><div class="q-cerchio" style="--p:${p};--c:${best ? (ok ? 'var(--verde)' : 'var(--rosso)') : 'var(--linea2)'}"><div><b>${best ? best.punti + '/' + best.tot : '—'}</b><small>${best ? 'record' : 'da fare'}</small></div></div><button class="btn p" type="button" data-es="finale">${best ? 'Rifai il quiz' : 'Inizia il quiz'} →</button></div></div>`;
+    let fatte = 0;
+    $('#es-capitoli').innerHTML = CAPITOLI.map(([r, t, d], i) => {
+      const c = i + 1, n = Math.min(ES_CAP.n, domCap(c).length), b = LS.get('gu-es-cap-' + c, null), sup = !!b && b.punti / b.tot >= ES_CAP.soglia; if (sup) fatte++;
+      const st = !b ? ['nuova', 'Nuova'] : sup ? ['ok', 'Superata'] : ['ko', 'Da ripetere'];
+      return `<article class="es-cap ${st[0]}"><div class="es-cap-t"><span class="es-num">${r}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div><em>${st[1]}</em></div>
+        <div class="es-meta"><span>${n} domande · ${ES_CAP.min} min</span><span>${b ? `record ${b.punti}/${b.tot}` : `soglia ${ES_CAP.soglia * 100}%`}</span></div>
+        <div class="es-bar" style="--p:${b ? Math.round(b.punti / b.tot * 100) : 0}%;--s:${ES_CAP.soglia * 100}%"><i></i><u></u></div>
+        <button class="btn p" type="button" data-es="cap" data-c="${c}" ${n ? '' : 'disabled'}>${n ? (b ? 'Rifai la verifica' : 'Inizia la verifica') + ' →' : 'Domande in arrivo'}</button></article>`;
+    }).join('');
+    $('#es-conta').textContent = `${fatte} di ${CAPITOLI.length} superate`;
   }
-  function mostra() {
-    if (qi >= prova.length) return fine();
-    const q = prova[qi]; risposto = false;
-    quiz.innerHTML = `<div class="q-testa"><span>DOMANDA ${qi + 1} / ${prova.length}</span><span>PUNTI ${punti}</span></div><div class="q-barra"><i style="width:${qi / prova.length * 100}%"></i></div>
-      <p class="q-dom">${esc(q.d)}</p><div class="q-opz">${q.o.map((x, k) => `<button type="button" data-k="${k}"><span class="l">${'ABCD'[k]}</span><span>${esc(x)}</span></button>`).join('')}</div><div id="q-sp"></div>`;
+  function avviaEsame(tipo, c) {
+    const me = ME(); if (!me.nome) { toast('Prima scrivi nome e matricola qui sopra'); $('#candidato input')?.focus(); return; }
+    const cfg = tipo === 'finale' ? ES_FIN : ES_CAP, base = tipo === 'finale' ? BANCA : domCap(c);
+    if (!base.length) { toast('Domande non ancora caricate: riprova tra poco'); return; }
+    const dom = mescola(base).slice(0, cfg.n).map(([d, o, a]) => { const ord = mescola(o.map((x, k) => [x, k])); return { d, o: ord.map(x => x[0]), g: ord.findIndex(x => x[1] === 0), a }; });
+    corso = { tipo, c, cfg, dom, risp: dom.map(() => -1), qi: 0, inizio: Date.now(), scade: Date.now() + cfg.min * 60000, uscite: 0 };
+    esHome.hidden = true; $('#candidato').hidden = true; quiz.hidden = false;
+    corso.t = setInterval(tic, 1000);
+    mostraDomanda(); quiz.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
-  async function fine() {
-    const c = ME(), sup = punti >= SOGLIA, p = Math.round(punti / prova.length * 100), durata = Math.round((Date.now() - inizio) / 1000);
-    const best = LS.get('gu-esame', null); if (!best || punti > best.punti) LS.set('gu-esame', { punti, data: Date.now() });
-    LS.set('gu-tentativi', LS.get('gu-tentativi', 0) + 1);
+  function tic() {
+    if (!corso) return; const s = Math.max(0, Math.round((corso.scade - Date.now()) / 1000)), el = $('#es-tempo');
+    if (el) { el.textContent = mmss(s); el.classList.toggle('poco', s <= 60); }
+    if (s <= 0) { toast('⏱ Tempo scaduto: verifica consegnata'); consegna(); }
+  }
+  function mostraDomanda() {
+    const k = corso, q = k.dom[k.qi], titolo = k.tipo === 'finale' ? "Esame d'accademia" : `Capitolo ${CAPITOLI[k.c - 1][0]} · ${CAPITOLI[k.c - 1][1]}`, date = k.risp.filter(x => x >= 0).length, ult = k.qi + 1 >= k.dom.length;
+    quiz.innerHTML = `<div class="es-run-t"><div><small>${esc(titolo)}</small><b>Domanda ${k.qi + 1} / ${k.dom.length}</b></div><div class="es-stato"><span title="Uscite dalla pagina">🚪 ${k.uscite}</span><span title="Risposte date">✍️ ${date}/${k.dom.length}</span><span class="es-tempo" id="es-tempo" title="Tempo rimasto">${mmss(Math.max(0, Math.round((k.scade - Date.now()) / 1000)))}</span></div></div>
+      <div class="q-barra"><i style="width:${(k.qi + 1) / k.dom.length * 100}%"></i></div>
+      <p class="q-dom">${esc(q.d)}</p><div class="q-opz">${q.o.map((x, j) => `<button type="button" data-k="${j}" class="${k.risp[k.qi] === j ? 'scelta' : ''}"><span class="l">${'ABCD'[j]}</span><span>${esc(x)}</span></button>`).join('')}</div>
+      <div class="es-pal" aria-label="Vai alla domanda">${k.dom.map((_, j) => `<button type="button" data-vai="${j}" class="${j === k.qi ? 'qui' : ''} ${k.risp[j] >= 0 ? 'fatta' : ''}">${j + 1}</button>`).join('')}</div>
+      <div class="es-nav"><button class="btn" type="button" data-nav="-1" ${k.qi ? '' : 'disabled'}>← Indietro</button>${ult ? '' : '<button class="btn p" type="button" data-nav="1">Avanti →</button>'}<button class="btn ${ult ? 'p' : ''}" type="button" data-consegna>Consegna</button></div>`;
+  }
+  async function consegna() {
+    const k = corso; if (!k) return; corso = null; clearInterval(k.t);
+    const me = ME(), tot = k.dom.length, punti = k.dom.reduce((s, q, j) => s + (k.risp[j] === q.g ? 1 : 0), 0), sup = punti / tot >= k.cfg.soglia, p = Math.round(punti / tot * 100), durata = Math.round((Date.now() - k.inizio) / 1000);
+    const chiave = k.tipo === 'finale' ? 'gu-esame' : 'gu-es-cap-' + k.c, best = LS.get(chiave, null);
+    if (!best || punti / tot > best.punti / (best.tot || 10)) LS.set(chiave, { punti, tot, data: Date.now() });
+    if (k.tipo === 'finale') LS.set('gu-tentativi', LS.get('gu-tentativi', 0) + 1);
     const codice = 'GU-ATT-' + Date.now().toString(36).toUpperCase().slice(-6);
-    const [tit, col, txt] = punti >= 9 ? ['Pronto per la GU', 'var(--oro)', 'Conosci il regolamento come un Ufficiale.'] : sup ? ['Promosso', 'var(--verde)', 'Esame superato. Ripassa gli articoli che hai sbagliato.'] : ['Torna in accademia', 'var(--rosso)', `Servono almeno ${SOGLIA} risposte giuste. Rileggi i capitoli III e IV e riprova.`];
-    quiz.innerHTML = `<div class="q-fine" style="--c:${col};--p:${p}"><div class="voto"><div><b>${punti}/${prova.length}</b><small>RISPOSTE GIUSTE</small></div></div><div><h3>${tit}</h3><p>${txt}</p><p>Tempo: ${Math.floor(durata / 60)}m ${durata % 60}s</p><div class="b-az">${sup ? '<button class="btn p" type="button" id="q-att">🎓 Scarica l\'attestato</button>' : ''}<button class="btn" type="button" id="q-via">Rifai l'esame</button></div><p class="q-invio" id="q-invio"></p></div></div>`;
-    if (sup) { coriandoli(); $('#q-att').onclick = () => attestato(c, punti, prova.length, codice); }
-    void `🎓 **ESAME D'ACCADEMIA · ${sup ? '✅ SUPERATO' : '❌ NON SUPERATO'}**\n**Agente:** ${c.nome || '—'} · **Matricola:** ${c.matricola || '—'} · **Discord:** ${c.discord || '—'}\n**Punteggio:** ${punti}/${prova.length} (${p}%) · **Tempo:** ${Math.floor(durata / 60)}m ${durata % 60}s${sup ? `\n**Attestato:** \`${codice}\`` : ''}`;
-    if (sb && utente) { const { error } = await sb.from('esiti').insert({ discord_id: utente.id, nome: c.nome, matricola: c.matricola, punti, totale: prova.length, superato: sup, codice: sup ? codice : null }); $('#q-invio').innerHTML = error ? 'Esito non salvato: ' + esc(error.message) : '✓ Esito registrato e inviato all\'Alto Comando'; }
+    const [tit, col, txt] = p >= 90 ? ['Eccellente', 'var(--oro)', 'Conosci il regolamento come un Ufficiale.'] : sup ? ['Superato', 'var(--verde)', 'Verifica superata. Ripassa gli articoli che hai sbagliato.'] : ['Non superato', 'var(--rosso)', `Serviva almeno il ${k.cfg.soglia * 100}% di risposte giuste. Ripassa gli articoli qui sotto e riprova.`];
+    const errori = k.dom.map((q, j) => ({ q, r: k.risp[j] })).filter(x => x.r !== x.q.g);
+    quiz.dataset.ultimo = k.tipo + ':' + (k.c || '');
+    quiz.innerHTML = `<div class="q-fine" style="--c:${col};--p:${p}"><div class="voto"><div><b>${punti}/${tot}</b><small>RISPOSTE GIUSTE</small></div></div><div><h3>${tit}</h3><p>${txt}</p><p>Tempo: ${Math.floor(durata / 60)}m ${durata % 60}s · Uscite dalla pagina: ${k.uscite}</p><div class="b-az">${sup && k.tipo === 'finale' ? '<button class="btn p" type="button" id="q-att">🎓 Scarica l\'attestato</button>' : ''}<button class="btn" type="button" data-rifai>Rifai</button><button class="btn" type="button" data-torna>Torna al centro esami</button></div><p class="q-invio" id="q-invio"></p></div></div>
+      <div class="es-rev">${errori.length ? `<h4>Da ripassare (${errori.length})</h4>${errori.map(({ q, r }) => `<div class="es-rev-r"><p>${esc(q.d)}</p><span class="no">✗ ${r >= 0 ? esc(q.o[r]) : 'Nessuna risposta'}</span><span class="si">✓ ${esc(q.o[q.g])}</span>${q.a ? `<a href="#${esc(q.a)}">Ripassa ${esc($(`#${q.a} .ref`)?.textContent || 'l\'articolo')}</a>` : ''}</div>`).join('')}` : '<h4>Tutto giusto ✓</h4>'}</div>`;
+    if (sup) { coriandoli(); const b = $('#q-att'); if (b) b.onclick = () => attestato(me, punti, tot, codice); }
+    quiz.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (k.tipo === 'finale' && sb && utente) {
+      const base = { discord_id: utente.id, nome: me.nome, matricola: me.matricola, punti, totale: tot, superato: sup, codice: sup ? codice : null };
+      let { error } = await sb.from('esiti').insert({ ...base, tipo: 'finale', durata, uscite: k.uscite });
+      if (error && /column|schema cache/i.test(error.message)) ({ error } = await sb.from('esiti').insert(base));
+      const el = $('#q-invio'); if (el) el.innerHTML = error ? 'Esito non salvato: ' + esc(error.message) : '✓ Esito registrato e inviato all\'Alto Comando';
+    }
   }
-  quiz.addEventListener('click', e => {
-    if (e.target.closest('#q-via')) { const c = ME(); if (!c.nome) { toast('Prima scrivi nome e matricola qui sopra'); $('#candidato input')?.focus(); return; } prova = mescola(BANCA).slice(0, N_DOM).map(([d, o, a]) => { const ord = mescola(o.map((x, k) => [x, k])); return { d, o: ord.map(x => x[0]), g: ord.findIndex(x => x[1] === 0), a }; }); qi = 0; punti = 0; inizio = Date.now(); return mostra(); }
-    if (e.target.closest('#q-av')) { qi++; return mostra(); }
-    const b = e.target.closest('.q-opz button'); if (!b || risposto) return;
-    risposto = true; const q = prova[qi], k = +b.dataset.k;
-    $$('.q-opz button', quiz).forEach((x, j) => { x.disabled = true; if (j === q.g) x.classList.add('ok'); });
-    if (k === q.g) punti++; else b.classList.add('ko');
-    const ref = $(`#${q.a} .ref`)?.textContent || '';
-    $('#q-sp').innerHTML = `<div class="q-spieg">${k === q.g ? '✓ Esatto.' : `✗ La risposta giusta è <b>${esc(q.o[q.g])}</b>.`} Ripassa <a href="#${q.a}">${esc(ref)}</a>.</div><div class="q-piede"><button class="btn p" type="button" id="q-av">${qi + 1 < prova.length ? 'Prossima domanda' : 'Vedi il risultato'} →</button></div>`;
+  function chiudiEsame() { quiz.hidden = true; quiz.innerHTML = ''; esHome.hidden = false; $('#candidato').hidden = false; introEsame(); }
+  $('#v-esami').addEventListener('click', e => {
+    const s = e.target.closest('[data-es]'); if (s) return avviaEsame(s.dataset.es, +s.dataset.c || 0);
+    if (!quiz.contains(e.target)) return;
+    if (e.target.closest('[data-torna]')) return chiudiEsame();
+    if (e.target.closest('[data-rifai]')) { const [t, c] = (quiz.dataset.ultimo || 'finale:').split(':'); return avviaEsame(t, +c || 0); }
+    if (!corso) return;
+    const o = e.target.closest('.q-opz button'); if (o) { corso.risp[corso.qi] = +o.dataset.k; return mostraDomanda(); }
+    const n = e.target.closest('[data-nav]'); if (n) { corso.qi = Math.max(0, Math.min(corso.dom.length - 1, corso.qi + +n.dataset.nav)); return mostraDomanda(); }
+    const v = e.target.closest('[data-vai]'); if (v) { corso.qi = +v.dataset.vai; return mostraDomanda(); }
+    if (e.target.closest('[data-consegna]')) { const m = corso.risp.filter(x => x < 0).length; if (m && !confirm(`Hai ancora ${m} domande senza risposta. Consegnare lo stesso?`)) return; consegna(); }
   });
+  const uscita = () => { if (!corso) return; corso.uscite++; toast(`🚪 Uscita dalla pagina registrata (${corso.uscite})`); mostraDomanda(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) uscita(); });
+  addEventListener('hashchange', () => { if (corso && !/^#esami/.test(location.hash)) uscita(); });
   introEsame();
+
+  /* ═════════════ ACCADEMIA (la gestisce l'Alto Comando) ═════════════ */
+  const GIORNI = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
+  const BOLL = ['', 'verde', 'giallo', 'rosso'];
+  const AK = { dati: null, lib: null, tutti: [], vecchio: true };
+  const dataOraAk = d => new Date(d).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const akCfg = () => { const l = AK.dati?.libretto || {}; return { lezioni: String(l.lezioni || '').split(',').map(x => x.trim()).filter(Boolean), giorni: +l.giorni || 7, valutazioni: +l.valutazioni || 3, positive: +l.positive || 3 }; };
+  async function renderAccademia() {
+    const box = $('#ak-pag'); if (!box) return;
+    if (!sb || !membro()) { box.innerHTML = ''; AK.vecchio = true; return; }
+    if (AK.vecchio || !AK.dati) {
+      if (!AK.dati) box.innerHTML = '<p class="ak-vuoto">Caricamento…</p>';
+      const [a, l, t] = await Promise.all([
+        sb.from('accademia').select('dati').eq('chiave', 'pagina').maybeSingle(),
+        sb.from('libretti').select('dati,aggiornato').eq('discord_id', utente.id).maybeSingle(),
+        comando() ? sb.from('libretti').select('discord_id,nome,dati,aggiornato').order('aggiornato', { ascending: false }).limit(300) : Promise.resolve({ data: [] })]);
+      if (a.error) { box.innerHTML = /relation|does not exist|schema cache/i.test(a.error.message) ? '<div class="ak-vuoto">⚙️ L\'Accademia non è ancora attiva: l\'Alto Comando deve eseguire <b>SQL-accademia.txt</b> su Supabase.</div>' : `<div class="ak-vuoto">Errore: ${esc(a.error.message)}</div>`; return; }
+      AK.dati = a.data?.dati || {}; AK.tutti = t.data || []; AK.vecchio = false;
+      AK.lib = l.data ? { ...(l.data.dati || {}), _inviato: l.data.aggiornato } : { lez: {}, assunto: '', val: [] };
+    }
+    disegnaAccademia();
+  }
+  function ricco(t) {
+    let out = '', lista = false;
+    for (const r of String(t || '').split('\n')) {
+      const s = esc(r).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'), li = /^\s*[-•]\s+/.test(r);
+      if (li) { if (!lista) { out += '<ul>'; lista = true; } out += `<li>${s.replace(/^\s*[-•]\s+/, '')}</li>`; }
+      else { if (lista) { out += '</ul>'; lista = false; } if (s.trim()) out += `<p>${s}</p>`; }
+    }
+    return out + (lista ? '</ul>' : '');
+  }
+  function prossime() {
+    const lez = (AK.dati?.lezioni || []).filter(l => l.g && l.da), ora = new Date(), out = [];
+    for (let d = 0; d < 8; d++) {
+      const g = new Date(ora); g.setDate(ora.getDate() + d); const n = (g.getDay() + 6) % 7 + 1;
+      for (const l of lez.filter(x => +x.g === n)) {
+        const [h, m] = l.da.split(':').map(Number), [h2, m2] = (l.a || l.da).split(':').map(Number);
+        const s = new Date(g); s.setHours(h, m, 0, 0); const e = new Date(g); e.setHours(h2, m2, 0, 0); if (e <= s) e.setTime(s.getTime() + 36e5);
+        if (e > ora) out.push({ l, s, e });
+      }
+    }
+    return out.sort((a, b) => a.s - b.s);
+  }
+  const quandoAk = s => { const o = new Date(); o.setHours(0, 0, 0, 0); const x = new Date(s); x.setHours(0, 0, 0, 0); const dd = Math.round((x - o) / 864e5); return dd === 0 ? 'Oggi' : dd === 1 ? 'Domani' : GIORNI[(s.getDay() + 6) % 7]; };
+  function aggiornaProssima() {
+    const el = $('#ak-pross'); if (!el) return; const p = prossime(), ed = comando() ? '<button class="ak-ed" type="button" data-ak-ed="lezioni">✏️ Modifica</button>' : '';
+    if (!p.length) { el.innerHTML = `<small>Prossima lezione</small><div class="ak-big">Nessuna in programma</div><p>Il calendario delle lezioni lo aggiorna l'Alto Comando.</p>${ed}`; return; }
+    const [a, b] = p, ora = Date.now(), inCorso = a.s <= ora, diff = Math.max(0, (inCorso ? a.e : a.s) - ora), g = Math.floor(diff / 864e5), h = Math.floor(diff % 864e5 / 36e5), m = Math.floor(diff % 36e5 / 6e4), tp = esc(a.l.tipo || 'teorico');
+    el.innerHTML = `<small>${inCorso ? '<i class="ak-live"></i>Lezione in corso' : 'Prossima lezione'}</small><div class="ak-big">${quandoAk(a.s)} · ${esc(a.l.da)}–${esc(a.l.a || '')} <span class="ak-tipo ${tp}">${tp}</span></div>
+      <div class="ak-cd"><span>${inCorso ? 'Finisce tra' : 'Inizia tra'}</span>${g ? `<b>${g}g</b>` : ''}<b>${h}h</b><b>${m}m</b></div>${b ? `<p>Poi: ${quandoAk(b.s)} ${esc(b.l.da)} · ${esc(b.l.tipo || 'teorico')}</p>` : ''}${ed}`;
+  }
+  setInterval(() => { if (vista === 'accademia') aggiornaProssima(); }, 30000);
+  function statoLib(L, c, mio) {
+    const verdi = c.lezioni.filter(x => L.lez?.[x] === 'verde').length;
+    const giorni = L.assunto ? Math.max(0, Math.floor((Date.now() - new Date(L.assunto + 'T00:00')) / 864e5)) : 0;
+    const val = (L.val || []).slice(0, c.valutazioni), pos = val.filter(v => v === '+').length, neg = val.filter(v => v === '-').length;
+    const best = recFin(), esame = !!best && best.punti / best.tot >= ES_FIN.soglia, manca = [];
+    if (verdi < c.lezioni.length) manca.push(`${c.lezioni.length - verdi} ${c.lezioni.length - verdi === 1 ? 'bollino verde' : 'bollini verdi'}`);
+    if (giorni < c.giorni) manca.push(`${c.giorni - giorni} giorni di affiancamento`);
+    if (pos < c.positive) manca.push(`${c.positive - pos} ${c.positive - pos === 1 ? 'valutazione positiva' : 'valutazioni positive'}`);
+    if (mio && !esame) manca.push("l'esame d'accademia");
+    return { verdi, giorni, pos, neg, val, esame, manca };
+  }
+  function libretto() {
+    const c = akCfg(), L = AK.lib, s = statoLib(L, c, true);
+    return `<div class="ak-lib riquadro"><div class="ak-lib-g">
+      <div><div class="ak-lib-t"><b>Lezioni</b><small>${s.verdi}/${c.lezioni.length} verdi</small></div><div class="ak-chips">${c.lezioni.length ? c.lezioni.map(x => `<button type="button" class="ak-chip ${L.lez?.[x] || ''}" data-lez="${esc(x)}" title="Clicca per cambiare il bollino">${esc(x)} <i></i></button>`).join('') : '<p class="ak-nota">Il Comando non ha ancora indicato le lezioni.</p>'}</div></div>
+      <div><div class="ak-lib-t"><b>Affiancamento</b><small>${L.assunto ? `${Math.min(s.giorni, c.giorni)}/${c.giorni} giorni` : 'da iniziare'}</small></div><label class="ak-data">Assunto il <input type="date" data-assunto value="${esc(L.assunto || '')}"></label><div class="ak-prog"><i style="width:${Math.min(100, s.giorni / c.giorni * 100)}%"></i></div></div>
+      <div><div class="ak-lib-t"><b>Valutazioni</b><small>${s.pos} positive su ${c.positive}</small></div><div class="ak-val">${Array.from({ length: c.valutazioni }, (_, i) => `<button type="button" data-val="${i}" class="${s.val[i] === '+' ? 'pos' : s.val[i] === '-' ? 'neg' : ''}" title="Clicca: positiva / negativa / vuota">${s.val[i] === '+' ? '✓' : s.val[i] === '-' ? '✗' : i + 1}</button>`).join('')}</div></div>
+      <div><div class="ak-lib-t"><b>Esame d'accademia</b><small>${s.esame ? 'superato' : 'da fare'}</small></div><a class="ak-esame ${s.esame ? 'ok' : ''}" href="#esami">${s.esame ? '✓ Superato' : 'Vai al Centro esami →'}</a></div></div>
+      <div class="ak-manca ${s.manca.length ? '' : 'ok'}">${s.manca.length ? 'Ti mancano: ' + esc(s.manca.join(', ')) + '.' : '✓ Hai tutti i requisiti: chiedi la nomina ad Agente I all\'Alto Comando.'}</div>
+      <div class="ak-lib-piede"><span class="${L._mod ? 'mod' : L._inviato ? 'ok' : ''}">${L._mod ? '⚠ Modifiche non salvate' : L._inviato ? `✓ Inviato al Comando il ${dataOraAk(L._inviato)}` : 'Non ancora inviato al Comando'}</span><button class="btn p" type="button" data-ak-salva>💾 Salva libretto</button></div>
+      <p class="ak-nota">Quando salvi, l'Alto Comando vede il tuo libretto. Segna solo i bollini e le valutazioni che hai ricevuto davvero.</p></div>`;
+  }
+  function librettiTutti() {
+    const c = akCfg(); if (!AK.tutti.length) return '<p class="ak-vuoto">Nessun libretto salvato per ora.</p>';
+    return `<div class="ak-tab"><div class="ak-tr th"><span>Agente</span><span>Lezioni</span><span>Affiancamento</span><span>Valutazioni</span><span>Aggiornato</span></div>${AK.tutti.map(r => { const L = r.dati || {}, s = statoLib(L, c, false); return `<div class="ak-tr"><span><b>${esc(r.nome || r.discord_id)}</b></span><span class="ak-dots">${c.lezioni.map(x => `<button type="button" title="${esc(x)}" aria-label="${esc(x)}" class="${L.lez?.[x] || ''}" data-cmd-lez="${esc(r.discord_id)}" data-l="${esc(x)}"></button>`).join('') || '—'}</span><span>${L.assunto ? `${s.giorni} giorni` : '—'}</span><span>${s.pos}/${c.positive} ✓${s.neg ? ` · ${s.neg} ✗` : ''}</span><span>${dataOraAk(r.aggiornato)}</span></div>`; }).join('')}</div><p class="ak-nota">Clicca un bollino per cambiarlo (verde → giallo → rosso → vuoto): viene salvato subito.</p>`;
+  }
+  function disegnaAccademia() {
+    const box = $('#ak-pag'), d = AK.dati || {}, cmd = comando(), c = akCfg();
+    const ed = k => cmd ? `<button class="ak-ed" type="button" data-ak-ed="${k}">✏️ Modifica</button>` : '';
+    const sez = (kick, tit, k, corpo) => `<section class="ak-sez"><div class="ak-sez-t"><div><small>${kick}</small><h2>${tit}</h2></div>${k ? ed(k) : ''}</div>${corpo}</section>`;
+    const vuoto = t => `<p class="ak-vuoto">${t}</p>`;
+    const lez = (d.lezioni || []).filter(l => l.g && l.da), oggi = (new Date().getDay() + 6) % 7, dove = d.dove || {};
+    const com = [...(d.comunicazioni || [])].sort((a, b) => (b.fissata ? 1 : 0) - (a.fissata ? 1 : 0) || (b.data || 0) - (a.data || 0));
+    box.innerHTML = `<div class="ak-top"><div class="ak-card ak-pross" id="ak-pross"></div><div class="ak-card ak-dove"><small>Dove</small><b>${esc(dove.luogo || 'Da definire')}</b><p>${esc(dove.nota || (dove.luogo ? '' : 'Il luogo delle lezioni lo indica l\'Alto Comando.'))}</p>${ed('dove')}</div></div>
+      ${sez('Dal Comando e dall\'Ufficio del Personale', 'Comunicazioni', 'comunicazioni', com.length ? com.map(x => { const lungo = String(x.testo || '').length > 450; return `<article class="ak-com ${x.fissata ? 'fissa' : ''}"><div class="ak-com-t">${x.fissata ? '<span aria-label="Fissata">📌</span>' : ''}<div><b>${esc(x.titolo || 'Comunicazione')}</b><small>${x.data ? dataOraAk(x.data) : ''}</small></div></div><div class="ak-com-c ${lungo ? 'lungo' : ''}">${ricco(x.testo)}</div>${lungo ? '<button class="ak-piu" type="button" data-ak-piu>Leggi tutto ↓</button>' : ''}${x.autore ? `<p class="ak-firma">${esc(x.autore)}</p>` : ''}</article>`; }).join('') : vuoto('Nessuna comunicazione per ora.'))}
+      ${sez('Calendario', 'Lezioni della settimana', 'lezioni', `<div class="ak-sett">${GIORNI.map((g, i) => { const l = lez.filter(x => +x.g === i + 1).sort((a, b) => a.da.localeCompare(b.da)); return `<div class="ak-g ${i === oggi ? 'oggi' : ''} ${l.length ? '' : 'vuoto'}"><b>${g}${i === oggi ? ' <em>· oggi</em>' : ''}</b>${l.length ? l.map(x => `<div class="ak-lez ${esc(x.tipo || 'teorico')}"><span>${esc(x.da)}–${esc(x.a || '')}</span><small>${esc(x.tipo || 'teorico')}</small></div>`).join('') : '<p>Nessuna lezione</p>'}</div>`; }).join('')}</div>`)}
+      ${sez('Prima di presentarsi', 'Requisiti obbligatori', 'requisiti', (d.requisiti || []).length ? `<div class="ak-req">${d.requisiti.map(r => `<div class="ak-card"><span class="ak-ico">${esc(r.ico || '✔️')}</span><b>${esc(r.t)}</b><p>${esc(r.d)}</p></div>`).join('')}</div>` : vuoto('L\'Alto Comando non ha ancora inserito i requisiti.'))}
+      ${sez('Valutazione delle lezioni', 'I bollini', '', `<div class="ak-boll"><div class="ak-b verde"><i></i><div><b>Bollino verde</b><p>Esito positivo: si prosegue regolarmente con il percorso.</p></div></div><div class="ak-b giallo"><i></i><div><b>Bollino giallo</b><p>Attenzionato per dubbi o lacune nella comprensione della materia.</p></div></div><div class="ak-b rosso"><i></i><div><b>Bollino rosso</b><p>Impossibile proseguire: obbligo di recuperare la materia interessata.</p></div></div></div>${c.lezioni.length ? `<div class="ak-b-nota"><span>${c.lezioni.map(() => '<i></i>').join('')}</span><p>Per l'avanzamento ad Agente I servono ${c.lezioni.length} bollini verdi: ${esc(c.lezioni.join(', '))}.</p></div>` : ''}`)}
+      ${sez('Dal bando all\'Agente I', 'Il percorso', 'percorso', (d.percorso || []).length ? `<div class="ak-perc">${d.percorso.map((p, i, a) => `<div class="ak-card ${i === a.length - 1 ? 'fine' : ''}"><span class="ak-n">${i + 1}</span><div><b>${esc(p.t)}</b><ul>${String(p.p || '').split('\n').filter(x => x.trim()).map(x => `<li>${esc(x.trim())}</li>`).join('')}</ul></div></div>`).join('')}</div>` : vuoto('L\'Alto Comando non ha ancora descritto il percorso.'))}
+      ${sez('Solo per te', 'Il mio libretto', 'libretto', libretto())}
+      ${(d.nb || []).filter(n => n.t).map(n => `<div class="ak-nb"><small>N.B.</small><p>${esc(n.t)}</p></div>`).join('')}${cmd ? `<div class="ak-nb-ed">${ed('nb').replace('Modifica', 'Modifica le note N.B.')}</div>` : ''}
+      ${cmd ? sez('Solo Alto Comando', 'Libretti delle reclute', '', librettiTutti()) : ''}`;
+    aggiornaProssima();
+  }
+  async function salvaLibretto() {
+    const { _inviato, _mod, ...dati } = AK.lib, ora = new Date().toISOString();
+    const { error } = await sb.from('libretti').upsert({ discord_id: utente.id, nome: utente.nome, dati, aggiornato: ora, aggiornato_da: utente.nome });
+    if (error) return toast('Errore: ' + error.message);
+    toast('Libretto salvato ✓ · l\'Alto Comando lo vede'); AK.vecchio = true; renderAccademia();
+  }
+  $('#v-accademia').addEventListener('click', async e => {
+    const t = e.target, L = AK.lib;
+    const ed = t.closest('[data-ak-ed]'); if (ed) return apriEditor(ed.dataset.akEd);
+    const piu = t.closest('[data-ak-piu]'); if (piu) { piu.closest('.ak-com').querySelector('.ak-com-c').classList.remove('lungo'); piu.remove(); return; }
+    const lz = t.closest('[data-lez]'); if (lz && L) { L.lez = L.lez || {}; const k = lz.dataset.lez; L.lez[k] = BOLL[(BOLL.indexOf(L.lez[k] || '') + 1) % 4]; L._mod = true; return disegnaAccademia(); }
+    const vl = t.closest('[data-val]'); if (vl && L) { L.val = L.val || []; const i = +vl.dataset.val; L.val[i] = L.val[i] === '+' ? '-' : L.val[i] === '-' ? '' : '+'; L._mod = true; return disegnaAccademia(); }
+    if (t.closest('[data-ak-salva]')) return salvaLibretto();
+    const cl = t.closest('[data-cmd-lez]'); if (cl && comando()) {
+      const r = AK.tutti.find(x => x.discord_id === cl.dataset.cmdLez); if (!r) return;
+      r.dati = r.dati || {}; r.dati.lez = r.dati.lez || {}; const k = cl.dataset.l; r.dati.lez[k] = BOLL[(BOLL.indexOf(r.dati.lez[k] || '') + 1) % 4]; cl.className = r.dati.lez[k];
+      const { error } = await sb.from('libretti').update({ dati: r.dati, aggiornato: new Date().toISOString(), aggiornato_da: utente.nome }).eq('discord_id', r.discord_id);
+      toast(error ? 'Errore: ' + error.message : 'Bollino aggiornato ✓'); if (!error && r.discord_id === utente.id) { AK.vecchio = true; renderAccademia(); }
+    }
+  });
+  $('#v-accademia').addEventListener('change', e => { if (e.target.matches('[data-assunto]') && AK.lib) { AK.lib.assunto = e.target.value; AK.lib._mod = true; disegnaAccademia(); } });
+  // editor dell'Alto Comando
+  const EDIT = {
+    dove: { t: 'Dove si fanno le lezioni', campi: [['luogo', 'Luogo', 'text'], ['nota', 'Nota sotto il luogo', 'text']] },
+    libretto: { t: 'Regole del libretto', campi: [['lezioni', 'Lezioni da fare, separate da virgola (es. Teorico 1, Teorico 2, Pratico)', 'text'], ['giorni', 'Giorni di affiancamento', 'number'], ['valutazioni', 'Valutazioni da raccogliere', 'number'], ['positive', 'Di cui positive', 'number']] },
+    lezioni: { t: 'Lezioni della settimana', lista: 'lezione', campi: [['g', 'Giorno', 'giorno'], ['da', 'Inizio', 'time'], ['a', 'Fine', 'time'], ['tipo', 'Tipo', 'tipo']] },
+    comunicazioni: { t: 'Comunicazioni', lista: 'comunicazione', campi: [['titolo', 'Titolo', 'text'], ['testo', 'Testo (le righe che iniziano con «- » diventano un elenco, **così** è in grassetto)', 'area'], ['autore', 'Firma', 'text'], ['fissata', 'Fissata in alto', 'check']] },
+    requisiti: { t: 'Requisiti obbligatori', lista: 'requisito', campi: [['ico', 'Icona', 'short'], ['t', 'Titolo', 'text'], ['d', 'Descrizione', 'text']] },
+    percorso: { t: 'Il percorso', lista: 'passo', campi: [['t', 'Titolo del passo', 'text'], ['p', 'Punti, uno per riga', 'area']] },
+    nb: { t: 'Note in fondo (N.B.)', lista: 'nota', campi: [['t', 'Testo della nota', 'area']] },
+  };
+  const akMod = document.createElement('div'); akMod.className = 'gx-modale ak-modale'; akMod.hidden = true; document.body.appendChild(akMod);
+  let akEd = null;
+  function campoAk([k, lab, tipo], v) {
+    v = v ?? '';
+    if (tipo === 'giorno') return `<label class="campo"><span>${lab}</span><select name="${k}">${GIORNI.map((g, i) => `<option value="${i + 1}" ${+v === i + 1 ? 'selected' : ''}>${g}</option>`).join('')}</select></label>`;
+    if (tipo === 'tipo') return `<label class="campo"><span>${lab}</span><select name="${k}">${['teorico', 'pratico', 'esame'].map(x => `<option ${v === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>`;
+    if (tipo === 'area') return `<label class="campo largo"><span>${lab}</span><textarea name="${k}" rows="5" maxlength="4000">${esc(v)}</textarea></label>`;
+    if (tipo === 'check') return `<label class="ak-check"><input type="checkbox" name="${k}" ${v ? 'checked' : ''}> ${lab}</label>`;
+    return `<label class="campo ${tipo === 'short' ? 'corto' : ''}"><span>${lab}</span><input name="${k}" type="${tipo === 'short' ? 'text' : tipo}" value="${esc(v)}" ${tipo === 'number' ? 'min="0" max="99"' : 'maxlength="300"'}></label>`;
+  }
+  function apriEditor(k) {
+    const E = EDIT[k]; if (!E || !comando()) return;
+    akEd = { k, val: JSON.parse(JSON.stringify(AK.dati?.[k] || (E.lista ? [] : {}))) };
+    disegnaEditor(); akMod.hidden = false;
+  }
+  function disegnaEditor() {
+    const E = EDIT[akEd.k], v = akEd.val;
+    const corpo = E.lista ? `${v.map((r, i) => `<fieldset class="ak-riga"><legend>${E.lista} ${i + 1}</legend><div class="ak-riga-c">${E.campi.map(c => campoAk(c, r[c[0]])).join('')}</div><div class="ak-riga-az"><button type="button" class="btn piccolo" data-su="${i}" ${i ? '' : 'disabled'} aria-label="Sposta su">↑</button><button type="button" class="btn piccolo" data-giu="${i}" ${i < v.length - 1 ? '' : 'disabled'} aria-label="Sposta giù">↓</button><button type="button" class="btn piccolo" data-via="${i}">🗑 Elimina</button></div></fieldset>`).join('') || '<p class="ak-vuoto">Ancora nessun elemento.</p>'}<button type="button" class="btn" data-nuovo>+ Aggiungi ${E.lista}</button>` : `<div class="ak-riga-c">${E.campi.map(c => campoAk(c, v[c[0]])).join('')}</div>`;
+    akMod.innerHTML = `<form class="ak-ed-box" role="dialog" aria-modal="true" aria-label="${esc(E.t)}"><div class="ak-ed-t"><h3>${esc(E.t)}</h3><button type="button" class="ak-x" data-chiudi aria-label="Chiudi">✕</button></div><div class="ak-ed-c">${corpo}</div><div class="ak-ed-p"><button type="button" class="btn" data-chiudi>Annulla</button><button type="submit" class="btn p">💾 Salva</button></div></form>`;
+  }
+  function leggiEditor() {
+    const E = EDIT[akEd.k], val = el => Object.fromEntries(E.campi.map(([k, , t]) => { const x = el.querySelector(`[name="${k}"]`); return [k, t === 'check' ? x.checked : (t === 'number' || t === 'giorno') ? +x.value : x.value.trim()]; }));
+    if (E.lista) akEd.val = $$('.ak-riga', akMod).map((r, i) => ({ ...akEd.val[i], ...val(r) }));
+    else akEd.val = { ...akEd.val, ...val(akMod) };
+  }
+  akMod.addEventListener('click', e => {
+    const t = e.target; if (t === akMod || t.closest('[data-chiudi]')) { akMod.hidden = true; return; }
+    const b = t.closest('[data-nuovo],[data-su],[data-giu],[data-via]'); if (!b) return;
+    leggiEditor(); const v = akEd.val, d = b.dataset;
+    if ('nuovo' in d) v.push(akEd.k === 'comunicazioni' ? { autore: utente?.nome || '' } : akEd.k === 'lezioni' ? { g: 1, da: '18:00', a: '19:00', tipo: 'teorico' } : {});
+    else if ('su' in d) { const i = +d.su; [v[i - 1], v[i]] = [v[i], v[i - 1]]; }
+    else if ('giu' in d) { const i = +d.giu; [v[i + 1], v[i]] = [v[i], v[i + 1]]; }
+    else if ('via' in d) v.splice(+d.via, 1);
+    disegnaEditor();
+  });
+  akMod.addEventListener('submit', async e => {
+    e.preventDefault(); leggiEditor();
+    let v = akEd.val; const E = EDIT[akEd.k];
+    if (akEd.k === 'comunicazioni') v = v.filter(c => c.titolo || c.testo).map(c => ({ ...c, id: c.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 6), data: c.data || Date.now() }));
+    else if (E.lista) v = v.filter(r => Object.values(r).some(x => x !== '' && x !== false));
+    const dati = { ...(AK.dati || {}), [akEd.k]: v }, btn = akMod.querySelector('[type=submit]'); btn.disabled = true;
+    const { error } = await sb.from('accademia').upsert({ chiave: 'pagina', dati, aggiornato: new Date().toISOString(), aggiornato_da: utente.nome });
+    btn.disabled = false;
+    if (error) return toast('Errore: ' + error.message);
+    AK.dati = dati; akMod.hidden = true; toast('Salvato ✓ · gli agenti lo vedono subito'); disegnaAccademia();
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !akMod.hidden) akMod.hidden = true; });
+  const _abAk = applicaAccesso; applicaAccesso = function () { _abAk(); AK.vecchio = true; if (vista === 'accademia') renderAccademia(); };
 
   // attestato in PNG
   function attestato(c, punti, tot, codice) {
