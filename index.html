@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- versione 2026-11-28-firma-kygo-2 -->
+<!-- versione 2026-11-28-profilo-kygo -->
 <title>Gang Unit · NOW V4</title>
 <meta name="description" content="Regolamento e manuale operativo della Gang Unit del Los Santos Police Department · NOW V4 Roleplay.">
 <meta property="og:title" content="Gang Unit · NOW V4 — Area Agenti">
@@ -1412,59 +1412,55 @@ html.gx-raid #principale{animation:gx-trema .12s 10}
 
 /* ── piè di pagina blu pieno (lo sfondo animato non passa sotto) ── */
 footer{position:relative;isolation:isolate;background:linear-gradient(180deg,#0b1633 0%,#081129 55%,#060c20 100%)!important;box-shadow:0 -30px 60px -30px rgba(0,0,0,.8)}
-/* ── firma: biglietto del creatore, cliccabile (profilo Discord) ── */
-.kygo{max-width:min(1680px,92vw);margin:28px auto 0;padding-top:26px;border-top:1px solid rgba(110,140,255,.14);display:flex;justify-content:center;perspective:1000px}
-.kygo-firma{--kx:0deg;--ky:0deg;--dc:#5865f2;position:relative;display:flex;align-items:center;gap:20px;width:min(640px,100%);min-height:104px;padding:16px 16px 16px 18px;border-radius:999px;isolation:isolate;overflow:hidden;text-decoration:none!important;color:#eef1ff;
-  background:linear-gradient(100deg,#16205a 0%,#121a48 45%,#0f173d 100%);
-  box-shadow:0 22px 50px -22px #000,inset 0 1px 0 rgba(255,255,255,.08),0 0 70px -30px var(--dc);
+/* ── firma: scheda profilo di KYGO (banner, avatar, nome neon), cliccabile → profilo Discord ── */
+.kygo{max-width:min(1680px,92vw);margin:28px auto 0;padding-top:28px;border-top:1px solid rgba(110,140,255,.14);display:flex;justify-content:center;perspective:1100px}
+.kygo-firma{--kx:0deg;--ky:0deg;--neon:#ff2e63;--dc:#5865f2;position:relative;display:block;width:min(700px,100%);border-radius:22px;isolation:isolate;overflow:hidden;text-decoration:none!important;color:#f2f3f5;background:#0b0b10;
+  box-shadow:0 26px 60px -24px #000,0 0 0 1px rgba(255,255,255,.05),0 0 80px -34px var(--neon);
   transform:rotateX(var(--kx)) rotateY(var(--ky));transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.kygo-firma:hover{box-shadow:0 30px 70px -24px #000,inset 0 1px 0 rgba(255,255,255,.1),0 0 90px -20px var(--dc),0 0 140px -60px var(--oro)}
-.kygo-firma:focus-visible{outline:2px solid var(--dc);outline-offset:5px}
-.kygo-bordo{position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.6px;background:conic-gradient(from var(--gx-a,0deg),#5865f2,#a78bfa,#f2b938,#ff3b4f,#3d7bff,#5865f2);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gx-bordo 3.5s linear infinite}
-.kygo-scan{position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;overflow:hidden;
-  background:radial-gradient(60% 140% at 0% 50%,rgba(124,140,255,.28),transparent 60%),radial-gradient(40% 120% at 100% 50%,rgba(88,101,242,.3),transparent 70%)}
-.kygo-scan:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 22px);-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
-.kygo-scan:after{content:"";position:absolute;top:0;bottom:0;left:-50%;width:28%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-20deg);animation:kygo-passa 5s ease-in-out infinite}
-@keyframes kygo-passa{0%,60%{left:-50%}100%{left:150%}}
-/* avatar */
-.kygo-av{position:relative;flex:none;width:72px;height:72px;display:grid;place-items:center;transform:translateZ(30px)}
-.kygo-av>i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from var(--gx-a,0deg),#f2b938,#ff3b4f,#5865f2,#3d7bff,#f2b938);animation:gx-bordo 2.6s linear infinite;
-  -webkit-mask:radial-gradient(circle,transparent 63%,#000 65%);mask:radial-gradient(circle,transparent 63%,#000 65%);filter:drop-shadow(0 0 10px rgba(88,101,242,.8))}
-.kygo-av img,.kygo-av>b{width:58px;height:58px;border-radius:50%;object-fit:cover;max-width:none}
-.kygo-av>b{display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2a3570,#0a0f22 70%);font:900 30px/1 var(--f-titolo);font-style:italic;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.kygo-av>b span{background:linear-gradient(180deg,#fff6d2,#f2b938 55%,#a8700f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.kygo-av img{position:absolute;box-shadow:0 0 0 2px #0f173d}
-.kygo-av img[hidden]{display:none}
-.kygo-badge{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#5865f2;border:3px solid #111a45;color:#fff;box-shadow:0 0 12px rgba(88,101,242,.9)}
-.kygo-badge svg{width:13px;height:13px}
-/* testi */
-.kygo-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;transform:translateZ(22px)}
-.kygo-tx small{font:700 11px var(--f-mono);letter-spacing:.28em;text-transform:uppercase;color:#a9b4ff}
-.kygo-tx b{position:relative;align-self:flex-start;font:900 36px/1 var(--f-titolo);font-style:italic;letter-spacing:.16em;
-  background:linear-gradient(90deg,#ffffff,#c7cdff 30%,#ffe08a 55%,#ffffff 80%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:kygo-scorri 6s linear infinite;filter:drop-shadow(0 0 14px rgba(124,140,255,.55))}
-@keyframes kygo-scorri{to{background-position:300% 0}}
-.kygo-tx b:before,.kygo-tx b:after{content:attr(data-t);position:absolute;inset:0;background:none;-webkit-background-clip:initial;opacity:0;pointer-events:none}
-.kygo-tx b:before{color:#ff3b4f;animation:kygo-gl 4.5s steps(1) infinite}
-.kygo-tx b:after{color:#3dd6ff;animation:kygo-gl 4.5s .07s steps(1) infinite reverse}
-@keyframes kygo-gl{0%,90%,100%{opacity:0;transform:none;clip-path:none}91%{opacity:.8;transform:translate(-4px,1px);clip-path:inset(8% 0 58% 0)}93%{opacity:.8;transform:translate(4px,-1px);clip-path:inset(55% 0 10% 0)}95%{opacity:.6;transform:translate(-2px,0);clip-path:inset(30% 0 40% 0)}96%{opacity:0}}
-.kygo-firma:hover .kygo-tx b:before,.kygo-firma:hover .kygo-tx b:after{animation-duration:.7s}
-.kygo-tx em{font-style:normal;font:600 13.5px var(--f-testo);color:#b9c2ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Discord a destra */
-.kygo-dc{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding-right:8px;transform:translateZ(40px)}
-.kygo-dc i{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#7079ff,#4752c4);color:#fff;box-shadow:0 10px 26px -8px rgba(88,101,242,.9),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .3s}
-.kygo-dc i:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(124,140,255,.7);animation:kygo-pulsa 2.2s ease-out infinite}
-@keyframes kygo-pulsa{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.kygo-firma:hover{box-shadow:0 34px 80px -26px #000,0 0 0 1px rgba(255,255,255,.07),0 0 100px -24px var(--neon),0 0 120px -50px var(--dc)}
+.kygo-firma:focus-visible{outline:2px solid var(--neon);outline-offset:5px}
+.kygo-bordo{position:absolute;inset:0;z-index:5;border-radius:inherit;padding:1.6px;pointer-events:none;background:conic-gradient(from var(--gx-a,0deg),#ff2e63,#2b0a14,#5865f2,#ff2e63,#ffffff,#ff2e63);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gx-bordo 4s linear infinite}
+/* banner */
+.kygo-banner{position:relative;display:block;height:104px;background:#111 url(kygo-banner.jpg) center 40%/cover no-repeat;overflow:hidden}
+.kygo-banner:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,16,0) 35%,#0b0b10 100%),repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.kygo-banner:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:kygo-passa 5.5s ease-in-out infinite}
+@keyframes kygo-passa{0%,60%{left:-40%}100%{left:140%}}
+.kygo-tag{position:absolute;right:14px;top:12px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:800 10px var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:#e7e7ee}
+/* corpo */
+.kygo-corpo{position:relative;display:flex;align-items:flex-end;gap:18px;padding:0 22px 18px 22px;margin-top:-50px}
+.kygo-av{position:relative;flex:none;width:104px;height:104px;display:grid;place-items:center;transform:translateZ(36px)}
+.kygo-av>i{position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;border-top-color:var(--neon);border-right-color:var(--neon);filter:drop-shadow(0 0 8px var(--neon));animation:gx-gira-k 3.2s linear infinite}
+.kygo-av>i+i{inset:-10px;border-width:1.5px;border-color:transparent;border-bottom-color:var(--neon);border-left-color:rgba(255,46,99,.6);animation-duration:5s;animation-direction:reverse}
+@keyframes gx-gira-k{to{transform:rotate(360deg)}}
+.kygo-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;max-width:none;border:5px solid #0b0b10;box-shadow:0 0 0 2px var(--neon),0 0 26px -4px var(--neon);background:#000}
+.kygo-b{position:absolute;display:grid;place-items:center;border-radius:50%;border:4px solid #0b0b10}
+.kygo-b.dc{right:-2px;bottom:-2px;width:36px;height:36px;background:var(--dc);color:#fff;box-shadow:0 0 14px rgba(88,101,242,.9)}
+.kygo-b.dc svg{width:17px;height:17px}
+.kygo-b.pe{left:-4px;bottom:4px;width:32px;height:32px;background:#16070b;color:var(--neon);font:700 17px/1 system-ui;text-shadow:0 0 8px var(--neon)}
+.kygo-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding-bottom:2px;transform:translateZ(24px)}
+.kygo-tx small{font:700 10.5px var(--f-mono);letter-spacing:.28em;text-transform:uppercase;color:#a3a6b8}
+.kygo-tx b{position:relative;align-self:flex-start;display:flex;align-items:center;gap:8px;font:900 34px/1.05 var(--f-titolo);letter-spacing:.06em;color:#fff;
+  text-shadow:0 0 4px #fff,0 0 10px var(--neon),0 0 22px var(--neon),0 0 40px rgba(255,46,99,.6);animation:kygo-neon 6s infinite}
+.kygo-tx b .pe{font-size:.8em;color:#ffd6e0}
+@keyframes kygo-neon{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.55;text-shadow:0 0 2px #fff,0 0 6px var(--neon)}}
+.kygo-tx em{font-style:normal;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:600 14px var(--f-testo);color:#c9cad6}
+.kygo-tx em .u{color:#fff;font-weight:700}
+.kygo-tx em .ch{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;background:#1b1b24;border:1px solid rgba(255,255,255,.08);font:700 12px var(--f-testo);color:#dcdde6}
+.kygo-dc{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:4px;transform:translateZ(44px)}
+.kygo-dc i{position:relative;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(160deg,#7079ff,#4752c4);color:#fff;box-shadow:0 10px 26px -8px rgba(88,101,242,.9),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .3s}
+.kygo-dc i:before{content:"";position:absolute;inset:-6px;border-radius:20px;border:2px solid rgba(124,140,255,.7);animation:kygo-pulsa 2.2s ease-out infinite}
+@keyframes kygo-pulsa{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 .kygo-dc svg{width:28px;height:28px}
-.kygo-dc small{font:800 10px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#c7cdff;white-space:nowrap}
+.kygo-dc small{font:800 10px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#c7cdff;white-space:nowrap}
 .kygo-firma:hover .kygo-dc i{transform:rotate(-10deg) scale(1.08)}
-/* scintille */
-.kygo-sc{position:absolute;inset:0;pointer-events:none;z-index:2}
+/* scintille rosse */
+.kygo-sc{position:absolute;inset:0;pointer-events:none;z-index:4}
 .kygo-sc i{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);opacity:0}
 .kygo-firma:hover .kygo-sc i{animation:kygo-sale 1.6s var(--d) ease-out infinite}
 @keyframes kygo-sale{0%{opacity:0;transform:translateY(8px) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1)}}
-@media (max-width:600px){.kygo-firma{gap:12px;padding:12px 12px 12px 12px;min-height:88px}.kygo-tx b{font-size:28px}.kygo-av{width:58px;height:58px}.kygo-av img,.kygo-av>b{width:46px;height:46px}.kygo-dc i{width:46px;height:46px}.kygo-dc svg{width:23px;height:23px}.kygo-dc small{display:none}.kygo-tx small{letter-spacing:.08em;font-size:9px;white-space:nowrap}.kygo-tx em{font-size:12px}}
+@media (max-width:600px){.kygo-banner{height:84px}.kygo-corpo{gap:12px;padding:0 14px 14px;margin-top:-40px}.kygo-av{width:78px;height:78px}.kygo-b.dc{width:28px;height:28px}.kygo-b.dc svg{width:13px;height:13px}.kygo-b.pe{width:24px;height:24px;font-size:12px}
+  .kygo-tx b{font-size:26px}.kygo-tx small{letter-spacing:.06em;font-size:8.5px;white-space:normal;line-height:1.3}.kygo-tx em{font-size:12px}.kygo-tx em .ch{display:none}.kygo-dc i{width:44px;height:44px;border-radius:13px}.kygo-dc svg{width:22px;height:22px}.kygo-dc small{display:none}.kygo-tag{display:none}}
 @media (prefers-reduced-motion:reduce){.kygo-firma{transform:none!important}}
 @media (max-width:760px){footer{padding-bottom:110px}}
 </style><script>if(!/[?&]classico/.test(location.search))document.documentElement.classList.add('gx5')</script>
@@ -2275,7 +2271,7 @@ Ha diritto a cure mediche e a un pasto. Ha compreso i suoi diritti?</pre></div>
     <div><b>Gang Unit · NOW V4</b>Los Santos Police Department · Regolamento interno GU-NOW-001</div>
     <a href="#appuntamenti" class="ap-piede">📅 Appuntamenti in centrale</a><span>Rev. 1.0 · 12/11/2026</span>
   </div>
-  <div class="kygo"><a class="kygo-firma" id="kygo-firma" href="https://discord.com/users/1069275006376362195" target="_blank" rel="noopener noreferrer" aria-label="Developed and ideated by KYGO: apri il profilo Discord"><span class="kygo-bordo" aria-hidden="true"></span><span class="kygo-scan" aria-hidden="true"></span><span class="kygo-sc" aria-hidden="true"><i style="--x:8%;--y:30%;--c:#ffe08a;--d:0s"></i><i style="--x:20%;--y:70%;--c:#7c8cff;--d:.3s"></i><i style="--x:38%;--y:20%;--c:#ff6b7d;--d:.6s"></i><i style="--x:55%;--y:75%;--c:#a78bfa;--d:.15s"></i><i style="--x:70%;--y:25%;--c:#ffe08a;--d:.45s"></i><i style="--x:84%;--y:65%;--c:#5865f2;--d:.8s"></i><i style="--x:93%;--y:35%;--c:#3dd6ff;--d:.25s"></i><i style="--x:47%;--y:50%;--c:#fff;--d:1s"></i></span><span class="kygo-av" aria-hidden="true"><i></i><b><span>K</span></b><img src="kygo-avatar.png" alt="" hidden onload="this.hidden=false"><span class="kygo-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></span></span><span class="kygo-tx"><small>Developed and ideated by</small><b data-t="KYGO">KYGO</b><em>Ideazione e sviluppo del sito Gang Unit</em></span><span class="kygo-dc" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></i><small>Profilo ↗</small></span></a></div>
+  <div class="kygo"><a class="kygo-firma" id="kygo-firma" href="https://discord.com/users/1069275006376362195" target="_blank" rel="noopener noreferrer" aria-label="Developed and ideated by KYGO: apri il profilo Discord"><span class="kygo-bordo" aria-hidden="true"></span><span class="kygo-sc" aria-hidden="true"><i style="--x:10%;--y:20%;--c:#ff2e63;--d:0s"></i><i style="--x:24%;--y:62%;--c:#ffffff;--d:.3s"></i><i style="--x:40%;--y:30%;--c:#ff2e63;--d:.6s"></i><i style="--x:56%;--y:70%;--c:#5865f2;--d:.15s"></i><i style="--x:68%;--y:22%;--c:#ff6b8b;--d:.45s"></i><i style="--x:80%;--y:60%;--c:#ff2e63;--d:.8s"></i><i style="--x:92%;--y:30%;--c:#ffffff;--d:.25s"></i><i style="--x:48%;--y:50%;--c:#ff2e63;--d:1s"></i></span><span class="kygo-banner" aria-hidden="true"><span class="kygo-tag">Developer</span></span><span class="kygo-corpo"><span class="kygo-av" aria-hidden="true"><i></i><i></i><img src="kygo-avatar.png" alt="" width="104" height="104"><span class="kygo-b pe">⛧</span><span class="kygo-b dc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></span></span><span class="kygo-tx"><small>Developed and ideated by</small><b data-t="KYGO">KYGO <span class="pe">⛧</span></b><em><span class="u">realkygoo</span><span class="ch">NOW</span></em></span><span class="kygo-dc" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></i><small>Apri profilo ↗</small></span></span></a></div>
 <script>(function(){var k=document.getElementById('kygo-firma');if(!k||matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches)return;k.addEventListener('pointermove',function(e){var r=k.getBoundingClientRect();k.style.setProperty('--ky',((e.clientX-r.left)/r.width-.5)*14+'deg');k.style.setProperty('--kx',-((e.clientY-r.top)/r.height-.5)*12+'deg')});k.addEventListener('pointerleave',function(){k.style.setProperty('--ky','0deg');k.style.setProperty('--kx','0deg')})})();</script>
 </footer>
 <a class="su" href="#home" aria-label="Torna in alto">↑</a>
