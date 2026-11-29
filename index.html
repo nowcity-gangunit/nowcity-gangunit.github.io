@@ -1836,6 +1836,31 @@ html.gx5 footer:before{content:"";position:absolute;left:0;right:0;top:-1px;heig
 @media (prefers-reduced-motion:reduce){html.gx5 .gx5-r{opacity:1;transform:none;filter:none}html.gx5 .copertina .banner{transform:none}}
 @media print{#gx5-sf{display:none}html.gx5 .gx5-r{opacity:1!important;transform:none!important;filter:none!important}}
 </style>
+<style id="gx-squadra">
+/* foto della squadra in home */
+.squadra{position:relative;margin:20px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--linea);background:#050913;isolation:isolate;aspect-ratio:1170/560}
+.squadra .sq-img{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.squadra .sq-img img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.8,.2,1)}
+.squadra.vista-on .sq-img img{transform:scale(1)}
+.squadra:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,9,19,.92) 0%,rgba(5,9,19,.62) 34%,rgba(5,9,19,0) 62%),linear-gradient(0deg,rgba(5,9,19,.85) 0%,rgba(5,9,19,0) 45%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.squadra:after{content:"";position:absolute;inset:12px;pointer-events:none;border-radius:10px;background:linear-gradient(var(--oro),var(--oro)) left top/22px 2px,linear-gradient(var(--oro),var(--oro)) left top/2px 22px,linear-gradient(var(--oro),var(--oro)) right bottom/22px 2px,linear-gradient(var(--oro),var(--oro)) right bottom/2px 22px;background-repeat:no-repeat;opacity:.85}
+.sq-tx{position:absolute;left:0;bottom:0;max-width:560px;padding:0 0 38px 42px}
+.sq-tx small{display:block;font:800 12px var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--oro)}
+.sq-tx h2{margin:10px 0 0;font:900 italic clamp(40px,5vw,72px)/.9 var(--f-titolo);text-transform:uppercase;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.sq-tx p{margin:14px 0 0;font-size:17px;line-height:1.55;color:#d5dcea;max-width:30em;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.sq-az{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.sq-hud{position:absolute;right:28px;top:26px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font:700 11px var(--f-mono);letter-spacing:.18em;color:#d5dcea;text-shadow:0 1px 6px #000}
+.sq-hud i{font-style:normal;color:#ff4d5e;animation:sq-rec 1.6s steps(1) infinite}
+@keyframes sq-rec{50%{opacity:.2}}
+@media (max-width:900px){
+  .squadra{aspect-ratio:auto;display:flex;flex-direction:column}
+  .squadra .sq-img{position:relative;inset:auto;aspect-ratio:1170/666}
+  .squadra:before{background:linear-gradient(0deg,#050913 0%,rgba(5,9,19,0) 30%);height:calc(100vw * 666 / 1170);bottom:auto}
+  .sq-tx{position:relative;max-width:none;padding:6px 22px 26px;margin-top:0}
+  .sq-hud{right:20px;top:20px}
+}
+@media (prefers-reduced-motion:reduce){.squadra .sq-img img{transform:none;transition:none}.sq-hud i{animation:none}}
+</style>
 </head>
 <body id="top">
 
@@ -1908,6 +1933,16 @@ html.gx5 footer:before{content:"";position:absolute;left:0;right:0;top:-1px;heig
     <div><b id="n-cod">0</b><span>Codici radio</span></div>
   </div>
 
+  <figure class="squadra" id="squadra">
+    <div class="sq-img"><img src="gu-squadra.webp" srcset="gu-squadra-900.webp 900w, gu-squadra.webp 1170w" sizes="(max-width:900px) 100vw, 1280px" width="1170" height="666" loading="lazy" decoding="async" alt="Agenti della Gang Unit in tenuta tattica avanzano in fila davanti alle volanti, con lo skyline di Los Santos al tramonto"></div>
+    <figcaption class="sq-tx">
+      <small>Los Santos · in servizio</small>
+      <h2>Una sola squadra</h2>
+      <p>Dalla Recluta al Comandante, ogni agente della Gang Unit conosce questo regolamento e lo rispetta. È quello che ci tiene uniti in strada.</p>
+      <div class="sq-az"><a class="btn p" href="#bandi">Unisciti alla Gang Unit</a><a class="btn" href="#strumenti-carriera">Guarda la carriera</a></div>
+    </figcaption>
+    <span class="sq-hud" aria-hidden="true"><i>● REC</i><b>CAM 02 · LSPD</b></span>
+  </figure>
   <div class="bando-evid" id="bando-evid" hidden></div>
   <section class="novita" id="novita" aria-label="Novità" hidden></section>
   <div class="sez-testa"><small>Accesso rapido</small><h2>Tutto quello che serve in servizio</h2></div>
@@ -4865,6 +4900,10 @@ const GU = {
     b.addEventListener('pointerleave', function () { b.style.setProperty('--ry', '0deg'); b.style.setProperty('--rx', '0deg'); });
   });
 })();
+</script>
+<script id="gx-squadra-js">
+(function(){var q=document.getElementById('squadra');if(!q)return;if(!('IntersectionObserver' in window)){q.classList.add('vista-on');return}
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){q.classList.add('vista-on');o.disconnect()}})},{rootMargin:'0px 0px -15% 0px'});o.observe(q)})();
 </script>
 </body>
 </html>
