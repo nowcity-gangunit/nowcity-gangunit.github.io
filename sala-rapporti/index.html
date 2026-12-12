@@ -10,7 +10,7 @@
 /* SALA RAPPORTI — stile del portale ufficiale Gang Unit NOW V4 (oro #f2b938 su blu notte) */
 :root{
   --notte:#050a14; --s1:#0a1120; --s2:#0e1730; --s3:#142040;
-  --filo:#1c2a47; --filo-f:#2b3f66;
+  --filo:rgba(140,165,216,.14); --filo-f:rgba(140,165,216,.30);
   --oro:#f2b938; --oro2:#ffd978; --oro3:#c8871c; --blu:#3f7af5; --rosso:#ff5d6c; --ok:#3ddc8e;
   --testo:#eef2fa; --muto:#9fb0cd; --debole:#5e7097;
   --tit:"Rajdhani",system-ui,sans-serif; --corpo:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
@@ -22,16 +22,16 @@ body{margin:0;min-height:100vh;color:var(--testo);font-family:var(--corpo);font-
   radial-gradient(1000px 540px at 12% -8%,rgba(63,122,245,.14),transparent 60%),
   radial-gradient(820px 500px at 96% 108%,rgba(242,185,56,.10),transparent 62%),
   linear-gradient(118deg,transparent 42%,rgba(63,122,245,.05) 42.5%,rgba(63,122,245,.05) 46%,transparent 46.5%),
-  linear-gradient(118deg,transparent 62%,rgba(242,185,56,.08) 62.5%,rgba(242,185,56,.08) 64%,transparent 64.5%),
+  linear-gradient(118deg,transparent 62%,rgba(242,185,56,.05) 62.5%,rgba(242,185,56,.05) 64%,transparent 64.5%),
   var(--notte)}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.32;background-image:
   radial-gradient(rgba(170,195,240,.06) 1px,transparent 1.3px);background-size:26px 26px}
 header.testa,main,footer.piede,.velo,.toast{position:relative;z-index:1}
-body::after{content:"";position:fixed;right:-130px;bottom:-130px;width:580px;height:580px;z-index:0;pointer-events:none;background:url(../gu-icona-512.png) center/contain no-repeat;opacity:.055;mix-blend-mode:screen;filter:saturate(.75)}
+body::after{content:"";position:fixed;right:-130px;bottom:-130px;width:580px;height:580px;z-index:0;pointer-events:none;background:url(../gu-icona-512.png) center/contain no-repeat;opacity:.04;mix-blend-mode:screen;filter:saturate(.75)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 :is(button,input,select,textarea):focus-visible{outline:2px solid var(--oro);outline-offset:1px}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-input,select,textarea{font:inherit;font-size:14px;color:var(--testo);background:rgba(5,9,18,.85);border:1px solid var(--filo);border-radius:3px;padding:10px 12px;outline:none;width:100%;transition:border-color var(--vel)}
+input,select,textarea{font:inherit;font-size:14px;color:var(--testo);background:rgba(6,11,22,.6);border:1px solid var(--filo);border-radius:10px;padding:11px 14px;outline:none;width:100%;transition:border-color var(--vel)}
 :is(input,select,textarea):hover{border-color:var(--filo-f)}
 :is(input,select,textarea):focus{border-color:var(--oro);box-shadow:0 0 0 3px rgba(242,185,56,.12)}
 select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23f2b938' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
@@ -41,29 +41,29 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 ::-webkit-scrollbar-thumb:hover{background:var(--filo-f)}
 textarea{resize:vertical;line-height:1.55}
 h1,h2,h3{margin:0}
-.contieni{max-width:1340px;margin:0 auto;padding:0 26px}
+.contieni{max-width:min(1780px,95vw);margin:0 auto;padding:0 30px}
 
 /* titoli oro in gradiente, italic condensed come il portale */
 .tOro{font-family:var(--tit);font-weight:700;font-style:italic;text-transform:uppercase;letter-spacing:.03em;
   background:linear-gradient(180deg,#ffeebc,var(--oro) 55%,var(--oro3));-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 10px rgba(242,185,56,.25))}
+  filter:drop-shadow(0 2px 12px rgba(242,185,56,.16))}
 
 /* ── testata ── */
-header.testa{position:sticky;top:0;z-index:40;background:#060b16;border-bottom:1px solid var(--filo-f)}
+header.testa{position:sticky;top:0;z-index:40;background:#060b16;border-bottom:1px solid var(--filo)}
 .testariga{display:flex;align-items:center;gap:13px;padding:11px 0;flex-wrap:wrap}
-.crest{width:46px;height:46px;border-radius:2px;object-fit:cover;flex:none;border:1px solid var(--filo-f);
+.crest{width:46px;height:46px;border-radius:11px;object-fit:cover;flex:none;border:1px solid var(--filo-f);
   box-shadow:0 0 16px rgba(242,185,56,.3)}
 .testariga .tt b{display:block;font-family:var(--tit);font-weight:700;font-style:italic;font-size:24px;line-height:1;letter-spacing:.04em;text-transform:uppercase}
 .testariga .tt b i{font-style:italic;color:var(--oro)}
 .testariga .tt small{display:block;margin-top:2px;font-family:var(--mono);font-size:8.5px;letter-spacing:.26em;color:var(--debole);text-transform:uppercase}
 .pills{display:flex;gap:7px;flex-wrap:wrap;margin-left:4px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:8.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
-  border:1px solid var(--filo-f);border-radius:2px;padding:4.5px 11px;color:var(--muto)}
+  border:none;border-radius:999px;padding:5.5px 13px;color:var(--muto);background:rgba(140,165,216,.09)}
 .pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--debole)}
-.pill.rossa{color:var(--rosso);border-color:rgba(255,93,108,.45)}.pill.rossa::before{background:var(--rosso)}
-.pill.oro{color:var(--oro2);border-color:rgba(242,185,56,.45)}.pill.oro::before{background:var(--oro)}
+.pill.rossa{color:var(--rosso);background:rgba(255,93,108,.11)}.pill.rossa::before{background:var(--rosso)}
+.pill.oro{color:var(--oro2);background:rgba(242,185,56,.11)}.pill.oro::before{background:var(--oro)}
 .stato-io{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ok);border:1px solid rgba(61,220,142,.4);border-radius:2px;padding:6px 13px}
+  color:var(--ok);border:none;border-radius:999px;padding:7px 14px;background:rgba(61,220,142,.10)}
 .stato-io b{color:var(--oro2);font-weight:500}
 .tabs{display:flex;gap:2px;margin-top:2px}
 .tab{font-family:var(--tit);font-weight:700;font-style:italic;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--muto);
@@ -74,44 +74,42 @@ header.testa{position:sticky;top:0;z-index:40;background:#060b16;border-bottom:1
 
 /* ── ticker ── */
 .striscia{border-bottom:1px solid var(--filo);background:#070c18;overflow:hidden}
-.nastro{display:flex;gap:0;width:max-content;animation:scorri 30s linear infinite;padding:7px 0}
-.nastro span{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#c7d4ef;white-space:nowrap;padding:0 18px}
+.nastro{display:flex;gap:0;width:max-content;animation:scorri 40s linear infinite;padding:7px 0}
+.nastro span{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#93a5c9;white-space:nowrap;padding:0 18px}
 .nastro i{font-style:normal;color:var(--oro)}
 @keyframes scorri{to{transform:translateX(-50%)}}
 
-main{padding:58px 0 80px}
+main{padding:96px 0 110px}
 .vista{display:none}
 .vista.attiva{display:block;animation:entra 180ms cubic-bezier(.22,1,.36,1)}
 @keyframes entra{from{opacity:0;transform:translateY(5px)}}
-.banda{border:1px solid var(--filo-f);border-left:3px solid var(--oro);background:rgba(10,17,32,.9);border-radius:2px;padding:12px 16px;margin-bottom:20px;font-size:13.5px;color:var(--muto)}
+.banda{border:1px solid var(--filo-f);border-left:3px solid var(--oro);background:rgba(10,17,32,.9);border-radius:12px;padding:13px 18px;margin-bottom:22px;font-size:13.5px;color:var(--muto)}
 .banda b{color:var(--testo)}
 
 /* ── card con angolari oro ── */
-.blocco{position:relative;background:linear-gradient(165deg,rgba(14,23,48,.92),rgba(8,13,26,.94));border:1px solid var(--filo);border-radius:2px;margin-bottom:22px}
-.blocco::before,.blocco::after{content:"";position:absolute;width:24px;height:24px;pointer-events:none;opacity:.9;
-  background:linear-gradient(135deg,transparent calc(50% - 1.2px),var(--oro) calc(50% - 1.2px) calc(50% + 1.2px),transparent calc(50% + 1.2px))}
-.blocco::before{left:-3px;top:-3px}
-.blocco::after{right:-3px;bottom:-3px}
-.blocco>header{display:flex;align-items:baseline;gap:10px;padding:14px 18px;border-bottom:1px solid var(--filo);background:linear-gradient(90deg,rgba(242,185,56,.06),transparent 45%)}
+.blocco{position:relative;background:linear-gradient(165deg,rgba(14,23,48,.92),rgba(8,13,26,.94));border:1px solid var(--filo);border-radius:16px;margin-bottom:24px;box-shadow:0 20px 50px rgba(2,5,12,.42)}
+.blocco::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(242,185,56,.5),transparent)}
+.blocco>header{display:flex;align-items:baseline;gap:10px;padding:17px 24px;border-bottom:1px solid var(--filo);background:linear-gradient(90deg,rgba(242,185,56,.05),transparent 45%)}
 .blocco>header h2{font-size:20px}
 .blocco>header span{margin-left:auto;font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--debole);text-transform:uppercase}
-.corpoB{padding:18px;display:grid;gap:14px}
-.riga2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.riga3{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:12px}
+.corpoB{padding:24px;display:grid;gap:17px}
+.riga2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.riga3{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:14px}
 @media (max-width:700px){.riga2,.riga3{grid-template-columns:1fr}}
 label{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--debole);margin-bottom:6px}
 
 .timbro{position:absolute;right:18px;top:-13px;background:#0a1120;transform:rotate(6deg);z-index:2;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.18em;
-  color:var(--rosso);border:2px solid var(--rosso);border-radius:2px;padding:5px 10px;opacity:.75;pointer-events:none;text-transform:uppercase}
+  color:var(--rosso);border:2px solid var(--rosso);border-radius:2px;padding:5px 10px;opacity:.55;pointer-events:none;text-transform:uppercase}
 
 .cta{position:relative;overflow:hidden;font-family:var(--tit);font-weight:700;font-style:italic;font-size:15.5px;letter-spacing:.05em;text-transform:uppercase;
-  background:linear-gradient(180deg,var(--oro2),var(--oro) 60%,#d99e22);color:#241703;border-radius:2px;padding:11px 20px;
-  box-shadow:0 4px 18px rgba(242,185,56,.28);transition:filter var(--vel),transform var(--vel);transform:skewX(-6deg)}
-.cta::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .5s ease;pointer-events:none}
-.cta:hover{filter:brightness(1.08);transform:skewX(-6deg) translateY(-1px)}
+  background:linear-gradient(180deg,var(--oro2),var(--oro) 60%,#d99e22);color:#241703;border-radius:11px;padding:12px 22px;
+  box-shadow:0 6px 22px rgba(242,185,56,.20);transition:filter var(--vel),transform var(--vel)}
+.cta::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-20deg);transition:left .5s ease;pointer-events:none}
+.cta:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .cta:hover::after{left:130%}
-.cta:disabled{opacity:.45;cursor:not-allowed;transform:skewX(-6deg)}
-.btn{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(14,23,48,.9);border:1px solid var(--filo-f);border-radius:2px;padding:11px 15px;color:var(--testo);transition:border-color var(--vel)}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.btn{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(14,23,48,.9);border:1px solid var(--filo-f);border-radius:10px;padding:11px 16px;color:var(--testo);transition:border-color var(--vel)}
 .btn:hover{border-color:var(--oro)}
 .azioni{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #anteprima{min-height:300px;font-family:var(--mono);font-size:12.5px;line-height:1.65;background:rgba(4,7,14,.92)}
@@ -120,48 +118,48 @@ label{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.22em
 @keyframes gira{to{transform:rotate(360deg)}}
 
 .rlista{display:grid}
-.rr{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;padding:13px 18px;border-bottom:1px solid var(--filo);transition:background var(--vel)}
+.rr{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;padding:14px 24px;border-bottom:1px solid var(--filo);transition:background var(--vel)}
 .rr:last-child{border-bottom:none}
-.rr:hover{background:rgba(20,32,64,.5)}
+.rr:hover{background:rgba(26,40,74,.35)}
 .rr .num{font-family:var(--mono);font-size:10px;color:var(--oro);letter-spacing:.08em;flex:none}
 .rr .tit{flex:1;min-width:0}
 .rr .tit b{font-family:var(--tit);font-weight:700;font-style:italic;font-size:17px;letter-spacing:.03em;text-transform:uppercase;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rr .tit small{font-size:12px;color:var(--muto)}
 .rr .quando{font-family:var(--mono);font-size:10px;color:var(--debole);white-space:nowrap}
-.vuoto{padding:30px;text-align:center;color:var(--debole);font-size:13.5px;line-height:1.7}
+.vuoto{padding:42px 30px;text-align:center;color:var(--debole);font-size:13.5px;line-height:1.7}
 .cercaA{padding:12px 18px;border-bottom:1px solid var(--filo)}
 
 .velo{position:fixed;inset:0;z-index:60;display:none;align-items:flex-start;justify-content:center;overflow:auto;background:rgba(2,4,9,.82);backdrop-filter:blur(5px);padding:30px 14px}
 .velo.vivo{display:flex}
-.scheda{position:relative;background:linear-gradient(165deg,#0e1730,#080d1a);border:1px solid var(--filo-f);border-radius:2px;width:min(780px,96vw);box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.scheda{position:relative;background:linear-gradient(165deg,#0e1730,#080d1a);border:1px solid var(--filo-f);border-radius:16px;width:min(780px,96vw);box-shadow:0 30px 90px rgba(0,0,0,.7)}
 .scheda .testaS{display:flex;align-items:baseline;gap:10px;padding:15px 18px;border-bottom:1px solid var(--filo)}
 .scheda .testaS h3{font-size:21px}
 .scheda .testaS .num{font-family:var(--mono);font-size:10px;color:var(--oro)}
-.scheda .chiudi{margin-left:auto;border:1px solid var(--filo-f);border-radius:2px;width:30px;height:30px;color:var(--muto)}
+.scheda .chiudi{margin-left:auto;border:1px solid var(--filo-f);border-radius:9px;width:30px;height:30px;color:var(--muto)}
 .scheda .metaS{display:flex;gap:16px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--filo);font-family:var(--mono);font-size:10px;color:var(--muto);letter-spacing:.05em}
 .scheda pre{margin:0;padding:18px;white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.65;max-height:50vh;overflow:auto}
 .scheda .clips{padding:0 18px 8px;display:grid;gap:5px}
 .scheda .clips a{color:var(--oro2);font-family:var(--mono);font-size:11.5px;word-break:break-all}
-.scheda .clips video,.scheda .clips img{display:block;width:100%;max-height:340px;object-fit:contain;background:#000;border:1px solid var(--filo);border-radius:3px;margin:4px 0 10px}
+.scheda .clips video,.scheda .clips img{display:block;width:100%;max-height:340px;object-fit:contain;background:#000;border:1px solid var(--filo);border-radius:10px;margin:4px 0 10px}
 .filelista{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.fitem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--s2);border:1px solid var(--filo);border-radius:2px;padding:7px 10px;font-size:12.5px}
+.fitem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--s2);border:1px solid var(--filo);border-radius:9px;padding:8px 12px;font-size:12.5px}
 .fitem span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fitem button{flex:none;background:none;border:1px solid var(--filo);border-radius:2px;color:var(--rosso);width:24px;height:24px;cursor:pointer;line-height:1}
+.fitem button{flex:none;background:none;border:1px solid var(--filo);border-radius:7px;color:var(--rosso);width:24px;height:24px;cursor:pointer;line-height:1}
 .fitem button:hover{border-color:var(--rosso)}
 .scheda .piedeS{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--filo)}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;background:#0e1730;border:1px solid var(--filo-f);border-left:3px solid var(--oro);border-radius:3px;padding:11px 16px;font-size:13.5px;box-shadow:0 14px 44px rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity var(--vel)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;background:#0e1730;border:1px solid var(--filo-f);border-left:3px solid var(--oro);border-radius:12px;padding:12px 17px;font-size:13.5px;box-shadow:0 14px 44px rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity var(--vel)}
 .toast.vivo{opacity:1}
 
 /* ── colonna laterale ── */
-.colonne{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:26px;align-items:start}
+.colonne{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:30px;align-items:start}
 @media (max-width:980px){.colonne{grid-template-columns:1fr}.colB{position:static}}
-.colB{position:sticky;top:148px;display:grid;gap:16px}
-.pannello{position:relative;background:rgba(10,17,32,.78);border:1px solid var(--filo);border-radius:2px;padding:15px 17px}
-.pannello::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,transparent,var(--oro3),transparent);opacity:.65}
+.colB{position:sticky;top:170px;display:grid;gap:16px}
+.pannello{position:relative;background:rgba(10,17,32,.78);border:1px solid var(--filo);border-radius:14px;padding:17px 19px}
+.pannello::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,transparent,var(--oro3),transparent);opacity:.4}
 .pannello h3{font-size:15px;letter-spacing:.06em;margin-bottom:11px}
 .iter{list-style:none;margin:0;padding:0;display:grid;gap:13px}
 .iter li{display:flex;gap:12px}
-.iter b{font-family:var(--tit);font-style:italic;font-weight:700;font-size:20px;line-height:1.05;color:var(--oro);flex:none;width:26px;text-align:right;filter:drop-shadow(0 1px 6px rgba(242,185,56,.35))}
+.iter b{font-family:var(--tit);font-style:italic;font-weight:700;font-size:20px;line-height:1.05;color:var(--oro);flex:none;width:26px;text-align:right}
 .iter strong{display:block;font-family:var(--tit);font-style:italic;font-weight:700;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;line-height:1.3}
 .iter small{display:block;font-size:11.5px;color:var(--muto);line-height:1.45}
 .prom{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:12px;color:var(--muto);line-height:1.5}
@@ -169,7 +167,7 @@ label{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.22em
 .prom li::before{content:"\25c6";position:absolute;left:0;top:1px;color:var(--oro);font-size:7.5px}
 .prom i{font-style:normal;color:var(--oro2)}
 .sigillo{display:flex;align-items:center;gap:11px;padding:2px 4px;opacity:.8}
-.sigillo img{width:36px;height:36px;border-radius:3px;object-fit:cover;border:1px solid var(--filo-f)}
+.sigillo img{width:36px;height:36px;border-radius:9px;object-fit:cover;border:1px solid var(--filo-f)}
 .sigillo span{font-family:var(--mono);font-size:8px;letter-spacing:.3em;color:var(--debole);text-transform:uppercase}
 
 /* ── barra di comando ── */
@@ -180,9 +178,9 @@ label{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.22em
 .barraTop #orologio{color:#c7d4ef;min-width:64px;text-align:right}
 
 /* ── striscia fascicolo ── */
-.fascStriscia{display:flex;align-items:center;gap:14px;padding:8px 18px;border-bottom:1px dashed var(--filo-f);font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--debole);text-transform:uppercase}
-.fascStriscia .fascMod{color:var(--oro);border:1px solid rgba(242,185,56,.4);padding:3px 8px}
-.fascStriscia .fascBar{margin-left:auto;width:120px;height:16px;opacity:.35;background:repeating-linear-gradient(90deg,#c7d4ef 0 1px,transparent 1px 4px,#c7d4ef 4px 6px,transparent 6px 9px,#c7d4ef 9px 10px,transparent 10px 13px)}
+.fascStriscia{display:flex;align-items:center;gap:14px;padding:9px 24px;border-bottom:1px solid var(--filo);font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--debole);text-transform:uppercase}
+.fascStriscia .fascMod{color:var(--oro);background:rgba(242,185,56,.10);border-radius:6px;padding:3.5px 10px}
+.fascStriscia .fascBar{margin-left:auto;width:110px;height:14px;opacity:.2;background:repeating-linear-gradient(90deg,#c7d4ef 0 1px,transparent 1px 4px,#c7d4ef 4px 6px,transparent 6px 9px,#c7d4ef 9px 10px,transparent 10px 13px)}
 
 /* campi numerati come un modulo vero */
 .corpoB{counter-reset:campo}
@@ -263,7 +261,7 @@ label{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.22em
         <div><label for="fSintesi">Riassunto dei fatti (scrivilo come ti viene: ci pensa il sito a farlo diventare un rapporto)</label>
           <textarea id="fSintesi" rows="5" maxlength="3000" placeholder="Rapina al 24/7, inseguimento fino al molo, soggetto bloccato dopo 200m, trovata pistola non registrata, letto i diritti e portato in centrale…"></textarea></div>
         <div class="azioni">
-          <button class="cta" id="genera">✍ Prepara il verbale</button>
+          <button class="cta" id="genera">⚙ Genera rapporto dettagliato</button>
           <span class="notaGen" id="notaGen"></span>
         </div>
       </div>
@@ -286,7 +284,7 @@ label{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.22em
         <h3 class="tOro">Iter del deposito</h3>
         <ol class="iter">
           <li><b>01</b><div><strong>Compila</strong><small>dati, clip o file allegati, riassunto scritto come viene</small></div></li>
-          <li><b>02</b><div><strong>Genera</strong><small>il sito imposta il verbale: tu lo completi</small></div></li>
+          <li><b>02</b><div><strong>Genera</strong><small>Claude lo trasforma in un verbale ufficiale GU</small></div></li>
           <li><b>03</b><div><strong>Deposita</strong><small>finisce nel tuo archivio e in quello del Comando</small></div></li>
         </ol>
       </div>
@@ -498,26 +496,126 @@ const campi = () => ({
   clips: $('fClip').value.split('\n').map(x => x.trim()).filter(x => x.startsWith('https://')).slice(0, 10),
   sintesi: $('fSintesi').value.trim(),
 });
+function maiuscola(t) { t = t.trim(); return t ? t[0].toUpperCase() + t.slice(1) : t; }
+function minuscola(t) { t = t.trim(); return t ? t[0].toLowerCase() + t.slice(1) : t; }
+function passaggi(testo) {
+  // spezza il riassunto in passaggi cronologici
+  return testo.replace(/\s+/g, ' ')
+    .split(/(?<=[.;!?])\s+|\s+(?:poi|dopo di che|dopodiché|quindi|infine|alla fine)\s+|,\s+(?=e\s)/gi)
+    .map(x => x.replace(/^[,;.\s]+|[,;.\s]+$/g, '')).filter(x => x.length > 2);
+}
+function vociSoggetti(testo) {
+  if (!testo) return ['— [DA VERIFICARE]'];
+  return testo.split(/[,;]+/).map(x => x.trim()).filter(Boolean).map(x => {
+    const m = x.match(/^(.+?)\s*\((.+?)\)\s*$/);
+    return m ? '— ' + maiuscola(m[1]) + ' · ' + minuscola(m[2]) : '— ' + maiuscola(x) + ' · ruolo: [DA VERIFICARE]';
+  });
+}
+const APERTURE = {
+  'Arresto': 'per un intervento conclusosi con la restrizione di un soggetto',
+  'Rapina': 'a seguito di una rapina segnalata',
+  'Intervento': 'per un intervento operativo',
+  'Perquisizione': 'per l’esecuzione di una perquisizione',
+  'Operazione': 'nell’ambito di un’operazione pianificata del reparto',
+  'Incidente': 'a seguito di un incidente',
+  'Altro': 'per i fatti di seguito descritti',
+};
+const ESITI = {
+  'Arresto': 'L’intervento si concludeva con lo stato di arresto del soggetto indicato. Capi contestati, convalida e provvedimenti conseguenti: [DA VERIFICARE].',
+  'Rapina': 'Refurtiva, danni e posizione dei soggetti coinvolti: [DA VERIFICARE].',
+  'Perquisizione': 'Esito della perquisizione e materiale eventualmente rinvenuto o sequestrato: [DA VERIFICARE].',
+  'Operazione': 'Obiettivi conseguiti e seguiti operativi: [DA VERIFICARE].',
+  'Incidente': 'Conseguenze a persone o cose e provvedimenti adottati: [DA VERIFICARE].',
+};
 function bozza() {
   const c = campi();
-  if (!$('fAgente').value.trim() || !c.sintesi) { toast('Servono almeno nome agente e riassunto dei fatti.'); return; }
-  if ($('anteprima').value.trim()) { $('anteprima').focus(); return; }
   const a = $('fAgente').value.trim(), m = $('fMatricola').value.trim();
-  $('anteprima').value = ['GANG UNIT · LOS SANTOS POLICE DEPARTMENT',
-    'RAPPORTO DI ' + c.tipo.toUpperCase(), '',
-    'Agente redattore: ' + a + (m ? ' · ' + m : ''),
+  if (!a || !c.sintesi) { toast('Servono almeno nome agente e riassunto dei fatti.'); return; }
+  const nProve = c.clips.length + fileScelti.length;
+
+  const din = [];
+  din.push('In data ' + (c.quando || '[DA VERIFICARE]') + ', personale della Gang Unit interveniva ' +
+    (c.luogo ? 'presso ' + maiuscola(c.luogo) : 'in luogo [DA VERIFICARE]') + ' ' +
+    (APERTURE[c.tipo] || APERTURE['Altro']) + '.');
+  const passi = passaggi(c.sintesi);
+  const conn = ['Dalle prime risultanze, ', 'nel corso dell’intervento ', 'successivamente ', 'si procedeva quindi: ', 'infine '];
+  passi.forEach((p, i) => {
+    const cn = i === 0 ? conn[0] : conn[Math.min(i, conn.length - 1)];
+    din.push(maiuscola(cn) + minuscola(p) + '.');
+  });
+  if (passi.length < 2) din.push('Ulteriori passaggi della dinamica: [DA VERIFICARE].');
+
+  const prove = [];
+  c.clips.forEach((u, i) => prove.push('— Clip n.' + (i + 1) + ' · collegamento video agli atti del presente fascicolo.'));
+  fileScelti.forEach((f, i) => prove.push('— Allegato n.' + (c.clips.length + i + 1) + ' · file «' + f.name + '» depositato in Sala Rapporti.'));
+  if (!nProve) prove.push('— Riscontri documentali: [DA VERIFICARE].');
+
+  $('anteprima').value = [
+    'GANG UNIT · LOS SANTOS POLICE DEPARTMENT',
+    'RAPPORTO DI ' + c.tipo.toUpperCase(),
+    '',
+    'Agente redattore: ' + a + (m ? ' · matricola ' + m : ''),
     'Data/ora dei fatti: ' + (c.quando || '[DA VERIFICARE]'),
-    'Luogo: ' + (c.luogo || '[DA VERIFICARE]'), '',
-    '1. DINAMICA DEI FATTI', c.sintesi, '',
-    '2. SOGGETTI COINVOLTI', c.soggetti || '[DA VERIFICARE]', '',
-    '3. PROVE E RISCONTRI', (c.clips.length + fileScelti.length) ? 'Allegate ' + (c.clips.length + fileScelti.length) + ' clip a supporto.' : '[DA VERIFICARE]', '',
-    '4. ESITO E PROVVEDIMENTI', '[DA VERIFICARE]', '',
-    'Firmato, ' + a + (m ? ' · ' + m : '')].join('\n');
-  $('notaGen').textContent = 'Bozza pronta: sistemala e deposita.';
+    'Luogo: ' + (c.luogo ? maiuscola(c.luogo) : '[DA VERIFICARE]'),
+    'Riscontri allegati: ' + (nProve ? nProve + ' (v. sezione 3)' : 'nessuno'),
+    '',
+    '1. DINAMICA DEI FATTI',
+    din.join(' '),
+    '',
+    '2. SOGGETTI COINVOLTI',
+    vociSoggetti(c.soggetti).join('\n'),
+    '',
+    '3. PROVE E RISCONTRI',
+    prove.join('\n'),
+    '',
+    '4. ESITO E PROVVEDIMENTI',
+    ESITI[c.tipo] || 'Esito dell’intervento e provvedimenti adottati: [DA VERIFICARE].',
+    '',
+    '5. NOTE DELL’AGENTE',
+    '—',
+    '',
+    'Il presente rapporto è redatto per uso interno della Gang Unit.',
+    'Firmato, ' + a + (m ? ' · ' + m : ''),
+  ].join('\n');
+  $('notaGen').textContent = 'Verbale impostato sui fatti del riassunto: completa i [DA VERIFICARE] e deposita.';
   aggiornaIter();
 }
-$('genera').addEventListener('click', bozza);
-$('rigenera').addEventListener('click', () => { $('anteprima').value = ''; bozza(); });
+function promptVerbale(c, a, m) {
+  return ['Sei l\u2019ufficio rapporti della GANG UNIT del Los Santos Police Department (server GTA roleplay NOW V4).',
+    'Trasforma il riassunto informale dell\u2019agente in un RAPPORTO UFFICIALE dettagliato, in italiano, tono formale da verbale di polizia.',
+    'STRUTTURA ESATTA (testo semplice, intestazioni in MAIUSCOLO, niente markdown):',
+    'GANG UNIT \u00b7 LOS SANTOS POLICE DEPARTMENT', 'RAPPORTO DI ' + c.tipo.toUpperCase(),
+    'quindi i campi: Agente redattore, Matricola, Data/ora dei fatti, Luogo.',
+    'Poi le sezioni: 1. DINAMICA DEI FATTI (racconto cronologico dettagliato in prosa formale, 2-4 paragrafi) \u00b7 2. SOGGETTI COINVOLTI (elenco con ruolo) \u00b7 3. PROVE E RISCONTRI (cita le clip come "Clip n.1" senza URL) \u00b7 4. ESITO E PROVVEDIMENTI \u00b7 5. NOTE DELL\u2019AGENTE.',
+    'REGOLE: non inventare fatti che non siano nel riassunto o chiaramente deducibili; dove manca qualcosa scrivi [DA VERIFICARE]; chiudi con "Firmato, ' + a + (m ? ' \u00b7 ' + m : '') + '".',
+    '', 'DATI:', 'Agente: ' + a + (m ? ' (' + m + ')' : ''),
+    'Tipo: ' + c.tipo, 'Data/ora: ' + (c.quando || 'non indicata'), 'Luogo: ' + (c.luogo || 'non indicato'),
+    'Soggetti: ' + (c.soggetti || 'non indicati'), 'Numero clip allegate: ' + (c.clips.length + fileScelti.length),
+    'RIASSUNTO DELL\u2019AGENTE:', c.sintesi].join('\n');
+}
+async function genera() {
+  const c = campi();
+  const a = $('fAgente').value.trim(), m = $('fMatricola').value.trim();
+  if (!a || !c.sintesi) { toast('Servono almeno nome agente e riassunto dei fatti.'); return; }
+  if (!io) { $('veloEntra').classList.add('vivo'); return; }
+  $('genera').disabled = true;
+  $('notaGen').innerHTML = '<span class="spinner"></span>Il rapporto si sta scrivendo\u2026';
+  try {
+    const { data, error } = await sb.functions.invoke('sala-genera', { body: { prompt: promptVerbale(c, a, m) } });
+    if (error || !data || !data.testo) {
+      let msg = data && data.errore;
+      if (!msg && error && error.context) { try { msg = (await error.context.json()).errore; } catch (_) {} }
+      throw new Error(msg || 'Generazione non disponibile.');
+    }
+    $('anteprima').value = data.testo;
+    $('notaGen').textContent = 'Fatto: rileggi, correggi quello che vuoi e deposita.';
+  } catch (e) {
+    bozza();
+    $('notaGen').textContent = 'IA non disponibile (' + e.message + ') \u2014 verbale impostato a regole: completa i [DA VERIFICARE].';
+  } finally { $('genera').disabled = false; aggiornaIter(); }
+}
+$('genera').addEventListener('click', genera);
+$('rigenera').addEventListener('click', () => { $('anteprima').value = ''; genera(); });
 
 /* ── deposito ── */
 $('deposita').addEventListener('click', async () => {
