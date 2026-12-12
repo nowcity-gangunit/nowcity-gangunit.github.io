@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gang Unit · Sala Rapporti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* SALA RAPPORTI — stile del portale ufficiale Gang Unit NOW V4 (oro #f2b938 su blu notte) */
+:root{
+  --notte:#050a14; --s1:#0a1120; --s2:#0e1730; --s3:#142040;
+  --filo:#1c2a47; --filo-f:#2b3f66;
+  --oro:#f2b938; --oro2:#ffd978; --oro3:#c8871c; --blu:#3f7af5; --rosso:#ff5d6c; --ok:#3ddc8e;
+  --testo:#eef2fa; --muto:#9fb0cd; --debole:#5e7097;
+  --tit:"Rajdhani",system-ui,sans-serif; --corpo:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --vel:170ms cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;color:var(--testo);font-family:var(--corpo);font-size:14.5px;line-height:1.6;background:
+  radial-gradient(1000px 540px at 12% -8%,rgba(63,122,245,.14),transparent 60%),
+  radial-gradient(820px 500px at 96% 108%,rgba(242,185,56,.10),transparent 62%),
+  linear-gradient(118deg,transparent 42%,rgba(63,122,245,.05) 42.5%,rgba(63,122,245,.05) 46%,transparent 46.5%),
+  linear-gradient(118deg,transparent 62%,rgba(242,185,56,.045) 62.5%,rgba(242,185,56,.045) 64%,transparent 64.5%),
+  var(--notte)}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:
+  radial-gradient(rgba(170,195,240,.06) 1px,transparent 1.3px);background-size:26px 26px}
+header.testa,main,footer.piede,.velo,.toast{position:relative;z-index:1}
+body::after{content:"";position:fixed;right:-130px;bottom:-130px;width:580px;height:580px;z-index:0;pointer-events:none;background:url(../gu-icona-512.png) center/contain no-repeat;opacity:.055;mix-blend-mode:screen;filter:saturate(.75)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:is(button,input,select,textarea):focus-visible{outline:2px solid var(--oro);outline-offset:1px}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;font-size:14px;color:var(--testo);background:rgba(5,9,18,.85);border:1px solid var(--filo);border-radius:8px;padding:10px 12px;outline:none;width:100%;transition:border-color var(--vel)}
+:is(input,select,textarea):hover{border-color:var(--filo-f)}
+:is(input,select,textarea):focus{border-color:var(--oro);box-shadow:0 0 0 3px rgba(242,185,56,.12)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23f2b938' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--filo);border-radius:99px;border:2px solid var(--notte)}
+::-webkit-scrollbar-thumb:hover{background:var(--filo-f)}
+textarea{resize:vertical;line-height:1.55}
+h1,h2,h3{margin:0}
+.contieni{max-width:1340px;margin:0 auto;padding:0 26px}
+
+/* titoli oro in gradiente, italic condensed come il portale */
+.tOro{font-family:var(--tit);font-weight:700;font-style:italic;text-transform:uppercase;letter-spacing:.03em;
+  background:linear-gradient(180deg,#ffeebc,var(--oro) 55%,var(--oro3));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(242,185,56,.25))}
+
+/* ── testata ── */
+header.testa{position:sticky;top:0;z-index:40;background:#060b16;border-bottom:1px solid var(--filo-f)}
+.testariga{display:flex;align-items:center;gap:13px;padding:11px 0;flex-wrap:wrap}
+.crest{width:46px;height:46px;border-radius:9px;object-fit:cover;flex:none;border:1px solid var(--filo-f);
+  box-shadow:0 0 16px rgba(242,185,56,.3)}
+.testariga .tt b{display:block;font-family:var(--tit);font-weight:700;font-style:italic;font-size:24px;line-height:1;letter-spacing:.04em;text-transform:uppercase}
+.testariga .tt b i{font-style:italic;color:var(--oro)}
+.testariga .tt small{display:block;margin-top:2px;font-family:var(--mono);font-size:8.5px;letter-spacing:.26em;color:var(--debole);text-transform:uppercase}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-left:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:8.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid var(--filo-f);border-radius:999px;padding:4.5px 11px;color:var(--muto)}
+.pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--debole)}
+.pill.rossa{color:var(--rosso);border-color:rgba(255,93,108,.45)}.pill.rossa::before{background:var(--rosso)}
+.pill.oro{color:var(--oro2);border-color:rgba(242,185,56,.45)}.pill.oro::before{background:var(--oro)}
+.stato-io{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ok);border:1px solid rgba(61,220,142,.4);border-radius:999px;padding:6px 13px}
+.stato-io b{color:var(--oro2);font-weight:500}
+.tabs{display:flex;gap:2px;margin-top:2px}
+.tab{font-family:var(--tit);font-weight:700;font-style:italic;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--muto);
+  padding:10px 16px;border-bottom:2px solid transparent;transition:color var(--vel),border-color var(--vel)}
+.tab:hover{color:var(--testo)}
+.tab.attiva{color:var(--oro);border-bottom-color:var(--oro)}
+.tab[hidden]{display:none}
+
+/* ── ticker ── */
+.striscia{border-bottom:1px solid var(--filo);background:#070c18;overflow:hidden}
+.nastro{display:flex;gap:0;width:max-content;animation:scorri 30s linear infinite;padding:7px 0}
+.nastro span{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#c7d4ef;white-space:nowrap;padding:0 18px}
+.nastro i{font-style:normal;color:var(--oro)}
+@keyframes scorri{to{transform:translateX(-50%)}}
+
+main{padding:58px 0 80px}
+.vista{display:none}
+.vista.attiva{display:block;animation:entra 180ms cubic-bezier(.22,1,.36,1)}
+@keyframes entra{from{opacity:0;transform:translateY(5px)}}
+.banda{border:1px solid var(--filo-f);border-left:3px solid var(--oro);background:rgba(10,17,32,.9);border-radius:9px;padding:12px 16px;margin-bottom:20px;font-size:13.5px;color:var(--muto)}
+.banda b{color:var(--testo)}
+
+/* ── card con angolari oro ── */
+.blocco{position:relative;background:linear-gradient(165deg,rgba(14,23,48,.92),rgba(8,13,26,.94));border:1px solid var(--filo);border-radius:13px;margin-bottom:22px}
+.blocco::before,.blocco::after{content:"";position:absolute;width:13px;height:13px;pointer-events:none}
+.blocco::before{left:-1px;top:-1px;border-left:2px solid var(--oro);border-top:2px solid var(--oro);border-radius:12px 0 0 0;opacity:.8}
+.blocco::after{right:-1px;bottom:-1px;border-right:2px solid var(--oro);border-bottom:2px solid var(--oro);border-radius:0 0 12px 0;opacity:.8}
+.blocco>header{display:flex;align-items:baseline;gap:10px;padding:14px 18px;border-bottom:1px solid var(--filo)}
+.blocco>header h2{font-size:20px}
+.blocco>header span{margin-left:auto;font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--debole);text-transform:uppercase}
+.corpoB{padding:18px;display:grid;gap:14px}
+.riga2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.riga3{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:12px}
+@media (max-width:700px){.riga2,.riga3{grid-template-columns:1fr}}
+label{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--debole);margin-bottom:6px}
+
+.timbro{position:absolute;right:18px;top:-13px;background:#0a1120;transform:rotate(6deg);z-index:2;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.18em;
+  color:var(--rosso);border:2px solid var(--rosso);border-radius:6px;padding:5px 10px;opacity:.75;pointer-events:none;text-transform:uppercase}
+
+.cta{position:relative;overflow:hidden;font-family:var(--tit);font-weight:700;font-style:italic;font-size:15.5px;letter-spacing:.05em;text-transform:uppercase;
+  background:linear-gradient(180deg,var(--oro2),var(--oro) 60%,#d99e22);color:#241703;border-radius:9px;padding:11px 20px;
+  box-shadow:0 4px 18px rgba(242,185,56,.28);transition:filter var(--vel),transform var(--vel)}
+.cta::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .5s ease;pointer-events:none}
+.cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.cta:hover::after{left:130%}
+.cta:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(14,23,48,.9);border:1px solid var(--filo-f);border-radius:9px;padding:11px 15px;color:var(--testo);transition:border-color var(--vel)}
+.btn:hover{border-color:var(--oro)}
+.azioni{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#anteprima{min-height:300px;font-family:var(--mono);font-size:12.5px;line-height:1.65;background:rgba(4,7,14,.92)}
+.notaGen{font-size:12px;color:var(--debole)}
+.spinner{display:inline-block;width:12px;height:12px;border:2px solid var(--filo-f);border-top-color:var(--oro);border-radius:50%;animation:gira .8s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+.rlista{display:grid}
+.rr{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;padding:13px 18px;border-bottom:1px solid var(--filo);transition:background var(--vel)}
+.rr:last-child{border-bottom:none}
+.rr:hover{background:rgba(20,32,64,.5)}
+.rr .num{font-family:var(--mono);font-size:10px;color:var(--oro);letter-spacing:.08em;flex:none}
+.rr .tit{flex:1;min-width:0}
+.rr .tit b{font-family:var(--tit);font-weight:700;font-style:italic;font-size:17px;letter-spacing:.03em;text-transform:uppercase;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr .tit small{font-size:12px;color:var(--muto)}
+.rr .quando{font-family:var(--mono);font-size:10px;color:var(--debole);white-space:nowrap}
+.vuoto{padding:30px;text-align:center;color:var(--debole);font-size:13.5px;line-height:1.7}
+.cercaA{padding:12px 18px;border-bottom:1px solid var(--filo)}
+
+.velo{position:fixed;inset:0;z-index:60;display:none;align-items:flex-start;justify-content:center;overflow:auto;background:rgba(2,4,9,.82);backdrop-filter:blur(5px);padding:30px 14px}
+.velo.vivo{display:flex}
+.scheda{position:relative;background:linear-gradient(165deg,#0e1730,#080d1a);border:1px solid var(--filo-f);border-radius:13px;width:min(780px,96vw);box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.scheda .testaS{display:flex;align-items:baseline;gap:10px;padding:15px 18px;border-bottom:1px solid var(--filo)}
+.scheda .testaS h3{font-size:21px}
+.scheda .testaS .num{font-family:var(--mono);font-size:10px;color:var(--oro)}
+.scheda .chiudi{margin-left:auto;border:1px solid var(--filo-f);border-radius:7px;width:30px;height:30px;color:var(--muto)}
+.scheda .metaS{display:flex;gap:16px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--filo);font-family:var(--mono);font-size:10px;color:var(--muto);letter-spacing:.05em}
+.scheda pre{margin:0;padding:18px;white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.65;max-height:50vh;overflow:auto}
+.scheda .clips{padding:0 18px 8px;display:grid;gap:5px}
+.scheda .clips a{color:var(--oro2);font-family:var(--mono);font-size:11.5px;word-break:break-all}
+.scheda .clips video,.scheda .clips img{display:block;width:100%;max-height:340px;object-fit:contain;background:#000;border:1px solid var(--filo);border-radius:8px;margin:4px 0 10px}
+.filelista{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.fitem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--s2);border:1px solid var(--filo);border-radius:7px;padding:7px 10px;font-size:12.5px}
+.fitem span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fitem button{flex:none;background:none;border:1px solid var(--filo);border-radius:5px;color:var(--rosso);width:24px;height:24px;cursor:pointer;line-height:1}
+.fitem button:hover{border-color:var(--rosso)}
+.scheda .piedeS{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--filo)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;background:#0e1730;border:1px solid var(--filo-f);border-left:3px solid var(--oro);border-radius:8px;padding:11px 16px;font-size:13.5px;box-shadow:0 14px 44px rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity var(--vel)}
+.toast.vivo{opacity:1}
+
+/* ── colonna laterale ── */
+.colonne{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:26px;align-items:start}
+@media (max-width:980px){.colonne{grid-template-columns:1fr}.colB{position:static}}
+.colB{position:sticky;top:148px;display:grid;gap:16px}
+.pannello{position:relative;background:rgba(10,17,32,.78);border:1px solid var(--filo);border-radius:12px;padding:15px 17px}
+.pannello::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,transparent,var(--oro3),transparent);opacity:.65}
+.pannello h3{font-size:15px;letter-spacing:.06em;margin-bottom:11px}
+.iter{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.iter li{display:flex;gap:12px}
+.iter b{font-family:var(--tit);font-style:italic;font-weight:700;font-size:20px;line-height:1.05;color:var(--oro);flex:none;width:26px;text-align:right;filter:drop-shadow(0 1px 6px rgba(242,185,56,.35))}
+.iter strong{display:block;font-family:var(--tit);font-style:italic;font-weight:700;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;line-height:1.3}
+.iter small{display:block;font-size:11.5px;color:var(--muto);line-height:1.45}
+.prom{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:12px;color:var(--muto);line-height:1.5}
+.prom li{position:relative;padding-left:15px}
+.prom li::before{content:"\25c6";position:absolute;left:0;top:1px;color:var(--oro);font-size:7.5px}
+.prom i{font-style:normal;color:var(--oro2)}
+.sigillo{display:flex;align-items:center;gap:11px;padding:2px 4px;opacity:.8}
+.sigillo img{width:36px;height:36px;border-radius:8px;object-fit:cover;border:1px solid var(--filo-f)}
+.sigillo span{font-family:var(--mono);font-size:8px;letter-spacing:.3em;color:var(--debole);text-transform:uppercase}
+
+/* ── piede ── */
+.piede{border-top:1px solid var(--filo);padding:16px 0 20px;background:rgba(5,9,17,.7)}
+.piede .contieni{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.piede span{font-family:var(--mono);font-size:8px;letter-spacing:.3em;color:var(--debole);text-transform:uppercase}
+.piede i{font-style:normal;color:var(--oro);font-size:8px}
+</style>
+</head>
+<body>
+
+<header class="testa">
+  <div class="contieni">
+    <div class="testariga">
+      <img class="crest" src="../gu-icona-512.png" alt="Crest Gang Unit NOW V4">
+      <div class="tt"><b class="tOro">SALA <i>RAPPORTI</i></b><small>Gang Unit · NOW V4 · LSPD</small></div>
+      <div class="pills">
+        <span class="pill rossa">Uso interno</span>
+        <span class="pill oro">Deposito clip</span>
+        <span class="pill">Archivio riservato</span>
+      </div>
+      <span class="stato-io" id="statoIo">connessione…</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab attiva" data-v="nuovo" role="tab">Nuovo rapporto</button>
+      <button class="tab" data-v="miei" role="tab">I miei depositi</button>
+      <button class="tab" data-v="archivio" role="tab" id="tabArchivio" hidden>🎖️ Archivio comando</button>
+    </nav>
+  </div>
+  <div class="striscia" aria-hidden="true"><div class="nastro" id="nastroT"></div></div>
+</header>
+
+<main class="contieni">
+  <!-- NUOVO -->
+  <section class="vista attiva" data-v="nuovo">
+    <div class="banda" id="bandaAccesso" hidden></div>
+    <div class="colonne">
+    <div class="colA">
+    <div class="blocco">
+      <span class="timbro">Riservato · solo personale GU</span>
+      <header><h2 class="tOro">Dati dell'intervento</h2><span>Compila e genera</span></header>
+      <div class="corpoB">
+        <div class="riga3">
+          <div><label for="fAgente">Agente (nome RP)</label><input id="fAgente" maxlength="40" placeholder="Mark Miller"></div>
+          <div><label for="fMatricola">Matricola</label><input id="fMatricola" maxlength="12" placeholder="GU-101"></div>
+          <div><label for="fTipo">Tipo rapporto</label>
+            <select id="fTipo">
+              <option>Arresto</option><option>Rapina</option><option>Intervento</option>
+              <option>Perquisizione</option><option>Operazione</option><option>Incidente</option><option>Altro</option>
+            </select></div>
+        </div>
+        <div class="riga2">
+          <div><label for="fQuando">Data / ora dei fatti</label><input id="fQuando" maxlength="40" placeholder="12/12 · 23:40"></div>
+          <div><label for="fLuogo">Luogo</label><input id="fLuogo" maxlength="60" placeholder="Little Seoul, negozio di liquori"></div>
+        </div>
+        <div><label for="fSoggetti">Soggetti coinvolti (nomi, ruolo)</label><input id="fSoggetti" maxlength="200" placeholder="Ivan Orlov (arrestato), Agente Rossi (supporto)…"></div>
+        <div><label for="fClip">Clip (un link per riga — Medal, YouTube, Streamable…)</label>
+          <textarea id="fClip" rows="3" maxlength="1500" placeholder="https://medal.tv/…&#10;https://youtu.be/…"></textarea></div>
+        <div id="zonaFile" hidden>
+          <label>Oppure allega direttamente i file (video o immagini, max 32 MB a file)</label>
+          <input type="file" id="fFile" accept="video/*,image/*" multiple hidden>
+          <div class="azioni">
+            <button class="btn" id="scegliFile" type="button">📎 Allega file</button>
+            <span class="notaGen" id="notaFile"></span>
+          </div>
+          <div class="filelista" id="listaFile"></div>
+        </div>
+        <div><label for="fSintesi">Riassunto dei fatti (scrivilo come ti viene: ci pensa il sito a farlo diventare un rapporto)</label>
+          <textarea id="fSintesi" rows="5" maxlength="3000" placeholder="Rapina al 24/7, inseguimento fino al molo, soggetto bloccato dopo 200m, trovata pistola non registrata, letto i diritti e portato in centrale…"></textarea></div>
+        <div class="azioni">
+          <button class="cta" id="genera">⚙ Genera rapporto dettagliato</button>
+          <span class="notaGen" id="notaGen"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blocco" id="bloccoAnteprima" hidden>
+      <header><h2 class="tOro">Rapporto generato</h2><span>Rileggi e correggi prima del deposito</span></header>
+      <div class="corpoB">
+        <textarea id="anteprima" rows="18" maxlength="12000"></textarea>
+        <div class="azioni">
+          <button class="cta" id="deposita">📥 Deposita rapporto</button>
+          <button class="btn" id="rigenera">↻ Rigenera</button>
+          <button class="btn" id="copiaDiscord">Copia per Discord</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <aside class="colB">
+      <div class="pannello">
+        <h3 class="tOro">Iter del deposito</h3>
+        <ol class="iter">
+          <li><b>01</b><div><strong>Compila</strong><small>dati, clip o file allegati, riassunto scritto come viene</small></div></li>
+          <li><b>02</b><div><strong>Genera</strong><small>il sito lo trasforma in un verbale ufficiale GU</small></div></li>
+          <li><b>03</b><div><strong>Deposita</strong><small>finisce nel tuo archivio e in quello del Comando</small></div></li>
+        </ol>
+      </div>
+      <div class="pannello">
+        <h3 class="tOro">Promemoria operativo</h3>
+        <ul class="prom">
+          <li>Clip e file <i>subito dopo il turno</i></li>
+          <li>Massimo <i>10 tra link e file</i> · 32 MB a file</li>
+          <li>Rileggi sempre: i buchi restano <i>[DA VERIFICARE]</i></li>
+          <li>L’archivio completo lo legge <i>solo l’Alto Comando</i></li>
+        </ul>
+      </div>
+      <div class="sigillo"><img src="../gu-icona-512.png" alt=""><span>Gang Unit · LSPD</span></div>
+    </aside>
+    </div>
+  </section>
+
+  <!-- I MIEI -->
+  <section class="vista" data-v="miei">
+    <div class="blocco">
+      <header><h2 class="tOro">I miei depositi</h2><span id="nMiei"></span></header>
+      <div class="rlista" id="listaMiei"><div class="vuoto">Caricamento…</div></div>
+    </div>
+    <p class="notaGen">Questo è il tuo archivio personale: nessun altro agente può vederlo. I rapporti depositati arrivano anche all'archivio del Comando.</p>
+  </section>
+
+  <!-- ARCHIVIO COMANDO -->
+  <section class="vista" data-v="archivio">
+    <div class="banda">🎖️ <b>Archivio riservato all'Alto Comando.</b> Qui arrivano i rapporti depositati da tutti gli agenti.</div>
+    <div class="blocco">
+      <header><h2 class="tOro">Tutti i rapporti</h2><span id="nArchivio"></span></header>
+      <div class="cercaA"><input id="cercaArch" placeholder="Filtra per agente, tipo, luogo, testo…" aria-label="Filtra archivio"></div>
+      <div class="rlista" id="listaArchivio"><div class="vuoto">Caricamento…</div></div>
+    </div>
+  </section>
+</main>
+
+<!-- dettaglio rapporto -->
+<div class="velo" id="velo">
+  <div class="scheda">
+    <div class="testaS"><span class="num" id="dNum"></span><h3 class="tOro" id="dTit"></h3><button class="chiudi" id="dChiudi">✕</button></div>
+    <div class="metaS" id="dMeta"></div>
+    <div class="clips" id="dClips"></div>
+    <pre id="dTesto"></pre>
+    <div class="piedeS"><button class="btn" id="dCopia">Copia per Discord</button></div>
+  </div>
+</div>
+<footer class="piede"><div class="contieni"><span>Gang Unit · Los Santos Police Department</span><i>◆</i><span>NOW V4 · Sala Rapporti</span><i>◆</i><span>Documento interno</span></div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('vivo'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('vivo'), 3000); };
+const quandoTesto = ts => new Date(ts).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+/* ── capacità della piattaforma (possono mancare: la pagina degrada con garbo) ── */
+let db = null, sample = null, user = null, assets = null, mioId = null, sonoComando = false;
+let abort = null, rapportoPronto = false;
+
+(() => {
+  const voci = ['Livello di minaccia <i>\u25cf verde</i>', 'GU-Rapporti \u00b7 <i>rev. 1.0 in vigore</i>',
+    'Deposita le clip <i>subito dopo il turno</i>', 'L\u2019archivio completo lo legge <i>solo l\u2019Alto Comando</i>',
+    '<i>\u25c6</i>'];
+  const n = document.getElementById('nastroT');
+  const blocco = voci.map(v => '<span>' + v + '</span>').join('<span><i>\u25c6</i></span>');
+  n.innerHTML = blocco + '<span><i>\u25c6</i></span>' + blocco;
+})();
+const TABS = ['nuovo', 'miei', 'archivio'];
+let caricatoMiei = false, caricatoArch = false;
+for (const b of document.querySelectorAll('.tab')) b.addEventListener('click', () => vai(b.dataset.v));
+function vai(v) {
+  for (const b of document.querySelectorAll('.tab')) b.classList.toggle('attiva', b.dataset.v === v);
+  for (const s of document.querySelectorAll('.vista')) s.classList.toggle('attiva', s.dataset.v === v);
+  if (v === 'miei' && !caricatoMiei) caricaMiei();
+  if (v === 'archivio' && !caricatoArch) caricaArchivio();
+}
+
+(async () => {
+  const timer = setTimeout(() => { if (!db) mostraAccesso(); }, 10000);
+  const usa = n => (typeof claude !== 'undefined' && claude && claude.use) ? claude.use(n) : Promise.resolve(null);
+  [db, sample, user, assets] = await Promise.all([usa('db'), usa('sample'), usa('user'), usa('assets')]);
+  if (assets) $('zonaFile').hidden = false;
+  clearTimeout(timer);
+  if (user) {
+    try { mioId = await user.id(); } catch (_) {}
+    try { sonoComando = (await user.canEdit()) === true; } catch (_) {}
+  }
+  if (sonoComando) $('tabArchivio').hidden = false;
+  $('statoIo').textContent = '';
+  const chi = document.createElement('span');
+  if (!db) { mostraAccesso(); $('statoIo').textContent = 'ospite — solo generazione'; }
+  else { chi.innerHTML = ''; $('statoIo').append('agente collegato'); if (sonoComando) { const b = document.createElement('b'); b.textContent = ' · COMANDO'; $('statoIo').appendChild(b); } }
+  if (!sample) $('notaGen').textContent = 'Generazione automatica non disponibile per questo accesso: puoi comunque scrivere il rapporto a mano qui sotto e depositarlo.';
+  if (!sample) { $('bloccoAnteprima').hidden = false; rapportoPronto = true; }
+})();
+
+function mostraAccesso() {
+  const b = $('bandaAccesso'); b.hidden = false;
+  b.innerHTML = '';
+  const s = document.createElement('span');
+  s.append('Per depositare i rapporti serve essere ');
+  const bb = document.createElement('b'); bb.textContent = 'collegati a claude.ai';
+  s.append(bb, ': apri questo link da un account registrato (gratuito). La generazione del rapporto può comunque funzionare.');
+  b.appendChild(s);
+}
+
+/* ── file allegati direttamente ── */
+const MAX_FILE = 32 * 1024 * 1024;
+let fileScelti = [];
+const pesoTesto = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+$('scegliFile').addEventListener('click', () => $('fFile').click());
+$('fFile').addEventListener('change', () => {
+  for (const f of $('fFile').files) {
+    if (fileScelti.length >= 10) { toast('Massimo 10 file per rapporto.'); break; }
+    if (f.size > MAX_FILE) { toast(f.name + ' supera i 32 MB: caricalo su Medal/YouTube e incolla il link.'); continue; }
+    fileScelti.push(f);
+  }
+  $('fFile').value = '';
+  rendiFileScelti();
+});
+function rendiFileScelti() {
+  const box = $('listaFile'); box.textContent = '';
+  for (const [i, f] of fileScelti.entries()) {
+    const r = document.createElement('div'); r.className = 'fitem';
+    const n = document.createElement('span'); n.textContent = (f.type.startsWith('video/') ? '🎬 ' : '🖼️ ') + f.name + ' · ' + pesoTesto(f.size);
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Rimuovi ' + f.name);
+    x.addEventListener('click', () => { fileScelti.splice(i, 1); rendiFileScelti(); });
+    r.append(n, x); box.appendChild(r);
+  }
+  $('notaFile').textContent = fileScelti.length ? fileScelti.length + ' file pronti: partiranno col deposito.' : '';
+}
+async function caricaAllegati() {
+  const fatti = [];
+  for (const [i, f] of fileScelti.entries()) {
+    $('deposita').textContent = '⌛ Carico file ' + (i + 1) + '/' + fileScelti.length + '…';
+    const a = await assets.upload(f);
+    fatti.push({ id: a.id, nome: f.name.slice(0, 120), tipo: a.contentType || f.type || '', peso: a.sizeBytes || f.size });
+  }
+  return fatti;
+}
+
+/* ── generazione del rapporto ── */
+const campi = () => ({
+  agente: $('fAgente').value.trim(), matricola: $('fMatricola').value.trim(),
+  tipo: $('fTipo').value, quando: $('fQuando').value.trim(), luogo: $('fLuogo').value.trim(),
+  soggetti: $('fSoggetti').value.trim(),
+  clips: $('fClip').value.split('\n').map(x => x.trim()).filter(x => x.startsWith('https://')).slice(0, 10),
+  sintesi: $('fSintesi').value.trim(),
+});
+
+async function genera() {
+  const c = campi();
+  if (!c.agente || !c.sintesi) { toast('Servono almeno nome agente e riassunto dei fatti.'); return; }
+  if (!sample) { $('bloccoAnteprima').hidden = false; return; }
+  if (abort) abort.abort();
+  abort = new AbortController();
+  $('bloccoAnteprima').hidden = false;
+  $('genera').disabled = true;
+  $('notaGen').innerHTML = '<span class="spinner"></span>Il rapporto si sta scrivendo…';
+  $('anteprima').value = '';
+  const prompt = [
+    'Sei l’ufficio rapporti della GANG UNIT del Los Santos Police Department (server GTA roleplay NOW V4).',
+    'Trasforma il riassunto informale dell’agente in un RAPPORTO UFFICIALE dettagliato, in italiano, tono formale da verbale di polizia.',
+    'STRUTTURA ESATTA (testo semplice, intestazioni in MAIUSCOLO, niente markdown):',
+    'GANG UNIT · LOS SANTOS POLICE DEPARTMENT', 'RAPPORTO DI ' + c.tipo.toUpperCase(),
+    'quindi i campi: Agente redattore, Matricola, Data/ora dei fatti, Luogo.',
+    'Poi le sezioni: 1. DINAMICA DEI FATTI (racconto cronologico dettagliato in prosa formale, 2-4 paragrafi) · 2. SOGGETTI COINVOLTI (elenco con ruolo) · 3. PROVE E RISCONTRI (cita le clip come "Clip n.1, n.2…" senza URL) · 4. ESITO E PROVVEDIMENTI · 5. NOTE DELL’AGENTE.',
+    'REGOLE: non inventare fatti che non siano nel riassunto o chiaramente deducibili; dove un’informazione manca scrivi [DA VERIFICARE]; niente nomi di reati con numeri di articolo se non indicati; chiudi con riga firma "Firmato, ' + c.agente + (c.matricola ? ' · ' + c.matricola : '') + '".',
+    '',
+    'DATI:', 'Agente: ' + c.agente + (c.matricola ? ' (' + c.matricola + ')' : ''),
+    'Tipo: ' + c.tipo, 'Data/ora: ' + (c.quando || 'non indicata'), 'Luogo: ' + (c.luogo || 'non indicato'),
+    'Soggetti: ' + (c.soggetti || 'non indicati'), 'Numero clip allegate: ' + (c.clips.length + fileScelti.length),
+    'RIASSUNTO DELL’AGENTE:', c.sintesi,
+  ].join('\n');
+  try {
+    const r = await sample(prompt, { signal: abort.signal, onText: ({ text }) => { $('anteprima').value = text; }, modelTier: 'default' });
+    $('anteprima').value = r.text;
+    rapportoPronto = true;
+    $('notaGen').textContent = 'Fatto: rileggi, correggi quello che vuoi e deposita.';
+  } catch (e) {
+    if (e && e.code === 'not_granted') $('notaGen').textContent = 'Generazione non autorizzata da questo account: scrivi il rapporto a mano e deposita.';
+    else if (e && e.code === 'rate_limited') $('notaGen').textContent = 'Troppe generazioni ravvicinate: riprova tra un minuto.';
+    else $('notaGen').textContent = 'Generazione interrotta: puoi riprovare o scrivere a mano.';
+    if (e && e.text) $('anteprima').value = e.text;
+    rapportoPronto = true;
+  } finally {
+    $('genera').disabled = false;
+  }
+}
+$('genera').addEventListener('click', genera);
+$('rigenera').addEventListener('click', genera);
+
+/* ── deposito ── */
+$('deposita').addEventListener('click', async () => {
+  const c = campi();
+  const testo = $('anteprima').value.trim();
+  if (!testo) { toast('Il rapporto è vuoto.'); return; }
+  if (!c.agente) { toast('Manca il nome agente.'); return; }
+  if (!db || !mioId) { toast('Per depositare serve l’accesso a claude.ai.'); return; }
+  if (fileScelti.length && !assets) { toast('Upload diretto non disponibile da questo accesso: usa i link.'); return; }
+  $('deposita').disabled = true;
+  let allegati = [];
+  if (fileScelti.length) {
+    try { allegati = await caricaAllegati(); }
+    catch (e) {
+      $('deposita').disabled = false; $('deposita').textContent = '📥 Deposita rapporto';
+      toast(e && e.message ? e.message : 'Caricamento file non riuscito: riprova o usa i link.');
+      return;
+    }
+    $('deposita').textContent = '📥 Deposita rapporto';
+  }
+  const rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const doc = {
+    num: 'GU-' + rid.toUpperCase().slice(-6),
+    autoreId: mioId,
+    agente: c.agente, matricola: c.matricola, tipo: c.tipo,
+    quandoFatti: c.quando, luogo: c.luogo, soggetti: c.soggetti,
+    clips: c.clips, allegati, sintesi: c.sintesi, rapporto: testo.slice(0, 12000),
+    creato: Date.now(),
+  };
+  try {
+    // copia completa nello spazio del deposito (leggibile solo dal Comando)
+    await db.doc('rapporti/' + mioId + '/elenco/' + rid).set(doc);
+    // indice leggero sul documento dell'agente, così il Comando elenca tutto con una lettura
+    let indice = {};
+    try {
+      const sIdx = await db.doc('rapporti/' + mioId).get();
+      if (sIdx.exists) indice = { ...(sIdx.data().voci || {}) };
+    } catch (_) {}
+    indice[rid] = { num: doc.num, tipo: doc.tipo, luogo: doc.luogo, agente: doc.agente, matricola: doc.matricola, creato: doc.creato, nClip: c.clips.length + allegati.length };
+    await db.doc('rapporti/' + mioId).set({ agente: c.agente, matricola: c.matricola, aggiornato: Date.now(), voci: indice });
+    // archivio personale privato dell'agente
+    try { await db.doc('data/users/' + mioId + '/rapporti/' + rid).set(doc); } catch (_) {}
+    toast('Rapporto ' + doc.num + ' depositato: il Comando lo ha in archivio.');
+    $('fSintesi').value = ''; $('fClip').value = ''; $('anteprima').value = '';
+    fileScelti = []; rendiFileScelti();
+    $('bloccoAnteprima').hidden = sample ? true : false;
+    caricatoMiei = false;
+  } catch (e) {
+    toast('Deposito rifiutato: controlla di essere collegato a claude.ai e riprova.');
+  } finally {
+    $('deposita').disabled = false;
+  }
+});
+
+function perDiscord(d) {
+  return '📄 **' + d.num + ' · RAPPORTO DI ' + d.tipo.toUpperCase() + '** — ' + d.agente + (d.matricola ? ' [' + d.matricola + ']' : '') + '\n' +
+    (d.clips && d.clips.length ? 'Clip: ' + d.clips.join(' · ') + '\n' : '') +
+    (d.allegati && d.allegati.length ? 'Allegati: ' + d.allegati.length + ' file depositati nella Sala Rapporti\n' : '') +
+    '```\n' + d.rapporto.slice(0, 1700) + '\n```';
+}
+$('copiaDiscord').addEventListener('click', async () => {
+  const c = campi();
+  const d = { num: 'GU-ANTEPRIMA', tipo: c.tipo, agente: c.agente || '—', matricola: c.matricola, clips: c.clips, rapporto: $('anteprima').value };
+  try { await navigator.clipboard.writeText(perDiscord(d)); toast('Copiato: incollalo nel canale rapporti.'); }
+  catch (_) { toast('Copia non consentita qui.'); }
+});
+
+/* ── liste ── */
+function rigaRapporto(d, box) {
+  const b = document.createElement('button'); b.className = 'rr';
+  b.innerHTML = '<span class="num"></span><span class="tit"><b></b><small></small></span><span class="quando"></span>';
+  b.querySelector('.num').textContent = d.num || '—';
+  b.querySelector('b').textContent = (d.tipo || 'Rapporto') + ' — ' + (d.luogo || 'luogo n.d.');
+  const nClip = (d.clips || d.allegati) ? ((d.clips || []).length + (d.allegati || []).length) : (d.nClip || 0);
+  b.querySelector('small').textContent = d.agente + (d.matricola ? ' [' + d.matricola + ']' : '') + (nClip ? ' · ' + nClip + ' clip' : '');
+  b.querySelector('.quando').textContent = d.creato ? quandoTesto(d.creato) : '';
+  b.addEventListener('click', () => apriDettaglio(d));
+  box.appendChild(b);
+}
+
+async function caricaMiei() {
+  caricatoMiei = true;
+  const box = $('listaMiei'); box.innerHTML = '<div class="vuoto">Caricamento…</div>';
+  if (!db || !mioId) { box.innerHTML = '<div class="vuoto">Collegati a claude.ai per vedere il tuo archivio personale.</div>'; return; }
+  try {
+    const snap = await db.collection('data/users/' + mioId + '/rapporti').orderBy('creato', 'desc').limit(60).get();
+    box.textContent = '';
+    $('nMiei').textContent = snap.docs.length + ' depositati';
+    if (!snap.docs.length) { box.innerHTML = '<div class="vuoto">Nessun deposito ancora: il primo rapporto ti aspetta.</div>'; return; }
+    for (const s of snap.docs) rigaRapporto(s.data(), box);
+  } catch (_) { box.innerHTML = '<div class="vuoto">Archivio non raggiungibile in questo momento.</div>'; }
+}
+
+let tuttiArch = [];
+async function caricaArchivio() {
+  caricatoArch = true;
+  const box = $('listaArchivio'); box.innerHTML = '<div class="vuoto">Caricamento…</div>';
+  if (!db) { box.innerHTML = '<div class="vuoto">Accesso richiesto.</div>'; return; }
+  try {
+    const snap = await db.collection('rapporti').limit(300).get();
+    tuttiArch = [];
+    for (const s of snap.docs) {
+      const d = s.data();
+      for (const [rid, v] of Object.entries(d.voci || {})) tuttiArch.push({ ...v, _uid: s.id, _rid: rid });
+    }
+    tuttiArch.sort((a, b) => (b.creato || 0) - (a.creato || 0));
+    rendiArchivio();
+  } catch (_) { box.innerHTML = '<div class="vuoto">Questo archivio è riservato all’Alto Comando.</div>'; }
+}
+function rendiArchivio() {
+  const q = $('cercaArch').value.trim().toLowerCase();
+  const box = $('listaArchivio'); box.textContent = '';
+  const lista = tuttiArch.filter(d => !q || (d.agente + ' ' + d.tipo + ' ' + (d.luogo || '') + ' ' + (d.num || '')).toLowerCase().includes(q));
+  $('nArchivio').textContent = lista.length + ' rapporti';
+  if (!lista.length) { box.innerHTML = '<div class="vuoto">Nessun rapporto trovato.</div>'; return; }
+  for (const d of lista) rigaRapporto(d, box);
+}
+let tmrA = 0;
+$('cercaArch').addEventListener('input', () => { clearTimeout(tmrA); tmrA = setTimeout(rendiArchivio, 150); });
+
+/* ── dettaglio (dall'archivio il testo pieno arriva con una seconda lettura) ── */
+let dettaglioCorrente = null;
+async function apriDettaglio(d) {
+  if (!d.rapporto && d._uid && d._rid && db) {
+    try {
+      const s = await db.doc('rapporti/' + d._uid + '/elenco/' + d._rid).get();
+      if (s.exists) d = { ...s.data(), _uid: d._uid, _rid: d._rid };
+    } catch (_) { toast('Testo completo non raggiungibile.'); }
+  }
+  dettaglioCorrente = d;
+  $('dNum').textContent = d.num || '';
+  $('dTit').textContent = (d.tipo || 'Rapporto');
+  const meta = $('dMeta'); meta.textContent = '';
+  for (const v of [d.agente + (d.matricola ? ' [' + d.matricola + ']' : ''), d.quandoFatti ? 'Fatti: ' + d.quandoFatti : null, d.luogo || null, d.creato ? 'Depositato: ' + quandoTesto(d.creato) : null].filter(Boolean)) {
+    const s = document.createElement('span'); s.textContent = v; meta.appendChild(s);
+  }
+  const cb = $('dClips'); cb.textContent = '';
+  for (const [i, u] of (d.clips || []).entries()) {
+    if (typeof u !== 'string' || !u.startsWith('https://')) continue;
+    const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = '▶ Clip ' + (i + 1) + ' · ' + u;
+    cb.appendChild(a);
+  }
+  for (const f of (d.allegati || [])) {
+    if (!f || typeof f.id !== 'string') continue;
+    const url = '/_blob/' + encodeURIComponent(f.id);
+    const tipo = typeof f.tipo === 'string' ? f.tipo : '';
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = '📎 ' + (f.nome || 'allegato') + (f.peso ? ' · ' + pesoTesto(f.peso) : '');
+    cb.appendChild(a);
+    if (tipo.startsWith('video/')) {
+      const v = document.createElement('video'); v.controls = true; v.preload = 'metadata'; v.src = url; cb.appendChild(v);
+    } else if (tipo.startsWith('image/')) {
+      const im = document.createElement('img'); im.loading = 'lazy'; im.alt = f.nome || 'allegato'; im.src = url; cb.appendChild(im);
+    }
+  }
+  $('dTesto').textContent = d.rapporto || '';
+  $('velo').classList.add('vivo');
+}
+$('dChiudi').addEventListener('click', () => $('velo').classList.remove('vivo'));
+$('velo').addEventListener('click', e => { if (e.target === $('velo')) $('velo').classList.remove('vivo'); });
+addEventListener('keydown', e => { if (e.key === 'Escape') $('velo').classList.remove('vivo'); });
+$('dCopia').addEventListener('click', async () => {
+  if (!dettaglioCorrente) return;
+  try { await navigator.clipboard.writeText(perDiscord(dettaglioCorrente)); toast('Rapporto copiato per Discord.'); }
+  catch (_) { toast('Copia non consentita qui.'); }
+});
+</script>
+</body>
+</html>
